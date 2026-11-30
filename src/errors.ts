@@ -187,6 +187,9 @@ export async function readErrorBody(response: Response, signal?: AbortSignal | n
         return undefined;
     }
     const body = { ...(json as ApiErrorBody) };
+    // Enrollment refusals send their stable code as errorCode.
+    const errorCode = (json as { errorCode?: unknown }).errorCode;
+    if (body.code === undefined && typeof errorCode === 'string') body.code = errorCode;
     const other = json as { error?: unknown; error_description?: unknown; message?: unknown; statusCode?: unknown };
     if (typeof other.message === 'string' || typeof other.statusCode === 'number') {
         // The Banking API shape: { statusCode, message, code?, error? (the status name), reason?, errors? }.

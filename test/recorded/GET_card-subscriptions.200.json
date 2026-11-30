@@ -1,0 +1,1315 @@
+{
+  "method": "GET",
+  "path": "/card-subscriptions",
+  "status": 200,
+  "body": {
+    "totalItems": 397,
+    "_embedded": {
+      "cardSubscriptions": [
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000004",
+          "createdAt": "2026-11-18T18:30:53.919Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-18T18:30:53.912Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2035-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000005",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000006",
+          "updatedAt": "2026-11-18T18:30:59.786Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000005"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000004"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000004"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000007",
+          "createdAt": "2026-11-18T18:29:58.234Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-18T18:29:58.220Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2034-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000008",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000006",
+          "updatedAt": "2026-11-18T18:30:21.405Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000008"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000007"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000007"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000009",
+          "createdAt": "2026-11-18T18:11:20.190Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-18T18:11:20.176Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2034-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000010",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000006",
+          "updatedAt": "2026-11-18T18:11:35.844Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000010"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000009"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000009"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000011",
+          "createdAt": "2026-11-17T08:41:42.546Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-17T08:41:42.539Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000012",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000013",
+          "updatedAt": "2026-11-17T08:41:42.595Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000012"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000011"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000011"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000014",
+          "createdAt": "2026-11-17T08:41:00.938Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-17T08:41:00.931Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000015",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000013",
+          "updatedAt": "2026-11-17T08:41:11.378Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000015"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000014"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000014"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000016",
+          "createdAt": "2026-11-17T08:39:34.351Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-17T08:39:34.341Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000017",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000013",
+          "updatedAt": "2026-11-17T08:39:53.570Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000017"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000016"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000016"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000018",
+          "createdAt": "2026-11-17T08:38:10.885Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-17T08:38:10.877Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000019",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000013",
+          "updatedAt": "2026-11-17T08:38:10.919Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000019"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000018"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000018"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000020",
+          "createdAt": "2026-11-17T08:38:06.432Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-17T08:38:06.423Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000021",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000013",
+          "updatedAt": "2026-11-17T08:38:06.529Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000021"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000020"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000020"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000022",
+          "createdAt": "2026-11-05T07:06:44.539Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-05T07:06:44.532Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000023",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000024",
+          "updatedAt": "2026-11-05T07:06:46.276Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000023"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000022"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000022"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000025",
+          "createdAt": "2026-11-05T07:04:42.442Z",
+          "customerReferenceId": "00000000-0000-4000-8000-000000000026",
+          "effectiveDate": "2026-11-05T07:04:42.430Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000027",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000024",
+          "updatedAt": "2026-11-05T07:04:52.921Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000027"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000025"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000025"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000028",
+          "cardId": "00000000-0000-4000-8000-000000000029",
+          "createdAt": "2026-11-05T02:42:00.164Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-05T02:42:00.163Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000030",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000031",
+          "updatedAt": "2026-11-05T02:42:00.164Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000030"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000029"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000029"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000028"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000032",
+          "createdAt": "2026-11-05T02:40:44.340Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-05T02:40:44.334Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000033",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000034",
+          "updatedAt": "2026-11-05T02:40:46.714Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000033"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000032"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000032"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000035",
+          "createdAt": "2026-11-05T02:40:30.669Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-05T02:40:30.663Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000036",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000034",
+          "updatedAt": "2026-11-05T02:40:30.708Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000036"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000035"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000035"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000037",
+          "createdAt": "2026-11-05T02:39:33.921Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-05T02:39:33.889Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000038",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000039",
+          "updatedAt": "2026-11-05T02:39:43.510Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000038"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000037"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000037"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000040",
+          "createdAt": "2026-11-04T01:45:52.128Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-04T01:45:52.112Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000041",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000042",
+          "updatedAt": "2026-11-04T01:46:01.872Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000041"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000040"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000040"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000043",
+          "createdAt": "2026-11-04T01:34:16.398Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-04T01:34:16.384Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000044",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000045",
+          "updatedAt": "2026-11-04T01:34:26.312Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000044"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000043"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000043"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000046",
+          "createdAt": "2026-11-03T20:41:40.321Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:41:40.316Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000047",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:41:41.605Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000047"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000046"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000046"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000049",
+          "cardId": "00000000-0000-4000-8000-000000000050",
+          "createdAt": "2026-11-03T20:41:31.889Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:41:31.887Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000051",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:41:31.889Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000051"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000050"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000050"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000049"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000052",
+          "createdAt": "2026-11-03T20:40:52.928Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:52.915Z",
+          "enrollmentType": "network-bulk",
+          "expirationDate": "2028-11-30T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000053",
+          "networkBulkFeedId": "00000000-0000-4000-8000-000000000054",
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:40:52.928Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000053"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000052"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000052"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/00000000-0000-4000-8000-000000000054"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000055",
+          "createdAt": "2026-11-03T20:40:52.821Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:52.816Z",
+          "enrollmentType": "network-bulk",
+          "expirationDate": "2028-11-30T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000056",
+          "networkBulkFeedId": "00000000-0000-4000-8000-000000000054",
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:40:52.821Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000056"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000055"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000055"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/00000000-0000-4000-8000-000000000054"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000057",
+          "createdAt": "2026-11-03T20:40:52.721Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:52.715Z",
+          "enrollmentType": "network-bulk",
+          "expirationDate": "2028-11-30T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000058",
+          "networkBulkFeedId": "00000000-0000-4000-8000-000000000054",
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:40:52.721Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000058"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000057"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000057"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/00000000-0000-4000-8000-000000000054"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000059",
+          "createdAt": "2026-11-03T20:40:51.737Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:51.732Z",
+          "enrollmentType": "network-bulk",
+          "expirationDate": "2028-11-30T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000060",
+          "networkBulkFeedId": "00000000-0000-4000-8000-000000000054",
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:40:51.737Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000060"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000059"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000059"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/00000000-0000-4000-8000-000000000054"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000061",
+          "createdAt": "2026-11-03T20:40:51.634Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:51.616Z",
+          "enrollmentType": "network-bulk",
+          "expirationDate": "2028-11-30T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000062",
+          "networkBulkFeedId": "00000000-0000-4000-8000-000000000054",
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000048",
+          "updatedAt": "2026-11-03T20:40:51.634Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000062"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000061"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000061"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/00000000-0000-4000-8000-000000000054"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000063",
+          "createdAt": "2026-11-03T20:40:25.513Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:25.506Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000064",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000065",
+          "updatedAt": "2026-11-03T20:40:28.395Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000064"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000063"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000063"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000066",
+          "cardId": "00000000-0000-4000-8000-000000000067",
+          "createdAt": "2026-11-03T20:40:17.435Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:40:17.434Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000068",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000065",
+          "updatedAt": "2026-11-03T20:40:17.435Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000068"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000067"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000067"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000066"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000069",
+          "cardId": "00000000-0000-4000-8000-000000000070",
+          "createdAt": "2026-11-03T20:39:22.274Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:39:22.272Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000071",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000072",
+          "updatedAt": "2026-11-03T20:39:22.274Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000071"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000070"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000070"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000069"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000073",
+          "createdAt": "2026-11-03T20:38:11.708Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:38:11.702Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000074",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000075",
+          "updatedAt": "2026-11-03T20:38:14.049Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000074"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000073"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000073"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000076",
+          "createdAt": "2026-11-03T20:37:52.130Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:37:52.124Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000077",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000078",
+          "updatedAt": "2026-11-03T20:37:54.614Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000077"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000076"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000076"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000079",
+          "createdAt": "2026-11-03T20:37:29.535Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:37:29.529Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000080",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000081",
+          "updatedAt": "2026-11-03T20:37:31.917Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000080"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000079"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000079"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000082",
+          "createdAt": "2026-11-03T20:37:11.211Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:37:11.204Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000083",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000084",
+          "updatedAt": "2026-11-03T20:37:13.593Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000083"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000082"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000082"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000085",
+          "createdAt": "2026-11-03T20:36:58.448Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:36:58.440Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000086",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000087",
+          "updatedAt": "2026-11-03T20:37:01.225Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000086"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000085"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000085"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000088",
+          "createdAt": "2026-11-03T20:35:21.880Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:35:21.873Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000089",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000090",
+          "updatedAt": "2026-11-03T20:35:24.219Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000089"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000088"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000088"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000091",
+          "createdAt": "2026-11-03T20:34:21.665Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:34:21.659Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000092",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000093",
+          "updatedAt": "2026-11-03T20:34:23.935Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000092"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000091"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000091"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000094",
+          "createdAt": "2026-11-03T20:34:02.537Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:34:02.529Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000095",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000096",
+          "updatedAt": "2026-11-03T20:34:05.233Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000095"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000094"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000094"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000097",
+          "createdAt": "2026-11-03T20:33:42.744Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T20:33:42.729Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000098",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000099",
+          "updatedAt": "2026-11-03T20:33:53.018Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000098"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000097"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000097"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000100",
+          "cardId": "00000000-0000-4000-8000-000000000101",
+          "createdAt": "2026-11-03T00:19:52.771Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:19:52.769Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000102",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000103",
+          "updatedAt": "2026-11-03T00:19:52.771Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000102"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000101"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000101"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000100"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000104",
+          "cardId": "00000000-0000-4000-8000-000000000105",
+          "createdAt": "2026-11-03T00:19:52.384Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:19:52.383Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000106",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000103",
+          "updatedAt": "2026-11-03T00:19:52.384Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000106"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000105"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000105"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000104"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000107",
+          "createdAt": "2026-11-03T00:19:02.550Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:19:02.540Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000108",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000109",
+          "updatedAt": "2026-11-03T00:19:02.689Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000108"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000107"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000107"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000110",
+          "createdAt": "2026-11-03T00:18:30.624Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:18:30.617Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000111",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000103",
+          "updatedAt": "2026-11-03T00:18:40.166Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000111"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000110"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000110"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000112",
+          "createdAt": "2026-11-03T00:18:04.444Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:18:04.437Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000113",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000109",
+          "updatedAt": "2026-11-03T00:18:04.882Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000113"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000112"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000112"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000114",
+          "createdAt": "2026-11-03T00:18:02.921Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:18:02.915Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000115",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000103",
+          "updatedAt": "2026-11-03T00:18:13.902Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000115"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000114"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000114"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000116",
+          "cardId": "00000000-0000-4000-8000-000000000117",
+          "createdAt": "2026-11-03T00:17:27.790Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-03T00:17:27.789Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000118",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000119",
+          "updatedAt": "2026-11-03T00:17:27.790Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000118"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000117"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000117"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000116"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000120",
+          "cardId": "00000000-0000-4000-8000-000000000121",
+          "createdAt": "2026-11-02T20:56:24.839Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:56:24.837Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000122",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000123",
+          "updatedAt": "2026-11-02T20:56:24.839Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000122"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000121"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000121"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000120"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000124",
+          "createdAt": "2026-11-02T20:52:33.031Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:52:32.981Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000125",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000109",
+          "updatedAt": "2026-11-02T20:52:41.697Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000125"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000124"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000124"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000126",
+          "createdAt": "2026-11-02T20:45:13.290Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:45:13.282Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2032-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000127",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000128",
+          "updatedAt": "2026-11-02T20:45:13.336Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000127"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000126"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000126"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000129",
+          "createdAt": "2026-11-02T20:44:05.356Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:44:05.348Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2031-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000130",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000128",
+          "updatedAt": "2026-11-02T20:44:05.402Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000130"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000129"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000129"
+            }
+          }
+        },
+        {
+          "bankAccountId": "00000000-0000-4000-8000-000000000131",
+          "cardId": "00000000-0000-4000-8000-000000000132",
+          "createdAt": "2026-11-02T20:41:54.127Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:41:54.126Z",
+          "enrollmentType": "bank-feed",
+          "expirationDate": "2099-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000133",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000134",
+          "updatedAt": "2026-11-02T20:41:54.127Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000133"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000132"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000132"
+            },
+            "bankAccount": {
+              "href": "/bank-accounts/00000000-0000-4000-8000-000000000131"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000135",
+          "createdAt": "2026-11-02T20:40:30.293Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:40:30.285Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000136",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000128",
+          "updatedAt": "2026-11-02T20:40:30.749Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000136"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000135"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000135"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000137",
+          "createdAt": "2026-11-02T20:39:44.900Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:39:44.892Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000138",
+          "networkBulkFeedId": null,
+          "state": "reqSCA",
+          "subaccountId": "00000000-0000-4000-8000-000000000128",
+          "updatedAt": "2026-11-02T20:39:45.132Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000138"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000137"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000137"
+            }
+          }
+        },
+        {
+          "bankAccountId": null,
+          "cardId": "00000000-0000-4000-8000-000000000139",
+          "createdAt": "2026-11-02T20:38:34.997Z",
+          "customerReferenceId": null,
+          "effectiveDate": "2026-11-02T20:38:34.988Z",
+          "enrollmentType": "cardholder-single",
+          "expirationDate": "2030-12-31T23:59:59.999Z",
+          "id": "00000000-0000-4000-8000-000000000140",
+          "networkBulkFeedId": null,
+          "state": "active",
+          "subaccountId": "00000000-0000-4000-8000-000000000109",
+          "updatedAt": "2026-11-02T20:39:03.892Z",
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/00000000-0000-4000-8000-000000000140"
+            },
+            "card": {
+              "href": "/cards/00000000-0000-4000-8000-000000000139"
+            },
+            "verifications": {
+              "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000139"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "last": {
+        "href": "/card-subscriptions?limit=50&offset=350"
+      },
+      "next": {
+        "href": "/card-subscriptions?limit=50&offset=50"
+      },
+      "self": {
+        "href": "/card-subscriptions?limit=50&offset=0"
+      }
+    }
+  }
+}

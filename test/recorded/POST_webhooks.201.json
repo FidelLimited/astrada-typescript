@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/webhooks",
+  "status": 201,
+  "body": {
+    "_links": {
+      "self": {
+        "href": "/webhooks/00000000-0000-4000-8000-000000000141"
+      }
+    },
+    "createdAt": "2026-11-28T03:26:03.256Z",
+    "description": null,
+    "enabled": false,
+    "eventTypes": [
+      "transaction.created"
+    ],
+    "id": "00000000-0000-4000-8000-000000000141",
+    "secret": "REDACTED",
+    "subaccountId": "00000000-0000-4000-8000-000000000006",
+    "updatedAt": "2026-11-28T03:26:03.256Z",
+    "url": "https://example.com/astrada"
+  }
+}

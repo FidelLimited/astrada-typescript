@@ -1,0 +1,315 @@
+{
+  "method": "GET",
+  "path": "/subaccounts",
+  "status": 200,
+  "body": {
+    "_embedded": {
+      "subaccounts": [
+        {
+          "accountId": "00000000-0000-4000-8000-000000000001",
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Example subaccount",
+          "createdAt": "2026-10-21T19:42:04.458Z",
+          "updatedAt": "2026-10-21T19:42:05.068Z",
+          "configurations": {
+            "VISA": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR",
+                "DEU",
+                "NOR",
+                "FIN",
+                "NLD",
+                "DNK",
+                "ITA"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "DEU",
+                  "NLD",
+                  "GBR",
+                  "ITA",
+                  "FIN",
+                  "DNK",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "DEU",
+                  "NLD",
+                  "GBR",
+                  "ITA",
+                  "FIN",
+                  "DNK",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            },
+            "MASTERCARD": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR",
+                "DEU",
+                "NOR"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR",
+                  "DEU",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR",
+                  "DEU",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            },
+            "AMEX": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            }
+          },
+          "merchantEnrichmentEnabled": false,
+          "verificationPolicy": {
+            "stripeValidationLevel": "MEDIUM",
+            "sandbox": true
+          },
+          "enrollmentPolicy": {
+            "cardEnrollment": false,
+            "bankEnrollment": "on",
+            "bulkEnrollment": "forced"
+          },
+          "bankLinkingPolicy": null,
+          "_links": {
+            "self": {
+              "href": "/subaccounts/00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "networkBlockedCards": {
+            "VISA": {
+              "single-enrollment": [
+                {
+                  "cardType": "CONSUMER",
+                  "fundingTypes": [
+                    "DEBIT",
+                    "PREPAID"
+                  ]
+                }
+              ],
+              "bulk-enrollment": [
+                {
+                  "cardType": "CONSUMER",
+                  "fundingTypes": [
+                    "DEBIT",
+                    "PREPAID"
+                  ]
+                }
+              ]
+            }
+          },
+          "plaidEndCustomer": null,
+          "amexProduct": null
+        },
+        {
+          "accountId": "00000000-0000-4000-8000-000000000001",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "Example subaccount",
+          "createdAt": "2026-10-31T00:55:11.593Z",
+          "updatedAt": "2026-10-31T00:55:13.023Z",
+          "configurations": {
+            "VISA": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR",
+                "DEU",
+                "NOR",
+                "FIN",
+                "NLD",
+                "DNK",
+                "ITA"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "DEU",
+                  "NLD",
+                  "GBR",
+                  "ITA",
+                  "FIN",
+                  "DNK",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "DEU",
+                  "NLD",
+                  "GBR",
+                  "ITA",
+                  "FIN",
+                  "DNK",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            },
+            "MASTERCARD": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR",
+                "DEU",
+                "NOR"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR",
+                  "DEU",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR",
+                  "DEU",
+                  "NOR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            },
+            "AMEX": {
+              "countries": [
+                "USA",
+                "CAN",
+                "GBR"
+              ],
+              "single-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              },
+              "bulk-enrollment": {
+                "countries": [
+                  "USA",
+                  "CAN",
+                  "GBR"
+                ],
+                "blockedCardTypes": [],
+                "blockedFundingCardTypes": []
+              }
+            }
+          },
+          "merchantEnrichmentEnabled": false,
+          "verificationPolicy": {
+            "stripeValidationLevel": "MEDIUM",
+            "sandbox": true
+          },
+          "enrollmentPolicy": {
+            "cardEnrollment": false,
+            "bankEnrollment": "on",
+            "bulkEnrollment": "off"
+          },
+          "bankLinkingPolicy": null,
+          "_links": {
+            "self": {
+              "href": "/subaccounts/00000000-0000-4000-8000-000000000003"
+            }
+          },
+          "networkBlockedCards": {
+            "VISA": {
+              "single-enrollment": [
+                {
+                  "cardType": "CONSUMER",
+                  "fundingTypes": [
+                    "DEBIT",
+                    "PREPAID"
+                  ]
+                }
+              ],
+              "bulk-enrollment": [
+                {
+                  "cardType": "CONSUMER",
+                  "fundingTypes": [
+                    "DEBIT",
+                    "PREPAID"
+                  ]
+                }
+              ]
+            }
+          },
+          "plaidEndCustomer": null,
+          "amexProduct": null
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "/subaccounts"
+      },
+      "next": {
+        "href": "/subaccounts?cursor=eyJzayI6InN1YmFjY291bnQjMDRhMzZhMTctMjAzNy00ZDE1LThjNmQtMzkwZTFkMGU3NmY3IiwicGsiOiJhY2NvdW50IzY4NGUxNTliLTRkMzItNDQ1MS04OWM2LTMyYmJiYjQzNjczMSJ9"
+      }
+    }
+  }
+}

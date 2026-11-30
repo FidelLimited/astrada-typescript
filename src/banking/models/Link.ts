@@ -85,6 +85,9 @@ export function LinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): Link
     if (json == null) {
         return json;
     }
+    if (typeof json === 'string') {
+        json = { href: json };
+    }
     return {
         
         'href': json['href'],

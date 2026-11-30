@@ -1,0 +1,112 @@
+{
+  "method": "GET",
+  "path": "/transactions/{id}",
+  "status": 200,
+  "body": {
+    "_embedded": {
+      "cardSubscription": {
+        "bankAccountId": null,
+        "cardId": "00000000-0000-4000-8000-000000000004",
+        "createdAt": "2026-11-18T18:30:53.919Z",
+        "customerReferenceId": null,
+        "effectiveDate": "2026-11-18T18:30:53.912Z",
+        "enrollmentType": "cardholder-single",
+        "expirationDate": "2035-12-31T23:59:59.999Z",
+        "id": "00000000-0000-4000-8000-000000000005",
+        "networkBulkFeedId": null,
+        "state": "active",
+        "subaccountId": "00000000-0000-4000-8000-000000000006",
+        "updatedAt": "2026-11-18T18:30:59.786Z",
+        "_links": {
+          "self": {
+            "href": "/card-subscriptions/00000000-0000-4000-8000-000000000005"
+          },
+          "card": {
+            "href": "/cards/00000000-0000-4000-8000-000000000004"
+          },
+          "verifications": {
+            "href": "/card-verifications/3ds?cardId=00000000-0000-4000-8000-000000000004"
+          }
+        }
+      },
+      "card": {
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "country": "USA",
+        "createdAt": "2026-11-18T18:30:53.861Z",
+        "expiryMonth": 12,
+        "expiryYear": 2035,
+        "first6digits": "400000",
+        "id": "00000000-0000-4000-8000-000000000004",
+        "last4digits": "1234",
+        "network": "mastercard",
+        "subaccountId": "00000000-0000-4000-8000-000000000006",
+        "updatedAt": "2026-11-18T18:30:54.000Z",
+        "_links": {
+          "self": {
+            "href": "/cards/00000000-0000-4000-8000-000000000004"
+          },
+          "cardholder": {
+            "href": "/cards/00000000-0000-4000-8000-000000000004/cardholder"
+          }
+        }
+      },
+      "cardholder": {
+        "corporate": {
+          "alternativeEmployeeId": null,
+          "employeeId": null,
+          "id": null
+        },
+        "createdAt": "2026-11-18T18:30:53.982Z",
+        "email": null,
+        "firstName": "Alex",
+        "lastName": "Example",
+        "postalCode": null,
+        "updatedAt": "2026-11-18T18:30:53.982Z",
+        "_links": {
+          "self": {
+            "href": "/cards/00000000-0000-4000-8000-000000000004/cardholder"
+          }
+        }
+      }
+    },
+    "_links": {
+      "card": {
+        "href": "/cards/00000000-0000-4000-8000-000000000004"
+      },
+      "messages": [
+        {
+          "href": "/transaction-messages/00000000-0000-4000-8000-000000000144"
+        }
+      ],
+      "self": {
+        "href": "/transactions/00000000-0000-4000-8000-000000000145"
+      },
+      "subaccount": {
+        "href": "/subaccounts/00000000-0000-4000-8000-000000000006"
+      }
+    },
+    "acceptor": {
+      "city": "Austin",
+      "country": "USA",
+      "mcc": "5814",
+      "state": ""
+    },
+    "cardId": "00000000-0000-4000-8000-000000000004",
+    "cardholderBillingCurrency": "USD",
+    "cardholderBillingHoldAmount": 12.34,
+    "cardholderBillingSettledAmount": 0,
+    "createdAt": "2026-11-28T03:26:13.317Z",
+    "descriptor": "EXAMPLE COFFEE AUSTIN TX",
+    "id": "00000000-0000-4000-8000-000000000145",
+    "network": "MASTERCARD",
+    "status": "PENDING",
+    "subaccountId": "00000000-0000-4000-8000-000000000006",
+    "supersededMessageIds": [],
+    "transactionCurrency": "USD",
+    "transactionHoldAmount": 12.34,
+    "transactionOccurrenceDate": "2026-11-28",
+    "transactionSettledAmount": 0,
+    "transactionType": "DEBIT_01",
+    "updatedAt": "2026-11-28T03:26:13.317Z"
+  }
+}

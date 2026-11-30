@@ -1,0 +1,15 @@
+{
+  "method": "GET",
+  "path": "/transactions",
+  "status": 200,
+  "body": {
+    "_embedded": {
+      "transactions": []
+    },
+    "_links": {
+      "self": {
+        "href": "/transactions?transactionMessageId=00000000-0000-4000-8000-000000000144"
+      }
+    }
+  }
+}

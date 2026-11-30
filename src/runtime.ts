@@ -737,6 +737,17 @@ export class BaseAPI {
 
     constructor(protected configuration: Configuration) {
         this.middleware = configuration.middleware;
+        // Each method is bound to this instance, so it also works when passed on its own, as in
+        // paginate(subaccounts.listSubaccounts, ...), where an unbound method lost `this`. That is
+        // every method of the API classes, public and internal (the Raw and request-option ones);
+        // BaseAPI's own methods are not on these prototypes and stay unbound.
+        for (let proto = Object.getPrototypeOf(this); proto && proto !== BaseAPI.prototype; proto = Object.getPrototypeOf(proto)) {
+            for (const name of Object.getOwnPropertyNames(proto)) {
+                const descriptor = Object.getOwnPropertyDescriptor(proto, name);
+                if (name === 'constructor' || typeof descriptor?.value !== 'function' || Object.prototype.hasOwnProperty.call(this, name)) continue;
+                Object.defineProperty(this, name, { value: descriptor.value.bind(this), writable: true, configurable: true });
+            }
+        }
     }
 
     withMiddleware<T extends BaseAPI>(this: T, ...middlewares: Middleware[]) {

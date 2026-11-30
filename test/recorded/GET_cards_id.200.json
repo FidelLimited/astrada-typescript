@@ -1,0 +1,26 @@
+{
+  "method": "GET",
+  "path": "/cards/{id}",
+  "status": 200,
+  "body": {
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "country": "USA",
+    "createdAt": "2026-11-18T18:30:53.861Z",
+    "expiryMonth": 12,
+    "expiryYear": 2035,
+    "first6digits": "400000",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "last4digits": "1234",
+    "network": "mastercard",
+    "subaccountId": "00000000-0000-4000-8000-000000000006",
+    "updatedAt": "2026-11-18T18:30:54.000Z",
+    "_links": {
+      "self": {
+        "href": "/cards/00000000-0000-4000-8000-000000000004"
+      },
+      "cardholder": {
+        "href": "/cards/00000000-0000-4000-8000-000000000004/cardholder"
+      }
+    }
+  }
+}
