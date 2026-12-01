@@ -33,6 +33,12 @@ export interface Problem {
      */
     instance?: string;
     /**
+     * The HTTP status code of the response, repeated in the body.
+     * @type {number}
+     * @memberof Problem
+     */
+    status?: number;
+    /**
      * 
      * @type {string}
      * @memberof Problem
@@ -68,6 +74,7 @@ export function ProblemFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
         
         'type': json['type'] == null ? undefined : json['type'],
         'instance': json['instance'] == null ? undefined : json['instance'],
+        'status': json['status'] == null ? undefined : json['status'],
         'detail': json['detail'],
         'title': json['title'],
     };
@@ -86,6 +93,7 @@ export function ProblemToJSONTyped(value?: Problem | null, ignoreDiscriminator: 
         
         'type': value['type'],
         'instance': value['instance'],
+        'status': value['status'],
         'detail': value['detail'],
         'title': value['title'],
     };

@@ -40,7 +40,7 @@ export interface UnprocessableEntity {
 export const UnprocessableEntityTitleEnum = {
     UnprocessableEntity: 'Unprocessable Entity'
 } as const;
-export type UnprocessableEntityTitleEnum = typeof UnprocessableEntityTitleEnum[keyof typeof UnprocessableEntityTitleEnum];
+export type UnprocessableEntityTitleEnum = typeof UnprocessableEntityTitleEnum[keyof typeof UnprocessableEntityTitleEnum] | (string & {});
 
 
 /**

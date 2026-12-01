@@ -51,7 +51,7 @@ export function BankLinkLastRejectionFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'institutionName': json['institutionName'] == null ? undefined : json['institutionName'],
+        'institutionName': json['institutionName'] === undefined ? undefined : json['institutionName'] === null ? null : json['institutionName'],
         'at': json['at'] == null ? undefined : (new Date(json['at'])),
     };
 }

@@ -9,7 +9,7 @@
  * Every other event type has `data` as the parsed JSON object. The list of event types is the
  * generated `WebhookCreateParamsEventTypesEnum`, so it follows the spec on each regeneration.
  */
-import { verifyWebhook, WebhookPayloadError, WebhookVerificationError, type WebhookHeaders, type VerifyWebhookOptions } from './webhooks.js';
+import { verifyWebhook, WebhookEventTypeMismatchError, WebhookPayloadError, WebhookVerificationError, type WebhookHeaders, type VerifyWebhookOptions } from './webhooks.js';
 import {
     TransactionFromJSON,
     TransactionMessageFromJSON,
@@ -21,6 +21,8 @@ import {
     type TransactionMessage,
 } from './models/index.js';
 import { TransactionDateTime } from './transaction-date-time.js';
+import { SCHEMAS } from './client/schemas.js';
+import { deliveryEventType } from './webhook-body-type.js';
 
 /**
  * A transaction message as a transaction webhook carries it under `_embedded.messages`: a projection
@@ -111,6 +113,18 @@ const shapes: { [K in ModelledEventType]: (value: object) => boolean } = {
     'transaction.updated': instanceOfTransaction,
 };
 
+/** The required fields of each typed payload, from the API definition (named in WebhookPayloadError). */
+const REQUIRED: { [K in ModelledEventType]: readonly string[] } = {
+    'transactionmessage.created': requiredOf('transaction-message'),
+    'transaction.created': requiredOf('transaction'),
+    'transaction.updated': requiredOf('transaction'),
+};
+
+function requiredOf(schema: string): readonly string[] {
+    const found = (SCHEMAS.main as Record<string, { required?: string[] }>)[schema];
+    return found?.required ?? [];
+}
+
 const converters: { [K in ModelledEventType]: (json: unknown) => WebhookEventPayloads[K] } = {
     'transactionmessage.created': TransactionMessageFromJSON,
     'transaction.created': transactionWithMessages,
@@ -121,11 +135,13 @@ const converters: { [K in ModelledEventType]: (json: unknown) => WebhookEventPay
  * Verifies a webhook delivery (as `verifyWebhook` does) and returns it as a typed event.
  *
  * The signature covers the delivery id, the timestamp and the body, not the `webhook-event-type`
- * header that `type` comes from. Trust `data` (signed); treat `type` as a routing hint, and when the
- * difference matters, check that `data` has the shape you expect (for example its `_links.self`).
+ * header. So the signed body must fit the type the header names (its `_links.self`, or the fields
+ * only that event has), or the delivery is refused with WebhookEventTypeMismatchError. The header
+ * still picks between a resource's created and updated events, which have the same body.
  *
  * @throws WebhookVerificationError if the signature or timestamp is refused, or the
- *   `webhook-event-type` header is missing
+ *   `webhook-event-type` header is missing; WebhookEventTypeMismatchError when the signed body
+ *   does not fit the type the header names
  * @throws WebhookPayloadError (a WebhookVerificationError) if the body is signed but is not JSON,
  *   not an object, or lacks a field its event type's payload requires
  * @throws RangeError for a configuration mistake (see `verifyWebhook`)
@@ -137,10 +153,15 @@ export function constructWebhookEvent(
     options: VerifyWebhookOptions = {},
 ): WebhookEvent {
     const json = verifyWebhook<Record<string, unknown>>(payload, headers, secret, options);
-    const type = header(headers, 'webhook-event-type');
-    if (!type) {
-        throw new WebhookVerificationError('Missing webhook-event-type header');
+    // The signed body's eventType when it has one; else the unsigned header, which the signed body
+    // must fit.
+    const decided = deliveryEventType(json, header(headers, 'webhook-event-type'));
+    if ('refused' in decided) {
+        throw decided.mismatch
+            ? new WebhookEventTypeMismatchError(`Refused webhook delivery: ${decided.refused}`)
+            : new WebhookVerificationError(decided.refused);
     }
+    const type = decided.type;
     const id = (header(headers, 'webhook-id') ?? header(headers, 'svix-id'))!;
     const timestamp = new Date(Number(header(headers, 'webhook-timestamp') ?? header(headers, 'svix-timestamp')) * 1000);
     return eventFromVerifiedBody(json, type, id, timestamp);
@@ -224,7 +245,10 @@ function eventFromVerifiedBody(json: unknown, type: string, id: string, timestam
         throw notThisEvent(`the body is ${json === null ? 'null' : Array.isArray(json) ? 'an array' : typeof json}, not an object`);
     }
     if (!shapes[modelled](json)) {
-        throw notThisEvent('a field the event needs is missing');
+        const missing = (REQUIRED[modelled] ?? []).filter((name) => (json as Record<string, unknown>)[name] === undefined);
+        throw notThisEvent(missing.length
+            ? `missing required field${missing.length > 1 ? 's' : ''} ${missing.map((name) => `$.${name}`).join(', ')}`
+            : 'a field the event needs is missing');
     }
     let data: unknown;
     try {

@@ -65,10 +65,10 @@ export function NetworkBulkConfirmationBinInfoFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-        'issuerName': json['issuerName'] == null ? undefined : json['issuerName'],
-        'issuerCountry': json['issuerCountry'] == null ? undefined : json['issuerCountry'],
-        'type': json['type'] == null ? undefined : json['type'],
-        'fundingType': json['fundingType'] == null ? undefined : json['fundingType'],
+        'issuerName': json['issuerName'] === undefined ? undefined : json['issuerName'] === null ? null : json['issuerName'],
+        'issuerCountry': json['issuerCountry'] === undefined ? undefined : json['issuerCountry'] === null ? null : json['issuerCountry'],
+        'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
+        'fundingType': json['fundingType'] === undefined ? undefined : json['fundingType'] === null ? null : json['fundingType'],
     };
 }
 

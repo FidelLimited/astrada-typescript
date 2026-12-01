@@ -5,7 +5,7 @@
 
 ### `state`
 
-`string`, optional
+`string`, required
 
 One of: `deactivated`. A value the SDK does not know yet is passed through as a plain string.
 

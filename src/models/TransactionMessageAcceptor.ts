@@ -86,13 +86,13 @@ export function TransactionMessageAcceptorFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'acquirerId': json['acquirerId'],
-        'city': json['city'],
-        'country': json['country'] == null ? undefined : json['country'],
-        'id': json['id'],
-        'mcc': json['mcc'],
-        'name': json['name'],
-        'state': json['state'],
+        'acquirerId': json['acquirerId'] == null ? null : json['acquirerId'],
+        'city': json['city'] == null ? null : json['city'],
+        'country': json['country'] === undefined ? undefined : json['country'] === null ? null : json['country'],
+        'id': json['id'] == null ? null : json['id'],
+        'mcc': json['mcc'] == null ? null : json['mcc'],
+        'name': json['name'] == null ? null : json['name'],
+        'state': json['state'] == null ? null : json['state'],
     };
 }
 

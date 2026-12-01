@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime.js';
 /**
- * The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk-unified`, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without `textVersionId` is accepted but not kept.
+ * The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk-unified`, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without `textVersionId` is accepted but not kept. A consent that does not pass these checks is dropped, never refused; the request still succeeds.
  * 
  * @export
  * @interface BankLinkConsent
@@ -39,6 +39,18 @@ export interface BankLinkConsent {
      */
     textHash?: string;
     /**
+     * The id of the Astrada terms text the SDK showed.
+     * @type {string}
+     * @memberof BankLinkConsent
+     */
+    customerTermsVersionId?: string;
+    /**
+     * `sha256:` and the lowercase hex SHA-256 of the terms text named by `customerTermsVersionId`.
+     * @type {string}
+     * @memberof BankLinkConsent
+     */
+    customerTermsHash?: string;
+    /**
      * The SDK release that collected the consent.
      * @type {string}
      * @memberof BankLinkConsent
@@ -60,7 +72,7 @@ export interface BankLinkConsent {
 export const BankLinkConsentChannelEnum = {
     SdkUnified: 'sdk-unified'
 } as const;
-export type BankLinkConsentChannelEnum = typeof BankLinkConsentChannelEnum[keyof typeof BankLinkConsentChannelEnum];
+export type BankLinkConsentChannelEnum = typeof BankLinkConsentChannelEnum[keyof typeof BankLinkConsentChannelEnum] | (string & {});
 
 
 /**
@@ -84,6 +96,8 @@ export function BankLinkConsentFromJSONTyped(json: any, ignoreDiscriminator: boo
         'channel': json['channel'],
         'textVersionId': json['textVersionId'] == null ? undefined : json['textVersionId'],
         'textHash': json['textHash'] == null ? undefined : json['textHash'],
+        'customerTermsVersionId': json['customerTermsVersionId'] == null ? undefined : json['customerTermsVersionId'],
+        'customerTermsHash': json['customerTermsHash'] == null ? undefined : json['customerTermsHash'],
         'sdkVersion': json['sdkVersion'] == null ? undefined : json['sdkVersion'],
         'variables': json['variables'] == null ? undefined : json['variables'],
     };
@@ -103,6 +117,8 @@ export function BankLinkConsentToJSONTyped(value?: BankLinkConsent | null, ignor
         'channel': value['channel'],
         'textVersionId': value['textVersionId'],
         'textHash': value['textHash'],
+        'customerTermsVersionId': value['customerTermsVersionId'],
+        'customerTermsHash': value['customerTermsHash'],
         'sdkVersion': value['sdkVersion'],
         'variables': value['variables'],
     };

@@ -53,19 +53,25 @@ export interface Card {
      */
     id: string;
     /**
+     * The unique identifier of the account related to this entity.
+     * @type {string}
+     * @memberof Card
+     */
+    accountId?: string;
+    /**
      * The unique identifier of the subaccount related to this entity.
      * @type {string}
      * @memberof Card
      */
     subaccountId: string;
     /**
-     * The month that the card will expire in MM format.
+     * The month the card expires, 1 to 12. A card from a bank sign-in shows 12/2099 until the card is entered by number. When the issuer sends no expiry, Astrada sets a date 24 months after it first received the card.
      * @type {number}
      * @memberof Card
      */
     expiryMonth: number;
     /**
-     * The year that the card will expire in YYYY format.
+     * The year the card expires, in YYYY format. See `expiryMonth` for the values that stand in for a missing expiry.
      * @type {number}
      * @memberof Card
      */
@@ -87,10 +93,9 @@ export interface Card {
      */
     last4digits: string;
     /**
-     * The card network that processes payments for this card. `amex` and `null` occur only
-     * on bank-derived cards: Amex-institution connections mint `amex`; other institutions
-     * cannot reveal the network from bank data, so it stays `null` until the card is
-     * PAN-enrolled (upgrade-in-place).
+     * The card network that processes payments for this card. `null` occurs only on
+     * bank-derived cards whose institution cannot reveal the network from bank data, until
+     * the card is PAN-enrolled (upgrade-in-place).
      * 
      * @type {string}
      * @memberof Card
@@ -125,7 +130,7 @@ export const CardNetworkEnum = {
     Mastercard: 'mastercard',
     Amex: 'amex'
 } as const;
-export type CardNetworkEnum = typeof CardNetworkEnum[keyof typeof CardNetworkEnum];
+export type CardNetworkEnum = typeof CardNetworkEnum[keyof typeof CardNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -142,7 +147,7 @@ export const CardCountryEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
-export type CardCountryEnum = typeof CardCountryEnum[keyof typeof CardCountryEnum];
+export type CardCountryEnum = typeof CardCountryEnum[keyof typeof CardCountryEnum] | (string & {});
 
 
 /**
@@ -174,12 +179,13 @@ export function CardFromJSONTyped(json: any, ignoreDiscriminator: boolean): Card
         '_links': CardLinksFromJSON(json['_links']),
         '_embedded': json['_embedded'] == null ? undefined : CardEmbeddedFromJSON(json['_embedded']),
         'id': json['id'],
+        'accountId': json['accountId'] == null ? undefined : json['accountId'],
         'subaccountId': json['subaccountId'],
         'expiryMonth': json['expiryMonth'],
         'expiryYear': json['expiryYear'],
-        'first6digits': json['first6digits'] == null ? undefined : json['first6digits'],
+        'first6digits': json['first6digits'] === undefined ? undefined : json['first6digits'] === null ? null : json['first6digits'],
         'last4digits': json['last4digits'],
-        'network': json['network'] == null ? undefined : json['network'],
+        'network': json['network'] === undefined ? undefined : json['network'] === null ? null : json['network'],
         'country': json['country'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
@@ -200,6 +206,7 @@ export function CardToJSONTyped(value?: Card | null, ignoreDiscriminator: boolea
         '_links': CardLinksToJSON(value['_links']),
         '_embedded': CardEmbeddedToJSON(value['_embedded']),
         'id': value['id'],
+        'accountId': value['accountId'],
         'subaccountId': value['subaccountId'],
         'expiryMonth': value['expiryMonth'],
         'expiryYear': value['expiryYear'],

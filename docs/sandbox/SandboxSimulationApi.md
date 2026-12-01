@@ -90,7 +90,7 @@ Nothing (an empty response).
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -165,7 +165,7 @@ Nothing (an empty response).
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -242,7 +242,7 @@ Nothing (an empty response).
 | **202** | Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -318,7 +318,7 @@ Nothing (an empty response).
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -397,7 +397,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **202** | Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the `transaction.created` webhook and can be found with `GET /transactions?transactionMessageId=`.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 | **502** | The card could not be read from the sandbox API. Retry the request. |
@@ -484,7 +484,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **202** | Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the `transaction.updated` webhook.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **409** | Request conflict with the current state of the target resource |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
@@ -575,7 +575,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **202** | Accepted. The transaction messages were published and are processed asynchronously.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).

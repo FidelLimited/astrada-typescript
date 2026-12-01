@@ -44,7 +44,7 @@ export const BankLinkFiltersAccountTypesEnum = {
     Savings: 'savings',
     Credit: 'credit'
 } as const;
-export type BankLinkFiltersAccountTypesEnum = typeof BankLinkFiltersAccountTypesEnum[keyof typeof BankLinkFiltersAccountTypesEnum];
+export type BankLinkFiltersAccountTypesEnum = typeof BankLinkFiltersAccountTypesEnum[keyof typeof BankLinkFiltersAccountTypesEnum] | (string & {});
 
 
 /**

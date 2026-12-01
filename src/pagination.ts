@@ -31,12 +31,17 @@ function nextFromLink(href: string): Partial<PageParams> | undefined {
     const next: Partial<PageParams> = {};
     const cursor = query.get('cursor');
     const offset = query.get('offset');
-    if (cursor !== null) next.cursor = cursor;
-    if (offset !== null && Number.isFinite(Number(offset))) next.offset = Number(offset);
+    // An empty `cursor=` or `offset=` means no next page.
+    if (cursor) next.cursor = cursor;
+    if (offset && Number.isFinite(Number(offset))) next.offset = Number(offset);
     return Object.keys(next).length ? next : undefined;
 }
 
 function readPage(page: any): { items: unknown[]; next?: Partial<PageParams> } {
+    if (page && Array.isArray(page.items) && typeof page.hasMore === 'boolean') {
+        // A page of the Astrada client: { items, hasMore, nextCursor }.
+        return { items: page.items, next: page.hasMore && typeof page.nextCursor === 'string' ? { cursor: page.nextCursor } : undefined };
+    }
     if (page && Array.isArray(page.items)) {
         const pagination = page.pagination;
         const next = pagination && pagination.hasMore && pagination.cursor ? { cursor: String(pagination.cursor) } : undefined;
@@ -62,6 +67,9 @@ function readPage(page: any): { items: unknown[]; next?: Partial<PageParams> } {
  * @param list a list method, called with `params` plus the next page's `cursor` or `offset`
  * @param params the first page's parameters (filters and `limit`); string literals keep their
  *   literal type, so enum filters such as `state: 'failed'` type-check
+ * @deprecated Since 3.0: use the client's `listAll`, as in
+ *   `for await (const s of astrada.subaccounts.listAll({ limit: 100 }))`. paginate still takes a
+ *   client list method (`paginate(astrada.subaccounts.list)`) as well as an API class method.
  */
 export async function* paginate<const P extends object, R>(
     list: (params: P) => Promise<R>,
@@ -95,7 +103,10 @@ export async function* paginate<const P extends object, R>(
     }
 }
 
-/** Collects every item of a list endpoint into an array. See `paginate`. */
+/**
+ * Collects every item of a list endpoint into an array. See `paginate`.
+ * @deprecated Since 3.0: use the client's `listAll` with `for await`.
+ */
 export async function listAll<const P extends object, R>(
     list: (params: P) => Promise<R>,
     params: P = {} as P,

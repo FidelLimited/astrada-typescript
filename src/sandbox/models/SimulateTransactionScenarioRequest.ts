@@ -38,8 +38,10 @@ export interface SimulateTransactionScenarioRequest {
      */
     subaccountId: string;
     /**
-     * Optional transaction amount in minor units (cents). When omitted, the
-     * scenario's default amount is used.
+     * Optional transaction amount in minor units, by the currency's ISO 4217
+     * exponent (cents for USD; JPY and KRW have none, so `450` is 450 JPY).
+     * When omitted, the scenario's default amount is used. Amounts you read
+     * back are decimals in the main unit (`4500` USD reads back as `45.00`).
      * 
      * @type {number}
      * @memberof SimulateTransactionScenarioRequest
@@ -105,7 +107,7 @@ export const SimulateTransactionScenarioRequestScenarioEnum = {
     UberTurkeyFxReversal: 'uber_turkey_fx_reversal',
     UberIndiaFxClearing: 'uber_india_fx_clearing'
 } as const;
-export type SimulateTransactionScenarioRequestScenarioEnum = typeof SimulateTransactionScenarioRequestScenarioEnum[keyof typeof SimulateTransactionScenarioRequestScenarioEnum];
+export type SimulateTransactionScenarioRequestScenarioEnum = typeof SimulateTransactionScenarioRequestScenarioEnum[keyof typeof SimulateTransactionScenarioRequestScenarioEnum] | (string & {});
 
 /**
  * @export
@@ -115,7 +117,7 @@ export const SimulateTransactionScenarioRequestNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Amex: 'AMEX'
 } as const;
-export type SimulateTransactionScenarioRequestNetworkEnum = typeof SimulateTransactionScenarioRequestNetworkEnum[keyof typeof SimulateTransactionScenarioRequestNetworkEnum];
+export type SimulateTransactionScenarioRequestNetworkEnum = typeof SimulateTransactionScenarioRequestNetworkEnum[keyof typeof SimulateTransactionScenarioRequestNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -129,7 +131,7 @@ export const SimulateTransactionScenarioRequestSourceEnum = {
     Vcf: 'vcf',
     Vop: 'vop'
 } as const;
-export type SimulateTransactionScenarioRequestSourceEnum = typeof SimulateTransactionScenarioRequestSourceEnum[keyof typeof SimulateTransactionScenarioRequestSourceEnum];
+export type SimulateTransactionScenarioRequestSourceEnum = typeof SimulateTransactionScenarioRequestSourceEnum[keyof typeof SimulateTransactionScenarioRequestSourceEnum] | (string & {});
 
 
 /**

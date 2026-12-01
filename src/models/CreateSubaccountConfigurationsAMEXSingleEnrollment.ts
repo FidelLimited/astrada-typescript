@@ -40,7 +40,7 @@ export interface CreateSubaccountConfigurationsAMEXSingleEnrollment {
 export const CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum];
+export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -48,7 +48,7 @@ export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEn
 export const CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum];
+export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

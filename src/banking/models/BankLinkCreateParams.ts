@@ -114,7 +114,7 @@ export const BankLinkCreateParamsProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
-export type BankLinkCreateParamsProviderEnum = typeof BankLinkCreateParamsProviderEnum[keyof typeof BankLinkCreateParamsProviderEnum];
+export type BankLinkCreateParamsProviderEnum = typeof BankLinkCreateParamsProviderEnum[keyof typeof BankLinkCreateParamsProviderEnum] | (string & {});
 
 /**
  * @export
@@ -123,7 +123,7 @@ export const BankLinkCreateParamsPersonaEnum = {
     Admin: 'admin',
     Cardholder: 'cardholder'
 } as const;
-export type BankLinkCreateParamsPersonaEnum = typeof BankLinkCreateParamsPersonaEnum[keyof typeof BankLinkCreateParamsPersonaEnum];
+export type BankLinkCreateParamsPersonaEnum = typeof BankLinkCreateParamsPersonaEnum[keyof typeof BankLinkCreateParamsPersonaEnum] | (string & {});
 
 
 /**

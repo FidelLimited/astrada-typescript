@@ -109,7 +109,7 @@ export const FailureReasonCategoryEnum = {
     TemporaryIssue: 'temporary_issue',
     ProcessingError: 'processing_error'
 } as const;
-export type FailureReasonCategoryEnum = typeof FailureReasonCategoryEnum[keyof typeof FailureReasonCategoryEnum];
+export type FailureReasonCategoryEnum = typeof FailureReasonCategoryEnum[keyof typeof FailureReasonCategoryEnum] | (string & {});
 
 
 /**

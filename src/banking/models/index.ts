@@ -56,3 +56,4 @@ export * from './TransactionMatchCardTransaction.js';
 export * from './TransactionMatchLinks.js';
 export * from './TransactionMatchList.js';
 export * from './TransactionMatchReason.js';
+export * from './TransactionMatchReasonValue.js';

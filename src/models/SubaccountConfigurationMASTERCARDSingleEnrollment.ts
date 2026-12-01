@@ -68,7 +68,7 @@ export const SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum = {
     Aus: 'AUS',
     Nzl: 'NZL'
 } as const;
-export type SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum];
+export type SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
@@ -76,7 +76,7 @@ export type SubaccountConfigurationMASTERCARDSingleEnrollmentCountriesEnum = typ
 export const SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum];
+export type SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -84,7 +84,7 @@ export type SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedCardTypesEnu
 export const SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum];
+export type SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

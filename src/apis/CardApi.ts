@@ -20,6 +20,7 @@ import type {
   Cardholder,
   CardholderUpdateParams,
   Problem,
+  UnprocessableEntity,
   ValidationProblem,
 } from '../models/index.js';
 import {
@@ -33,6 +34,8 @@ import {
     CardholderUpdateParamsToJSON,
     ProblemFromJSON,
     ProblemToJSON,
+    UnprocessableEntityFromJSON,
+    UnprocessableEntityToJSON,
     ValidationProblemFromJSON,
     ValidationProblemToJSON,
 } from '../models/index.js';
@@ -64,6 +67,9 @@ export interface UpdateCardholderRequest {
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class CardApi extends runtime.BaseAPI {
 
@@ -228,7 +234,7 @@ export class CardApi extends runtime.BaseAPI {
     }
 
     /**
-     * Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.  **Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada. 
+     * Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.  A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers `422` for it.  **Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada. 
      * Update cardholder information
      */
     async updateCardholderRaw(requestParameters: UpdateCardholderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Cardholder>> {
@@ -273,7 +279,7 @@ export class CardApi extends runtime.BaseAPI {
     }
 
     /**
-     * Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.  **Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada. 
+     * Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.  A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers `422` for it.  **Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada. 
      * Update cardholder information
      */
     async updateCardholder(requestParameters: UpdateCardholderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Cardholder> {

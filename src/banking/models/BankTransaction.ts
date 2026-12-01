@@ -79,10 +79,10 @@ export interface BankTransaction {
     matchId: string | null;
     /**
      * The date the transaction was posted, in YYYY-MM-DD format.
-     * @type {Date}
+     * @type {string}
      * @memberof BankTransaction
      */
-    date: Date;
+    date: string;
     /**
      * The transaction amount.
      * @type {number}
@@ -167,7 +167,7 @@ export const BankTransactionTransactionTypeEnum = {
     Debit: 'debit',
     Credit: 'credit'
 } as const;
-export type BankTransactionTransactionTypeEnum = typeof BankTransactionTransactionTypeEnum[keyof typeof BankTransactionTransactionTypeEnum];
+export type BankTransactionTransactionTypeEnum = typeof BankTransactionTransactionTypeEnum[keyof typeof BankTransactionTransactionTypeEnum] | (string & {});
 
 /**
  * @export
@@ -178,7 +178,7 @@ export const BankTransactionSourceEnum = {
     MastercardUs: 'MASTERCARD_US',
     MastercardEu: 'MASTERCARD_EU'
 } as const;
-export type BankTransactionSourceEnum = typeof BankTransactionSourceEnum[keyof typeof BankTransactionSourceEnum];
+export type BankTransactionSourceEnum = typeof BankTransactionSourceEnum[keyof typeof BankTransactionSourceEnum] | (string & {});
 
 /**
  * @export
@@ -190,7 +190,7 @@ export const BankTransactionStatusEnum = {
     EarlyCleared: 'early_cleared',
     Superseded: 'superseded'
 } as const;
-export type BankTransactionStatusEnum = typeof BankTransactionStatusEnum[keyof typeof BankTransactionStatusEnum];
+export type BankTransactionStatusEnum = typeof BankTransactionStatusEnum[keyof typeof BankTransactionStatusEnum] | (string & {});
 
 
 /**
@@ -233,18 +233,18 @@ export function BankTransactionFromJSONTyped(json: any, ignoreDiscriminator: boo
         'accountId': json['accountId'],
         'subaccountId': json['subaccountId'],
         'bankAccountId': json['bankAccountId'],
-        'cardId': json['cardId'],
-        'matchId': json['matchId'],
-        'date': (new Date(json['date'])),
+        'cardId': json['cardId'] == null ? null : json['cardId'],
+        'matchId': json['matchId'] == null ? null : json['matchId'],
+        'date': json['date'],
         'amount': json['amount'],
         'currency': json['currency'],
-        'description': json['description'],
-        'merchantName': json['merchantName'],
+        'description': json['description'] == null ? null : json['description'],
+        'merchantName': json['merchantName'] == null ? null : json['merchantName'],
         'category': json['category'] == null ? null : json['category'],
         'transactionType': json['transactionType'],
         'source': json['source'],
         'status': json['status'],
-        'settlement': BankTransactionSettlementFromJSON(json['settlement']),
+        'settlement': json['settlement'] == null ? null : BankTransactionSettlementFromJSON(json['settlement']),
         'createdAt': (new Date(json['createdAt'])),
     };
 }
@@ -267,7 +267,7 @@ export function BankTransactionToJSONTyped(value?: BankTransaction | null, ignor
         'bankAccountId': value['bankAccountId'],
         'cardId': value['cardId'],
         'matchId': value['matchId'],
-        'date': value['date'].toISOString().substring(0,10),
+        'date': value['date'],
         'amount': value['amount'],
         'currency': value['currency'],
         'description': value['description'],

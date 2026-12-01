@@ -54,7 +54,7 @@ export const BankTransactionSettlementStateEnum = {
     EarlyCleared: 'early_cleared',
     Superseded: 'superseded'
 } as const;
-export type BankTransactionSettlementStateEnum = typeof BankTransactionSettlementStateEnum[keyof typeof BankTransactionSettlementStateEnum];
+export type BankTransactionSettlementStateEnum = typeof BankTransactionSettlementStateEnum[keyof typeof BankTransactionSettlementStateEnum] | (string & {});
 
 /**
  * @export
@@ -63,7 +63,7 @@ export const BankTransactionSettlementEmissionTypeEnum = {
     EarlyClearing: 'early_clearing',
     BankOnly: 'bank_only'
 } as const;
-export type BankTransactionSettlementEmissionTypeEnum = typeof BankTransactionSettlementEmissionTypeEnum[keyof typeof BankTransactionSettlementEmissionTypeEnum];
+export type BankTransactionSettlementEmissionTypeEnum = typeof BankTransactionSettlementEmissionTypeEnum[keyof typeof BankTransactionSettlementEmissionTypeEnum] | (string & {});
 
 
 /**
@@ -89,8 +89,8 @@ export function BankTransactionSettlementFromJSONTyped(json: any, ignoreDiscrimi
         
         'state': json['state'],
         'emissionType': json['emissionType'],
-        'emittedAt': (json['emittedAt'] == null ? null : new Date(json['emittedAt'])),
-        'supersededAt': (json['supersededAt'] == null ? null : new Date(json['supersededAt'])),
+        'emittedAt': json['emittedAt'] == null ? null : (new Date(json['emittedAt'])),
+        'supersededAt': json['supersededAt'] == null ? null : (new Date(json['supersededAt'])),
     };
 }
 

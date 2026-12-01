@@ -80,7 +80,7 @@ export const VerificationPolicyStripeValidationLevelEnum = {
     Medium: 'MEDIUM',
     Low: 'LOW'
 } as const;
-export type VerificationPolicyStripeValidationLevelEnum = typeof VerificationPolicyStripeValidationLevelEnum[keyof typeof VerificationPolicyStripeValidationLevelEnum];
+export type VerificationPolicyStripeValidationLevelEnum = typeof VerificationPolicyStripeValidationLevelEnum[keyof typeof VerificationPolicyStripeValidationLevelEnum] | (string & {});
 
 
 /**
@@ -100,9 +100,9 @@ export function VerificationPolicyFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'stripeValidationLevel': json['stripeValidationLevel'] == null ? undefined : json['stripeValidationLevel'],
-        'sandbox': json['sandbox'] == null ? undefined : json['sandbox'],
-        'failedAttemptLockout': json['failedAttemptLockout'] == null ? undefined : json['failedAttemptLockout'],
+        'stripeValidationLevel': json['stripeValidationLevel'] === undefined ? undefined : json['stripeValidationLevel'] === null ? null : json['stripeValidationLevel'],
+        'sandbox': json['sandbox'] === undefined ? undefined : json['sandbox'] === null ? null : json['sandbox'],
+        'failedAttemptLockout': json['failedAttemptLockout'] === undefined ? undefined : json['failedAttemptLockout'] === null ? null : json['failedAttemptLockout'],
     };
 }
 

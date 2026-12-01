@@ -138,7 +138,8 @@ test('an error answer throws the status subclass with the problem body read', as
       assert.equal(err.code, 'CARD_ENROLLMENT_OFF');
       assert.equal(err.detail, problem.detail);
       assert.deepEqual(err.errors, []);
-      assert.equal(err.message, '409 Conflict (CARD_ENROLLMENT_OFF): Card enrollment is off for this subaccount.');
+      // Since 3.0 the message ends with the request and correlation ids.
+      assert.equal(err.message, `409 Conflict (CARD_ENROLLMENT_OFF): Card enrollment is off for this subaccount. Request id: none (correlation id ${err.correlationId})`);
       return true;
     },
   );
@@ -814,7 +815,13 @@ test('constructWebhookEvent verifies and types the event', () => {
   assert.equal(event.data.status, 'PENDING');
   assert.ok(event.data.createdAt instanceof Date);
 
-  const other = sdk.constructWebhookEvent(body, { ...headers, 'webhook-event-type': 'something.new' }, secret);
+  // Since 3.0 the body must fit a known type the header names; a type newer than the SDK passes,
+  // whatever its body (here a transaction body).
+  assert.throws(() => sdk.constructWebhookEvent(body, { ...headers, 'webhook-event-type': 'cardholder.updated' }, secret), sdk.WebhookEventTypeMismatchError);
+  assert.equal(sdk.constructWebhookEvent(body, { ...headers, 'webhook-event-type': 'transaction.deleted' }, secret).type, 'transaction.deleted');
+  const newBody = JSON.stringify({ id: 'x1', createdAt: '2026-01-01T00:00:00Z' });
+  const newSignature = createHmac('sha256', key).update(`${id}.${timestamp}.${newBody}`).digest('base64');
+  const other = sdk.constructWebhookEvent(newBody, { ...headers, 'webhook-signature': `v1,${newSignature}`, 'webhook-event-type': 'something.new' }, secret);
   assert.equal(other.type, 'something.new');
   assert.equal(other.data.createdAt, '2026-01-01T00:00:00Z');
 
@@ -1123,10 +1130,12 @@ test('constructWebhookEvent: an empty, null, non-JSON or mismatched signed body 
     transactionCurrency: 'USD', transactionHoldAmount: 45, transactionOccurrenceDate: null, transactionSettledAmount: 0,
     createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z',
   });
-  const cases = [['{}', 'transaction.created'], ['null', 'transaction.created'], ['[]', 'transaction.created'],
-    ['not json', 'transaction.created'], [transaction, 'transactionmessage.created']];
-  for (const [body, type] of cases) {
-    assert.throws(signed(body, type), (e) => e instanceof sdk.WebhookPayloadError && e.name === 'WebhookPayloadError', `${type}: ${body.slice(0, 20)}`);
+  assert.throws(signed('not json', 'transaction.created'), (e) => e instanceof sdk.WebhookPayloadError && e.name === 'WebhookPayloadError');
+  // Since 3.0 the signed body must fit the type the unsigned header names: an empty, null or array
+  // body, or another resource, under a known type is refused like a bad signature.
+  for (const [body, type] of [['{}', 'transaction.created'], ['null', 'transaction.created'], ['[]', 'transaction.created'], [transaction, 'transactionmessage.created']]) {
+    assert.throws(signed(body, type), (e) => e instanceof sdk.WebhookEventTypeMismatchError && e instanceof sdk.WebhookVerificationError
+      && !(e instanceof sdk.WebhookPayloadError), `${type}: ${body.slice(0, 20)}`);
   }
   assert.equal(signed(transaction, 'transaction.created')().data.id, 't1');
   assert.equal(signed('{}', 'something.new')().data.constructor, Object); // unmodelled types stay as they are

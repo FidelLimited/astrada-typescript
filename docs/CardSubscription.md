@@ -51,8 +51,13 @@ network (e.g. Mastercard Smart Data `I` status): it is customer-visible but has 
 transaction. It exits only by promotion to `active` (a later roster `active` record or the card's first
 clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.
 
+`creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is
+being set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while
+a `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read
+either one, read the subscription again later. Neither can be used as a `state` filter.
 
-One of: `pending`, `active`, `deactivated`, `expired`, `reqSCA`, `failed-to-create`. A value the SDK does not know yet is passed through as a plain string.
+
+One of: `creating`, `pending`, `active`, `deactivating`, `deactivated`, `expired`, `reqSCA`, `failed-to-create`. A value the SDK does not know yet is passed through as a plain string.
 
 ### `deactivationReason`
 
@@ -73,7 +78,7 @@ Date and time when this card subscription will be activated and start receiving 
 
 `Date`, required
 
-Date and time when this card subscription will become expired and stop receiving data, in UTC, following ISO 8601 format.
+The card's expiry (the end of its expiry month), in UTC, following ISO 8601 format. A `pending` subscription moves to `expired` when it passes; an `active` one keeps receiving data. On a deactivated subscription it is the time of deactivation.
 
 ### `networkBulkFeedId`
 
@@ -91,7 +96,7 @@ The bank account this subscription's card was originally materialized from; pres
 
 `string`, required
 
-The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference.
+The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.
 
 One of: `cardholder-single`, `network-bulk`, `bank-feed`. A value the SDK does not know yet is passed through as a plain string.
 

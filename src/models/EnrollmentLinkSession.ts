@@ -77,7 +77,7 @@ export const EnrollmentLinkSessionStateEnum = {
     Completed: 'completed',
     Expired: 'expired'
 } as const;
-export type EnrollmentLinkSessionStateEnum = typeof EnrollmentLinkSessionStateEnum[keyof typeof EnrollmentLinkSessionStateEnum];
+export type EnrollmentLinkSessionStateEnum = typeof EnrollmentLinkSessionStateEnum[keyof typeof EnrollmentLinkSessionStateEnum] | (string & {});
 
 
 /**

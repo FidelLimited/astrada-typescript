@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0 (2026-12-01)
+
+- feat!: SDK 3.0 Astrada client with wire-faithful data (SHIP-7763)
+- fix: accept a pattern-described local dateTime from the spec
+
 ## 2.0.2 (2026-11-30)
 
 - fix(docs): llms link checks, split llms-full into parts

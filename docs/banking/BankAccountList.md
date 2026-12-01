@@ -47,6 +47,9 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
       "state": "active",
       "subscriptionState": "active",
       "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+      "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+      "institutionLastFailedAt": null,
+      "institutionHealth": null,
       "createdAt": "2025-10-03T10:55:42.000Z",
       "updatedAt": "2025-10-03T10:55:42.000Z"
     },
@@ -77,6 +80,9 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
       "state": "active",
       "subscriptionState": "active",
       "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+      "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+      "institutionLastFailedAt": null,
+      "institutionHealth": null,
       "createdAt": "2025-10-03T10:55:42.000Z",
       "updatedAt": "2025-10-03T10:55:42.000Z"
     }

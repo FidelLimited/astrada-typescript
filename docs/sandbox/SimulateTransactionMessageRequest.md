@@ -37,8 +37,10 @@ One of: `authorization`, `adjustment`, `reversal`, `settlement`, `refund`. A val
 
 `number`, optional
 
-Amount in minor units of the transaction's currency. See `type` for
-which types require it and what it defaults to otherwise.
+Amount in minor units of the transaction's currency, by its ISO 4217
+exponent (`4500` for 45.00 USD, `450` for 450 JPY). See `type` for
+which types require it and what it defaults to otherwise. Amounts you
+read back are decimals in the main unit.
 
 
 ### `dateTime`
@@ -52,9 +54,11 @@ message is already ahead of the clock (an end-of-day message, see below),
 the time of the request. Set an earlier value to backdate a message (for
 example an authorization that joins a settlement-first transaction).
 
-As in production, Visa settlements and reversals and Amex settlements
+As in production, Visa settlements and refunds and Amex settlements
 are published with an end-of-day `dateTime`: the UTC date of this value
-at `23:59:59Z`.
+at `23:59:59Z`. Mastercard settlements and refunds carry the date of
+this value at `23:59:59`, with no `Z`. Every other message keeps this
+value's time.
 
 
 ## Example

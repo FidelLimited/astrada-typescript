@@ -1,6 +1,6 @@
 {
   "name": "@astrada.co/ts-astrada-sdk",
-  "version": "2.0.2",
+  "version": "3.0.0",
   "description": "Astrada's API client SDK for JavaScript/TypeScript",
   "author": "Peter Swanson <email@peterswanson.tech>",
   "contributors": [
@@ -35,12 +35,25 @@
         "default": "./dist/testing/index.js"
       }
     },
+    "./types": {
+      "import": {
+        "types": "./dist/esm/types.d.ts",
+        "default": "./dist/esm/types.js"
+      },
+      "require": {
+        "types": "./dist/types.d.ts",
+        "default": "./dist/types.js"
+      }
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": {
       "testing": [
         "./dist/testing/index.d.ts"
+      ],
+      "types": [
+        "./dist/types.d.ts"
       ]
     }
   },
@@ -50,17 +63,19 @@
   },
   "scripts": {
     "prebuild": "rm -rf dist",
-    "build": "tsc && tsc -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "build": "node node_modules/typescript/bin/tsc && node node_modules/typescript/bin/tsc -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
     "prepare": "npm run build",
     "test": "node --test test/*.test.mjs",
     "test:snippets": "node test/check-snippets.mjs",
+    "test:snippets:ts50": "SNIPPETS_TYPESCRIPT=typescript50 node test/check-snippets.mjs",
     "docs:api": "typedoc --options typedoc.json --out api-docs --readme README.md && typedoc --options typedoc.json --out api-docs/md/reference --readme none --plugin typedoc-plugin-markdown && node tools/llms.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typedoc": "0.28.20",
     "typedoc-plugin-markdown": "4.14.1",
-    "typescript": "^4.0 || ^5.0"
+    "typescript": "^4.0 || ^5.0",
+    "typescript50": "npm:typescript@5.0.4"
   },
   "publishConfig": {
     "access": "public",

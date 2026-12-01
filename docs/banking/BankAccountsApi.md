@@ -234,6 +234,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "state": "active",
   "subscriptionState": "active",
   "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+  "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+  "institutionLastFailedAt": null,
+  "institutionHealth": null,
   "createdAt": "2025-10-03T10:55:42.000Z",
   "updatedAt": "2025-10-03T10:55:42.000Z"
 }
@@ -413,6 +416,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
       "state": "active",
       "subscriptionState": "active",
       "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+      "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+      "institutionLastFailedAt": null,
+      "institutionHealth": null,
       "createdAt": "2025-10-03T10:55:42.000Z",
       "updatedAt": "2025-10-03T10:55:42.000Z"
     },
@@ -443,6 +449,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
       "state": "active",
       "subscriptionState": "active",
       "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+      "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+      "institutionLastFailedAt": null,
+      "institutionHealth": null,
       "createdAt": "2025-10-03T10:55:42.000Z",
       "updatedAt": "2025-10-03T10:55:42.000Z"
     }
@@ -479,6 +488,8 @@ Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.
 Refresh bank account
 
 Creates a new hosted link URL for the user to re-authenticate an account in `auth_required`. Any other state answers `400`. To ask the bank for new transactions, use `POST /bank-accounts/{bankAccountId}/transactions/refresh`.
+
+When the bank data provider is temporarily unavailable it answers `503`; try again later.
 
 
 ### Example
@@ -533,6 +544,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **403** | The token does not hold the `banking:write` scope this route needs. |
 | **404** | The resource was not found for this account. |
 | **500** | The service failed while handling the request. |
+| **503** | The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
 
@@ -707,9 +719,9 @@ Update bank account
 
 Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.
 
-Each card in `cardIds` must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.
+Every card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.
 
-A card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the "already linked" `409`, has no `code`. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.
+A card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the "already linked" `409`, has no `code`. If the cards directory cannot be reached, a request that adds cards answers `503` (`CARDS_DIRECTORY_UNAVAILABLE`) and nothing is saved; a request that only removes cards goes through.
 
 `cardIds` is a full replacement. Send `cardIds: []` to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).
 
@@ -781,7 +793,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **403** | The token does not hold the `banking:write` scope this route needs. |
 | **404** | The resource was not found for this account. |
 | **409** | The resource is not in a state that allows this request. |
+| **422** | A card being added is not enrolled in the bank account\'s subaccount. Nothing is saved. |
 | **500** | The service failed while handling the request. |
+| **503** | The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
 

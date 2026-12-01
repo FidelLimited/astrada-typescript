@@ -9,6 +9,7 @@
  * API answers { "statusCode", "message", "code", "error" } and the token endpoint answers in the
  * OAuth2 shape ({ "error", "error_description" }); all three are read into the same fields.
  */
+import { BRAND, brand } from './error-brand.js';
 
 /** One entry of a problem's `errors` list, most often a field that failed validation. */
 export interface ApiErrorItem {
@@ -30,12 +31,70 @@ export interface ApiErrorBody {
     [key: string]: unknown;
 }
 
+/** The base of every error this SDK throws. */
+export class AstradaError extends Error {
+    override name: string = 'AstradaError';
+    /**
+     * The `x-correlation-id` the SDK sent with the call (a new UUID per call, or your
+     * `correlationId`), the same on every retry of it. Undefined when no request was made.
+     */
+    correlationId?: string;
+    /**
+     * The API gateway's id for the request (the `x-amzn-requestid` response header). Quote it to
+     * Astrada support. Undefined when no response came back.
+     */
+    requestId?: string;
+
+    static [Symbol.hasInstance](value: unknown): boolean {
+        if (!Object.prototype.hasOwnProperty.call(this, BRAND)) {
+            return Function.prototype[Symbol.hasInstance].call(this, value);
+        }
+        const wanted = (this as unknown as Record<symbol, string>)[BRAND];
+        if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return false;
+        for (let proto = Object.getPrototypeOf(value); proto; proto = Object.getPrototypeOf(proto)) {
+            const ctor = Object.prototype.hasOwnProperty.call(proto, 'constructor') ? proto.constructor : undefined;
+            if (ctor && Object.prototype.hasOwnProperty.call(ctor, BRAND) && ctor[BRAND] === wanted) return true;
+        }
+        return false;
+    }
+}
+brand(AstradaError, 'AstradaError');
+
+/** The response header with the API gateway's request id. */
+export const REQUEST_ID_HEADER = 'x-amzn-requestid';
+/** The request header with the call's correlation id. */
+export const CORRELATION_ID_HEADER = 'x-correlation-id';
+
+/**
+ * Only for errors of a request that was sent (an answer, or a connection error or timeout); errors
+ * raised before sending (RequiredError, SandboxOnlyError, RangeError) are thrown without the ids.
+ * Sets an error's correlation id and request id (when it has none yet) and ends its message with
+ * "Request id: <requestId> (correlation id <correlationId>)", the same text in the three Astrada
+ * SDKs. Called by the runtime and the client; any other value is returned unchanged.
+ * @internal
+ */
+export function attachRequestIds<E>(error: E, correlationId: string | undefined, response?: Response): E {
+    if (!(error instanceof AstradaError) || correlationId === undefined || error.correlationId !== undefined) {
+        return error;
+    }
+    error.correlationId = correlationId;
+    error.requestId = error.requestId ?? (response?.headers.get(REQUEST_ID_HEADER) || undefined);
+    const separator = /[.!?]$/.test(error.message) ? ' ' : '. ';
+    error.message = `${error.message}${separator}Request id: ${error.requestId ?? 'none'} (correlation id ${correlationId})`;
+    if (typeof error.stack === 'string') {
+        // The stack's first line repeats the message; keep it in step.
+        const firstLineEnd = error.stack.indexOf('\n');
+        error.stack = `${error.name}: ${error.message}${firstLineEnd === -1 ? '' : error.stack.slice(firstLineEnd)}`;
+    }
+    return error;
+}
+
 /**
  * Thrown when the API answers with a status outside 200 to 299. Subclasses name the common cases,
  * so `catch (e) { if (e instanceof NotFoundError) ... }` works; every one of them is also a
- * `ResponseError`.
+ * `ResponseError` and an `AstradaError`.
  */
-export class ResponseError extends Error {
+export class ResponseError extends AstradaError {
     override name: string = 'ResponseError';
     /** The HTTP status, such as 404. */
     readonly status: number;
@@ -43,11 +102,11 @@ export class ResponseError extends Error {
     readonly title?: string;
     /** The problem's `detail`: what went wrong, in words. */
     readonly detail?: string;
-    /** A stable machine-readable code when the API sends one, such as `LINK_NAME_NOT_ALLOWED`. */
+    /** A stable machine-readable code when the API sends one (read from `code` or `errorCode`), such as `LINK_NAME_NOT_ALLOWED`. */
     readonly code?: string;
-    /** Field-level problems, on validation errors. */
+    /** Field-level problems, on validation errors. The same list as `items`. */
     readonly errors: ApiErrorItem[];
-    /** The parsed body, or undefined when it was empty or not JSON. */
+    /** The parsed body, or undefined when it was empty or not JSON. The same object as `raw`. */
     readonly body?: ApiErrorBody;
     /** The response headers. */
     readonly headers: Headers;
@@ -61,30 +120,87 @@ export class ResponseError extends Error {
         this.code = body?.code;
         this.errors = Array.isArray(body?.errors) ? body!.errors : [];
         this.headers = response.headers;
+        this.requestId = response.headers.get(REQUEST_ID_HEADER) ?? undefined;
+    }
+
+    /** Field-level problems, on validation errors (the problem's `errors` list). */
+    get items(): ApiErrorItem[] {
+        return this.errors;
+    }
+
+    /** The error body as the API sent it (parsed JSON), or undefined when it was empty or not JSON. */
+    get raw(): ApiErrorBody | undefined {
+        return this.body;
+    }
+
+    /** The wait the API asked for in `Retry-After`, in seconds, or undefined when it sent none. */
+    get retryAfterSeconds(): number | undefined {
+        const ms = retryAfterMs(this.headers);
+        return ms === undefined ? undefined : ms / 1000;
     }
 }
+brand(ResponseError, 'ResponseError');
 
-/** 400 or 422: the request was refused as invalid; see `errors` for the fields. */
+/**
+ * 400 or 422: the request was refused as invalid; see `items` for the fields.
+ * @deprecated Since 3.0: catch `BadRequestError` (400) or `UnprocessableEntityError` (422). Both are
+ *   still a ValidationError.
+ */
 export class ValidationError extends ResponseError {
     override name = 'ValidationError';
 }
+brand(ValidationError, 'ValidationError');
 
-/** 401: the credentials were refused, or the token request failed. */
-export class AuthenticationError extends ResponseError {
-    override name = 'AuthenticationError';
+/** 400: the request was refused as invalid; see `items` for the fields. */
+export class BadRequestError extends ValidationError {
+    override name = 'BadRequestError';
 }
+brand(BadRequestError, 'BadRequestError');
+
+/** 422: the request is well formed but cannot be processed; see `items` and `code`. */
+export class UnprocessableEntityError extends ValidationError {
+    override name = 'UnprocessableEntityError';
+}
+brand(UnprocessableEntityError, 'UnprocessableEntityError');
+
+/**
+ * 422 with code `IDEMPOTENCY_KEY_REUSED`: the Idempotency-Key was already used with a different
+ * body. Never retried; send the new request with a new key.
+ */
+export class IdempotencyKeyReusedError extends UnprocessableEntityError {
+    override name = 'IdempotencyKeyReusedError';
+}
+brand(IdempotencyKeyReusedError, 'IdempotencyKeyReusedError');
+
+/** The login was refused (any status), or the API answered 401. */
+export class AuthenticationError extends ResponseError {
+    override name: string = 'AuthenticationError';
+}
+brand(AuthenticationError, 'AuthenticationError');
+
+/** 401: the credentials or the token were refused. Also an AuthenticationError. */
+export class UnauthorizedError extends AuthenticationError {
+    override name = 'UnauthorizedError';
+}
+brand(UnauthorizedError, 'UnauthorizedError');
 
 /** 403: the token lacks the scope, or the resource is not this account's. */
-export class PermissionDeniedError extends ResponseError {
-    override name = 'PermissionDeniedError';
+export class ForbiddenError extends ResponseError {
+    override name: string = 'ForbiddenError';
 }
+brand(ForbiddenError, 'ForbiddenError');
+
+/** @deprecated Since 3.0: the same class as `ForbiddenError`; use that name. */
+export const PermissionDeniedError = ForbiddenError;
+/** @deprecated Since 3.0: the same class as `ForbiddenError`; use that name. */
+export type PermissionDeniedError = ForbiddenError;
 
 /**
  * 403 on an operation that needs a scope (`requiredScope`). The likely cause is that this API
- * client does not have the scope, but as with any PermissionDeniedError the resource may also not
- * be this account's. Also a PermissionDeniedError and a ResponseError.
+ * client does not have the scope, but as with any ForbiddenError the resource may also not
+ * be this account's. Also a ForbiddenError and a ResponseError.
  */
-export class ScopeRequiredError extends PermissionDeniedError {
+export class ScopeRequiredError extends ForbiddenError {
     override name = 'ScopeRequiredError';
     /** The scope the operation needs, such as `banking:admin`. */
     readonly requiredScope: string;
@@ -101,56 +217,93 @@ export class ScopeRequiredError extends PermissionDeniedError {
         this.requiredScope = requiredScope;
     }
 }
+brand(ScopeRequiredError, 'ScopeRequiredError');
 
 /** 404: no such resource for this account. */
 export class NotFoundError extends ResponseError {
     override name = 'NotFoundError';
 }
+brand(NotFoundError, 'NotFoundError');
 
 /** 409: the request conflicts with the resource's current state; `code` says which rule. */
 export class ConflictError extends ResponseError {
     override name = 'ConflictError';
 }
+brand(ConflictError, 'ConflictError');
 
-/** 429: too many requests. `retryAfterMs` is the wait the API asked for, when it sent one. */
+/** 429: too many requests. `retryAfterSeconds` is the wait the API asked for, when it sent one. */
 export class RateLimitError extends ResponseError {
     override name = 'RateLimitError';
+    /** @deprecated Since 3.0: use `retryAfterSeconds`. The same wait in milliseconds. */
     get retryAfterMs(): number | undefined {
         return retryAfterMs(this.headers);
     }
 }
+brand(RateLimitError, 'RateLimitError');
 
 /** 500 and above: a failure on Astrada's side. Safe to retry for reads. */
-export class InternalServerError extends ResponseError {
-    override name = 'InternalServerError';
+export class ServerError extends ResponseError {
+    override name = 'ServerError';
 }
+brand(ServerError, 'ServerError');
+
+/** @deprecated Since 3.0: the same class as `ServerError`; use that name. */
+export const InternalServerError = ServerError;
+/** @deprecated Since 3.0: the same class as `ServerError`; use that name. */
+export type InternalServerError = ServerError;
 
 /**
  * The request did not reach the API, no response came back (DNS, TLS, connection reset), or the
  * body of a 2xx answer could not be read whole (the connection dropped while it arrived).
  */
-export class FetchError extends Error {
-    override name: string = 'FetchError';
+export class AstradaConnectionError extends AstradaError {
+    override name: string = 'AstradaConnectionError';
     constructor(public cause: Error, msg?: string) {
         super(msg ?? `The request failed: ${cause.message}`);
     }
 }
+brand(AstradaConnectionError, 'AstradaConnectionError');
 
-/** No response, or not the whole body of a 2xx answer, within `timeoutMs`. */
-export class TimeoutError extends FetchError {
-    override name = 'TimeoutError';
+/** @deprecated Since 3.0: the same class as `AstradaConnectionError`; use that name. */
+export const FetchError = AstradaConnectionError;
+/** @deprecated Since 3.0: the same class as `AstradaConnectionError`; use that name. */
+export type FetchError = AstradaConnectionError;
+
+/** No response, or not the whole body of a 2xx answer, within `timeoutMs`. Also an AstradaConnectionError. */
+export class AstradaTimeoutError extends AstradaConnectionError {
+    override name = 'AstradaTimeoutError';
     constructor(public readonly timeoutMs: number, cause?: Error) {
         super(cause ?? new Error('timeout'), `No response within ${timeoutMs} ms`);
     }
 }
+brand(AstradaTimeoutError, 'AstradaTimeoutError');
+
+/** @deprecated Since 3.0: the same class as `AstradaTimeoutError`; use that name. */
+export const TimeoutError = AstradaTimeoutError;
+/** @deprecated Since 3.0: the same class as `AstradaTimeoutError`; use that name. */
+export type TimeoutError = AstradaTimeoutError;
+
+/**
+ * A response body that is not the shape the API definition gives, thrown only in strict mode
+ * (`new Astrada({ strict: true })`). `path` names the field, such as `$._links.self`; `raw` is the
+ * whole body as sent. Without strict mode the body is returned as sent.
+ */
+export class ResponseValidationError extends AstradaError {
+    override name = 'ResponseValidationError';
+    constructor(readonly path: string, readonly expected: string, readonly raw: unknown, readonly operation?: string) {
+        super(`${operation ? `${operation}: ` : ''}the response field ${path} is not ${expected}`);
+    }
+}
+brand(ResponseValidationError, 'ResponseValidationError');
 
 /** A required parameter was not given. Thrown before any request is sent. */
-export class RequiredError extends Error {
+export class RequiredError extends AstradaError {
     override name: 'RequiredError' = 'RequiredError';
     constructor(public field: string, msg?: string) {
         super(msg);
     }
 }
+brand(RequiredError, 'RequiredError');
 
 function describe(status: number, body?: ApiErrorBody): string {
     const head = body?.title ? `${status} ${body.title}` : `HTTP ${status}`;
@@ -209,13 +362,14 @@ export async function errorFromResponse(response: Response, prefix?: string, sig
     const message = prefix ? `${prefix}: ${describe(response.status, body)}` : undefined;
     const status = response.status;
     const Type =
-        status === 400 || status === 422 ? ValidationError
-        : status === 401 ? AuthenticationError
-        : status === 403 ? PermissionDeniedError
+        status === 400 ? BadRequestError
+        : status === 422 ? (body?.code === 'IDEMPOTENCY_KEY_REUSED' ? IdempotencyKeyReusedError : UnprocessableEntityError)
+        : status === 401 ? UnauthorizedError
+        : status === 403 ? ForbiddenError
         : status === 404 ? NotFoundError
         : status === 409 ? ConflictError
         : status === 429 ? RateLimitError
-        : status >= 500 ? InternalServerError
+        : status >= 500 ? ServerError
         : ResponseError;
     return new Type(response, message, body);
 }
@@ -239,18 +393,20 @@ export function retryAfterMs(headers: Headers): number | undefined {
  * unless the configuration's environment is 'sandbox' and its base URL is the sandbox API host
  * (or a custom basePath marked with basePathIsSandbox).
  */
-export class SandboxOnlyError extends Error {
+export class SandboxOnlyError extends AstradaError {
     override name: 'SandboxOnlyError' = 'SandboxOnlyError';
 }
+brand(SandboxOnlyError, 'SandboxOnlyError');
 
 /**
  * mintSdkAccessToken's token carries scopes outside `allowedScopes`, or the login did not say which
  * scopes it carries: a problem in the SDK client's setup on Astrada's side, not in the call. The
  * token is not returned. `extraScopes` lists the extra ones (empty when the login stated none).
  */
-export class UnexpectedScopesError extends Error {
+export class UnexpectedScopesError extends AstradaError {
     override name: 'UnexpectedScopesError' = 'UnexpectedScopesError';
     constructor(readonly extraScopes: string[], message: string) {
         super(message);
     }
 }
+brand(UnexpectedScopesError, 'UnexpectedScopesError');

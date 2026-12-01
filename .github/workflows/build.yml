@@ -34,3 +34,7 @@ jobs:
 
       - name: Type-check the README and docs snippets
         run: npm run test:snippets
+
+      # The same check with TypeScript 5.0, the oldest version the README says the types support.
+      - name: Type-check the snippets with TypeScript 5.0
+        run: npm run test:snippets:ts50

@@ -99,7 +99,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -124,7 +124,7 @@ The `subaccountId`, `cardId`, `bankAccountId`, `state`, `networkBulkFeedId`, `co
 
 These three filters read cardholder data, so they need the `cardholder:read` scope, like `expand=cardholder`. Without it the request returns `403`.
 
-Filtering by `state` accepts any of the states a card subscription reports in its response payload:
+Filtering by `state` accepts the states a card subscription reports in its response payload, except the short-lived `creating` and `deactivating`:
 
 - `pending`: enrolled from a network roster while the card is still inactive at the network. The subscription is fully enrolled and billable, but has not yet transacted.
 - `active`: also returns subscriptions still completing activation, which already report their own `state` as `active`.
@@ -157,7 +157,7 @@ const result = await api.listCardSubscriptions({
   // companyId: '10021528',
   // legalEntityId: '1000001',
   // legalEntityName: 'Astrada Life',
-  // limit: 25,
+  // limit: 50,
   // offset: 20,
   // expand: ['card'],
 });
@@ -320,7 +320,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).
@@ -414,7 +414,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **409** | Request conflict with the current state of the target resource |
 | **422** | The request is well formatted but it fails some business logic validation |

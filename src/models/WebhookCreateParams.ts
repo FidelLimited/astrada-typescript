@@ -71,7 +71,7 @@ export const WebhookCreateParamsEventTypesEnum = {
     TransactionMatchCreated: 'transaction.match.created',
     TransactionMatchDeleted: 'transaction.match.deleted'
 } as const;
-export type WebhookCreateParamsEventTypesEnum = typeof WebhookCreateParamsEventTypesEnum[keyof typeof WebhookCreateParamsEventTypesEnum];
+export type WebhookCreateParamsEventTypesEnum = typeof WebhookCreateParamsEventTypesEnum[keyof typeof WebhookCreateParamsEventTypesEnum] | (string & {});
 
 
 /**

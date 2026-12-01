@@ -58,7 +58,7 @@ export interface BankFeedCard {
 export const BankFeedCardEnrollmentTypeEnum = {
     BankFeed: 'bank-feed'
 } as const;
-export type BankFeedCardEnrollmentTypeEnum = typeof BankFeedCardEnrollmentTypeEnum[keyof typeof BankFeedCardEnrollmentTypeEnum];
+export type BankFeedCardEnrollmentTypeEnum = typeof BankFeedCardEnrollmentTypeEnum[keyof typeof BankFeedCardEnrollmentTypeEnum] | (string & {});
 
 
 /**
@@ -86,7 +86,7 @@ export function BankFeedCardFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'id': json['id'],
         'subscriptionId': json['subscriptionId'],
         'last4digits': json['last4digits'],
-        'network': json['network'],
+        'network': json['network'] == null ? null : json['network'],
         'enrollmentType': json['enrollmentType'],
     };
 }

@@ -1,0 +1,157 @@
+/* Hand-written (not generated): `astrada.webhooks`, the webhook API calls (generated, in
+ * src/client/resources.ts) plus reading deliveries: verify the signature, then hand the event to the
+ * handler registered for its type.
+ *
+ * `data` is the body as sent, like every answer of the client. With `strict: true` a typed event
+ * whose body is not the shape the API definition gives throws WebhookPayloadError naming the field.
+ */
+import type * as T from './types.js';
+import { WebhooksResource as GeneratedWebhooks } from './resources.js';
+import { verifyWebhook, WebhookEventTypeMismatchError, WebhookPayloadError, WebhookVerificationError, type VerifyWebhookOptions, type WebhookHeaders } from '../webhooks.js';
+import { ResponseValidationError } from '../errors.js';
+import { validate } from './validate.js';
+import { deliveryEventType } from '../webhook-body-type.js';
+import type { ClientCore } from './core.js';
+
+/** Every event type a webhook can subscribe to; a type newer than this SDK is kept as a string. */
+export type WebhookEventType = T.WebhookEventTypes[number];
+
+/** A transaction message as a transaction webhook embeds it: a projection of the message, as sent. */
+export interface TransactionWebhookMessage {
+    id?: string;
+    messageType?: string;
+    network?: string;
+    result?: string;
+    dateTime?: string;
+    [key: string]: unknown;
+}
+
+/** A transaction webhook's data: the Transaction, plus what the webhook embeds. */
+export type TransactionWebhookData = T.Transaction & {
+    _embedded?: { messages?: TransactionWebhookMessage[]; [key: string]: unknown };
+};
+
+/** The `data` type of each event type the API definition describes. Other types have a JSON object. */
+export interface WebhookEventPayloads {
+    'transactionmessage.created': T.TransactionMessage;
+    'transaction.created': TransactionWebhookData;
+    'transaction.updated': TransactionWebhookData;
+}
+
+/** The payload schema of each typed event, for strict mode. */
+const PAYLOAD_SCHEMAS: { [K in keyof WebhookEventPayloads]: string } = {
+    'transactionmessage.created': 'transaction-message',
+    'transaction.created': 'transaction',
+    'transaction.updated': 'transaction',
+};
+
+/** One verified delivery. */
+export interface WebhookDelivery<K extends string, D> {
+    /** The event type, from the `webhook-event-type` header. */
+    type: K;
+    /** The delivery id (`webhook-id`). A retried delivery keeps its id: use it to skip duplicates. */
+    id: string;
+    /** When the delivery was sent (`webhook-timestamp`). */
+    timestamp: Date;
+    /** The body, as sent. */
+    data: D;
+}
+
+/** The data of an event type. */
+export type WebhookData<K extends string> = K extends keyof WebhookEventPayloads ? WebhookEventPayloads[K] : { [key: string]: unknown };
+
+/** A verified delivery, narrowed on `type`. */
+export type AstradaWebhookEvent =
+    | { [K in keyof WebhookEventPayloads]: WebhookDelivery<K, WebhookEventPayloads[K]> }[keyof WebhookEventPayloads]
+    | WebhookDelivery<Exclude<WebhookEventType, keyof WebhookEventPayloads>, { [key: string]: unknown }>;
+
+/** A handler for one event type, or for every event (`'*'`). */
+export type WebhookHandler<K extends string> = (event: WebhookDelivery<K, WebhookData<K>>) => unknown | Promise<unknown>;
+
+function header(headers: WebhookHeaders, name: string): string | undefined {
+    if (typeof (headers as { get?: unknown }).get === 'function') {
+        return (headers as { get(name: string): string | null }).get(name) ?? undefined;
+    }
+    const record = headers as Record<string, string | string[] | undefined>;
+    const key = Object.keys(record).find((k) => k.toLowerCase() === name);
+    const value = key === undefined ? undefined : record[key];
+    return Array.isArray(value) ? value[0] : value;
+}
+
+/** `astrada.webhooks`: the webhook API calls, and `on` / `handle` / `verify` for deliveries. */
+export class WebhooksResource extends GeneratedWebhooks {
+    private readonly handlers = new Map<string, Array<WebhookHandler<any>>>();
+
+    constructor(client: ClientCore, private readonly settings: { secret?: string; strict?: boolean }) {
+        super(client);
+    }
+
+    /**
+     * Registers a handler for an event type (or `'*'` for every event, including types newer than
+     * this SDK). `handle` calls it with the verified delivery. Returns this, so calls chain.
+     *
+     * ```ts
+     * astrada.webhooks.on('transaction.created', async (event) => {
+     *   console.log(event.data.id, event.data.transactionHoldAmount);
+     * });
+     * ```
+     */
+    readonly on = <K extends WebhookEventType | '*'>(type: K, handler: WebhookHandler<K extends '*' ? WebhookEventType : K>): this => {
+        if (typeof handler !== 'function') throw new RangeError('webhooks.on needs a handler function');
+        this.handlers.set(type, [...(this.handlers.get(type) ?? []), handler as WebhookHandler<any>]);
+        return this;
+    };
+
+    /**
+     * Verifies a delivery and returns it as a typed event, without calling handlers.
+     *
+     * @param payload the raw request body, exactly as received
+     * @param headers the request headers
+     * @param secret the webhook's secret; default the client's `webhookSecret`
+     * @throws WebhookVerificationError when the signature or the timestamp is refused or the
+     *   `webhook-event-type` header is missing; WebhookEventTypeMismatchError (also a
+     *   WebhookVerificationError) when the signed body does not fit the type the header names. The
+     *   header still picks between a resource's created and updated events, which have the same body.
+     * @throws WebhookPayloadError (strict mode) when a typed event's body is not its shape; the message names the field
+     */
+    readonly verify = (payload: string | Uint8Array, headers: WebhookHeaders, secret?: string, options: VerifyWebhookOptions = {}): AstradaWebhookEvent => {
+        const key = secret ?? this.settings.secret;
+        if (key === undefined) throw new RangeError('Pass the webhook secret, or give webhookSecret to new Astrada({...})');
+        const data = verifyWebhook<unknown>(payload, headers, key, options);
+        // The signed body's eventType when it has one; else the unsigned header, which the signed
+        // body must fit.
+        const decided = deliveryEventType(data, header(headers, 'webhook-event-type'));
+        if ('refused' in decided) {
+            throw decided.mismatch
+                ? new WebhookEventTypeMismatchError(`Refused webhook delivery: ${decided.refused}`)
+                : new WebhookVerificationError(decided.refused);
+        }
+        const type = decided.type;
+        const id = (header(headers, 'webhook-id') ?? header(headers, 'svix-id'))!;
+        const timestamp = new Date(Number(header(headers, 'webhook-timestamp') ?? header(headers, 'svix-timestamp')) * 1000);
+        if (this.settings.strict && Object.prototype.hasOwnProperty.call(PAYLOAD_SCHEMAS, type)) {
+            try {
+                validate(data, { $ref: `#/components/schemas/${PAYLOAD_SCHEMAS[type as keyof WebhookEventPayloads]}` }, 'main');
+            } catch (e) {
+                if (e instanceof ResponseValidationError) {
+                    throw new WebhookPayloadError(`The ${type} delivery ${id} is signed but its body is not a ${type} event: ${e.path} is not ${e.expected}`, { cause: e });
+                }
+                throw e;
+            }
+        }
+        return { type, id, timestamp, data } as AstradaWebhookEvent;
+    };
+
+    /**
+     * Verifies a delivery, then calls every handler registered for its type, and those for `'*'`,
+     * in order. Returns the event. Answer the delivery with a 2xx only after this resolves; a
+     * handler that throws makes it reject, so Astrada retries the delivery.
+     */
+    readonly handle = async (payload: string | Uint8Array, headers: WebhookHeaders, secret?: string, options: VerifyWebhookOptions = {}): Promise<AstradaWebhookEvent> => {
+        const event = this.verify(payload, headers, secret, options);
+        for (const handler of [...(this.handlers.get(event.type) ?? []), ...(this.handlers.get('*') ?? [])]) {
+            await handler(event as WebhookDelivery<any, any>);
+        }
+        return event;
+    };
+}

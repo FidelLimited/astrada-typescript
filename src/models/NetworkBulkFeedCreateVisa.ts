@@ -78,10 +78,10 @@ export interface NetworkBulkFeedCreateVisa {
      * transaction whose posting date is 2026-06-30 or later, with no
      * local-timezone adjustment.
      * 
-     * @type {Date}
+     * @type {string}
      * @memberof NetworkBulkFeedCreateVisa
      */
-    transactionStartDate?: Date;
+    transactionStartDate?: string;
     /**
      * Sandbox only. The number of synthetic Visa cards to create when this
      * bulk feed is created in the sandbox environment. The cards are drawn
@@ -149,7 +149,7 @@ export const NetworkBulkFeedCreateVisaPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
-export type NetworkBulkFeedCreateVisaPanFormatEnum = typeof NetworkBulkFeedCreateVisaPanFormatEnum[keyof typeof NetworkBulkFeedCreateVisaPanFormatEnum];
+export type NetworkBulkFeedCreateVisaPanFormatEnum = typeof NetworkBulkFeedCreateVisaPanFormatEnum[keyof typeof NetworkBulkFeedCreateVisaPanFormatEnum] | (string & {});
 
 /**
  * @export
@@ -157,7 +157,7 @@ export type NetworkBulkFeedCreateVisaPanFormatEnum = typeof NetworkBulkFeedCreat
 export const NetworkBulkFeedCreateVisaNetworkEnum = {
     Visa: 'VISA'
 } as const;
-export type NetworkBulkFeedCreateVisaNetworkEnum = typeof NetworkBulkFeedCreateVisaNetworkEnum[keyof typeof NetworkBulkFeedCreateVisaNetworkEnum];
+export type NetworkBulkFeedCreateVisaNetworkEnum = typeof NetworkBulkFeedCreateVisaNetworkEnum[keyof typeof NetworkBulkFeedCreateVisaNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -166,7 +166,7 @@ export const NetworkBulkFeedCreateVisaTypeEnum = {
     Vbds: 'VBDS',
     Vcf: 'VCF'
 } as const;
-export type NetworkBulkFeedCreateVisaTypeEnum = typeof NetworkBulkFeedCreateVisaTypeEnum[keyof typeof NetworkBulkFeedCreateVisaTypeEnum];
+export type NetworkBulkFeedCreateVisaTypeEnum = typeof NetworkBulkFeedCreateVisaTypeEnum[keyof typeof NetworkBulkFeedCreateVisaTypeEnum] | (string & {});
 
 
 /**
@@ -193,7 +193,7 @@ export function NetworkBulkFeedCreateVisaFromJSONTyped(json: any, ignoreDiscrimi
         'subaccountId': json['subaccountId'],
         'networkBulkEnrollmentId': json['networkBulkEnrollmentId'] == null ? undefined : json['networkBulkEnrollmentId'],
         'expectedCardCount': json['expectedCardCount'] == null ? undefined : json['expectedCardCount'],
-        'transactionStartDate': json['transactionStartDate'] == null ? undefined : (new Date(json['transactionStartDate'])),
+        'transactionStartDate': json['transactionStartDate'] == null ? undefined : json['transactionStartDate'],
         'cardCount': json['cardCount'] == null ? undefined : json['cardCount'],
         'newCards': json['newCards'] == null ? undefined : json['newCards'],
         'panFormat': json['panFormat'] == null ? undefined : json['panFormat'],
@@ -217,7 +217,7 @@ export function NetworkBulkFeedCreateVisaToJSONTyped(value?: NetworkBulkFeedCrea
         'subaccountId': value['subaccountId'],
         'networkBulkEnrollmentId': value['networkBulkEnrollmentId'],
         'expectedCardCount': value['expectedCardCount'],
-        'transactionStartDate': value['transactionStartDate'] == null ? value['transactionStartDate'] : value['transactionStartDate'].toISOString().substring(0,10),
+        'transactionStartDate': value['transactionStartDate'],
         'cardCount': value['cardCount'],
         'newCards': value['newCards'],
         'panFormat': value['panFormat'],
