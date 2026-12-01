@@ -10,6 +10,7 @@ import { WebhooksResource as GeneratedWebhooks } from './resources.js';
 import { verifyWebhook, WebhookEventTypeMismatchError, WebhookPayloadError, WebhookVerificationError, type VerifyWebhookOptions, type WebhookHeaders } from '../webhooks.js';
 import { ResponseValidationError } from '../errors.js';
 import { validate } from './validate.js';
+import { SCHEMAS } from './schemas.js';
 import { deliveryEventType } from '../webhook-body-type.js';
 import type { ClientCore } from './core.js';
 
@@ -44,6 +45,19 @@ const PAYLOAD_SCHEMAS: { [K in keyof WebhookEventPayloads]: string } = {
     'transaction.created': 'transaction',
     'transaction.updated': 'transaction',
 };
+
+/**
+ * The schema a typed webhook body is checked against in strict mode: the API resource's. For
+ * transactionmessage.created, `_links` is not required: the message is delivered without it (every
+ * real one seen in the sandbox on 2026-12-01; src/webhook-body-type.ts LINKLESS_FIELDS). Every other
+ * required field still is, and other events are checked as the resource.
+ */
+function webhookSchema(type: keyof WebhookEventPayloads): unknown {
+    const name = PAYLOAD_SCHEMAS[type];
+    const schema = (SCHEMAS.main as Record<string, { required?: string[] }>)[name];
+    if (type !== 'transactionmessage.created' || !schema || !Array.isArray(schema.required)) return { $ref: `#/components/schemas/${name}` };
+    return { ...schema, required: schema.required.filter((field) => field !== '_links') };
+}
 
 /** One verified delivery. */
 export interface WebhookDelivery<K extends string, D> {
@@ -114,7 +128,9 @@ export class WebhooksResource extends GeneratedWebhooks {
      *   `eventType` differs (keep the body, headers and message, then answer 2xx: a retry sends the
      *   same delivery, and after the 2xx the event is not sent again). The header still
      *   picks between a resource's created and updated events, which have the same body.
-     * @throws WebhookPayloadError (strict mode) when a typed event's body is not its shape; the message names the field
+     * @throws WebhookPayloadError (also a WebhookVerificationError) when the signed body is not JSON, or
+     *   (strict mode) a typed event's body is not its shape; the message names the field. It came from
+     *   Astrada and a retry cannot fix it: keep it and answer 2xx, as for a mismatch.
      */
     readonly verify = (payload: string | Uint8Array, headers: WebhookHeaders, secret?: string, options: VerifyWebhookOptions = {}): AstradaWebhookEvent => {
         const key = secret ?? this.settings.secret;
@@ -133,7 +149,7 @@ export class WebhooksResource extends GeneratedWebhooks {
         const timestamp = new Date(Number(header(headers, 'webhook-timestamp') ?? header(headers, 'svix-timestamp')) * 1000);
         if (this.settings.strict && Object.prototype.hasOwnProperty.call(PAYLOAD_SCHEMAS, type)) {
             try {
-                validate(data, { $ref: `#/components/schemas/${PAYLOAD_SCHEMAS[type as keyof WebhookEventPayloads]}` }, 'main');
+                validate(data, webhookSchema(type as keyof WebhookEventPayloads), 'main');
             } catch (e) {
                 if (e instanceof ResponseValidationError) {
                     throw new WebhookPayloadError(`The ${type} delivery ${id} is signed but its body is not a ${type} event: ${e.path} is not ${e.expected}`, { cause: e });
@@ -146,8 +162,9 @@ export class WebhooksResource extends GeneratedWebhooks {
 
     /**
      * Verifies a delivery, then calls every handler registered for its type, and those for `'*'`,
-     * in order. Returns the event. Answer the delivery with a 2xx only after this resolves; a
-     * handler that throws makes it reject, so Astrada retries the delivery.
+     * in order. Returns the event. Keep handlers short (record or queue the event, then return) and
+     * answer the delivery with a 2xx as soon as this resolves; do slow work afterwards. A handler that
+     * throws makes it reject: answer 500, so Astrada retries the delivery.
      */
     readonly handle = async (payload: string | Uint8Array, headers: WebhookHeaders, secret?: string, options: VerifyWebhookOptions = {}): Promise<AstradaWebhookEvent> => {
         const event = this.verify(payload, headers, secret, options);

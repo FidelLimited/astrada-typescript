@@ -1,0 +1,32 @@
+{
+  "acceptor": {
+    "acquirerId": null,
+    "city": "SEATTLE",
+    "country": "USA",
+    "id": "14297335",
+    "mcc": "5814",
+    "name": "NORTHWIND CAFE",
+    "state": ""
+  },
+  "accountId": "11111111-1111-4111-8111-111111111111",
+  "approvalCode": "GCQGOA",
+  "bankData": null,
+  "cardId": "00000000-0000-4000-8000-000000000000",
+  "cardType": null,
+  "cardholderBillingAmount": 45,
+  "cardholderBillingCurrency": "USD",
+  "createdDateTime": "2026-12-01T10:51:10.181Z",
+  "dateTime": "2026-12-01T23:59:59.000Z",
+  "discountAmount": null,
+  "id": "00000000-0000-4000-8000-000000000009",
+  "messageType": "FINL_ADVC",
+  "network": "VISA",
+  "result": "APPROVED",
+  "subaccountId": "11111111-1111-4111-8111-111111111111",
+  "traceId": null,
+  "transactionAmount": 45,
+  "transactionCurrency": "USD",
+  "transactionReference": "078525630743913",
+  "transactionType": "DEBIT_01",
+  "transmissionDateTime": "2026-12-01T10:51:09.916Z"
+}

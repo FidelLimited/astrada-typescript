@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.3 (2026-12-01)
+
+- fix: read real webhook and message shapes; README structure
+
 ## 3.0.2 (2026-12-01)
 
 First public 3.x release (earlier 3.x versions were not published).
