@@ -16,8 +16,12 @@ export class WebhookVerificationError extends AstradaError {
 brand(WebhookVerificationError, 'WebhookVerificationError');
 
 /**
- * The delivery is signed, but its body does not have the shape of its event type (a field the typed
- * payload needs is missing). Also a WebhookVerificationError, so one catch covers both.
+ * The delivery is signed, so it came from Astrada, but its body cannot be read: it is not JSON, or it
+ * does not have the shape of its event type (a field the typed payload needs is missing). A retry
+ * would send the same bytes, so treat it like a WebhookEventTypeMismatchError: keep the raw body, the
+ * headers and the message, then answer 2xx (500 if keeping it failed). Also a
+ * WebhookVerificationError, so catch it first; 400 is for a bad signature, a stale timestamp or
+ * missing webhook headers.
  */
 export class WebhookPayloadError extends WebhookVerificationError {
     override name = 'WebhookPayloadError';
@@ -42,7 +46,8 @@ brand(WebhookPayloadError, 'WebhookPayloadError');
  * message (or alert on them): a mismatch can also come from an SDK older than an API change, and a
  * kept delivery replays with `handle` and a `toleranceSeconds` (seconds from its signed
  * `webhook-timestamp`) that covers its age. If keeping it fails, answer 500 so it is sent again.
- * Keep 400 for the other verification errors (bad signature, stale timestamp, unreadable body).
+ * WebhookPayloadError (a signed body that cannot be read) is answered the same way. Keep 400 for the
+ * other verification errors (bad signature, stale timestamp, missing webhook headers).
  */
 export class WebhookEventTypeMismatchError extends WebhookVerificationError {
     override name = 'WebhookEventTypeMismatchError';

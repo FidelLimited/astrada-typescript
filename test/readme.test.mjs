@@ -107,7 +107,7 @@ test('the JSDoc about Idempotency-Key says no operation takes it, exactly while 
   }
 });
 
-test('the README receive sample answers every delivery: 204, 400, a kept mismatch, 500 when keeping fails or a handler rejects', (t) => {
+test('the README receive sample answers every delivery: 204; 400 for a bad signature or missing headers; a kept mismatch or non-JSON body; 500 when keeping fails or a handler rejects', (t) => {
   const block = blocks().find((b) => b.heading === 'Receive webhooks' && b.code.includes('createServer'));
   assert.match(readme.replace(/\s+/g, ' '), /Astrada will not send the event again/);
   const dir = mkdtempSync(join(tmpdir(), 'readme-receive-'));
@@ -121,7 +121,7 @@ import * as sdk from '${dist('index.js')}';
 export class Astrada extends sdk.Astrada {
   constructor(options) {
     super(options);
-    const on = this.webhooks.on;
+    const on = this.webhooks.on.bind(this.webhooks);
     this.webhooks.on = (type, handler) => on(type, async (event) => {
       if (globalThis.__handlerThrows) throw new Error('handler failed');
       return handler(event);
@@ -145,9 +145,9 @@ console.error = (...args) => { errors.push(args.map(String).join(' ')); process.
 await import('./sample.mjs');
 const secret = process.env.ASTRADA_WEBHOOK_SECRET;
 const body = process.env.DELIVERY_BODY;
-async function deliver(headers) {
+async function deliver(headers, raw = body) {
   let status;
-  const req = { method: 'POST', headers, async *[Symbol.asyncIterator]() { yield Buffer.from(body); } };
+  const req = { method: 'POST', headers, async *[Symbol.asyncIterator]() { yield Buffer.from(raw); } };
   const res = { writeHead(s) { status = s; return { end() {} }; } };
   await globalThis.__serve(req, res);
   return status;
@@ -156,7 +156,11 @@ const out = {};
 out.ok = await deliver(signTestWebhook(secret, body, { type: 'transaction.created' }));
 out.badSignature = await deliver(signTestWebhook('whsec_' + Buffer.from('some other secret, not this one').toString('base64'), body, { type: 'transaction.created' }));
 out.mismatchKept = await deliver(signTestWebhook(secret, body, { type: 'transactionmessage.created' }));
+// Signed by Astrada but not JSON: kept and answered 2xx like a mismatch (WebhookPayloadError).
+out.notJsonKept = await deliver(signTestWebhook(secret, 'not json', { type: 'transaction.created' }), 'not json');
 out.kept = globalThis.__kept.map((line) => JSON.parse(line));
+// Missing webhook headers: 400.
+out.noHeaders = await deliver({ 'webhook-event-type': 'transaction.created' });
 globalThis.__storeFails = true;
 out.mismatchStoreFails = await deliver(signTestWebhook(secret, body, { type: 'transactionmessage.created' }));
 globalThis.__storeFails = false;
@@ -178,11 +182,57 @@ process.stdout.write(JSON.stringify(out));
   assert.equal(out.ok, 204, causes);
   assert.equal(out.badSignature, 400, causes);
   assert.equal(out.mismatchKept, 204, causes);
-  assert.equal(out.kept.length, 1);
+  assert.equal(out.notJsonKept, 204, causes);
+  assert.equal(out.noHeaders, 400, causes);
+  assert.equal(out.kept.length, 2);
+  assert.equal(out.kept[1].body, 'not json');
+  assert.match(out.kept[1].reason, /not JSON/);
   assert.equal(out.kept[0].body, body);
   assert.equal(out.kept[0].headers['webhook-event-type'], 'transactionmessage.created');
   assert.match(out.kept[0].reason, /header says transactionmessage\.created/);
   assert.equal(out.mismatchStoreFails, 500, `a store that fails must give 500, so Astrada sends the delivery again${causes}`);
   assert.equal(out.handlerFails, 500, `a handler that rejects must give 500, so Astrada sends the delivery again${causes}`);
   assert.ok(out.errors.some((e) => e.includes('store down')) && out.errors.some((e) => e.includes('handler failed')), causes);
+});
+
+// Peter, 2026-12-01: the "Upgrading from N.x" sections go at the bottom, after every usage section and
+// just before Reference, Support and License.
+test('the Upgrading sections come after every other content section and before Reference, Support and License', () => {
+  const headings = readme.split('\n').filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim());
+  const upgrading = headings.map((h, i) => [h, i]).filter(([h]) => /^Upgrading from \d+\.x$/.test(h)).map(([, i]) => i);
+  assert.ok(upgrading.length > 0, 'no Upgrading section');
+  const tail = headings.slice(Math.max(...upgrading) + 1);
+  assert.deepEqual(tail, ['Reference', 'Support', 'License']);
+  const first = Math.min(...upgrading);
+  assert.deepEqual(headings.slice(first, first + upgrading.length).map((h) => /^Upgrading from/.test(h)), upgrading.map(() => true), 'the Upgrading sections are together');
+  // Release notes link to #upgrading-from-2x: the heading keeps that anchor.
+  assert.ok(headings.includes('Upgrading from 2.x'));
+});
+
+// Peter, 2026-12-01: long text blocks get structure. A prose paragraph (or one list item) over 80
+// words fails; split it, or list its parallel items, or make a table.
+// Paragraphs that truly cannot be split, each with the reason. Empty: the model links are a list.
+const LONG_PARAGRAPH_ALLOWED = [];
+
+test('no README prose paragraph or list item is over 80 words', () => {
+  const long = [];
+  let inCode = false;
+  let para = [];
+  let start = 0;
+  const flush = () => {
+    const text = para.join(' ').trim();
+    const words = text.split(/\s+/).filter(Boolean).length;
+    if (words > 80 && !LONG_PARAGRAPH_ALLOWED.some((re) => re.test(text))) long.push(`README.md:${start} (${words} words): ${text.slice(0, 80)}`);
+    para = [];
+  };
+  readme.split('\n').forEach((line, i) => {
+    if (/^```/.test(line)) { flush(); inCode = !inCode; return; }
+    if (inCode) return;
+    if (/^#/.test(line) || /^\s*$/.test(line) || /^\s*\|/.test(line)) { flush(); return; }
+    if (/^\s*([-*]|\d+\.)\s/.test(line)) { flush(); start = i + 1; para = [line]; return; }
+    if (para.length === 0) start = i + 1;
+    para.push(line);
+  });
+  flush();
+  assert.deepEqual(long, []);
 });

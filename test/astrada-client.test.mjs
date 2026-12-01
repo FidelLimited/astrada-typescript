@@ -185,7 +185,10 @@ test('C8: a string where an object is expected and an extra field are kept as se
 });
 
 test('C8: strict mode throws ResponseValidationError naming the field', async () => {
-  const body = JSON.parse(readFileSync(new URL('./recorded/GET_transaction-messages_id.200.json', import.meta.url), 'utf8')).body;
+  // The real answer sends _links.self as a bare path, which strict mode reads as the link's href; a
+  // number there is a shape error.
+  const real = JSON.parse(readFileSync(new URL('./recorded/GET_transaction-messages_id.200.json', import.meta.url), 'utf8')).body;
+  const body = { ...real, _links: { self: 42 } };
   const { astrada } = client(() => json(body), { strict: true });
   const error = await astrada.transactionMessages.get(ID).catch((e) => e);
   assert.ok(error instanceof sdk.ResponseValidationError, String(error));
@@ -512,11 +515,27 @@ test('webhooks: a deleted bank transaction or match sent again under its created
   assert.deepEqual(reached, ['banktransaction.deleted', 'transaction.match.deleted']);
   // The created bodies still fit their own type, and not the deleted one.
   const bankCreated = { id: 'b1', bankAccountId: 'a1', amount: 42.5, currency: 'USD', date: '2025-10-15' };
-  const matchCreated = { matchId: 'm1', confidence: 'HIGH', score: 0.88, reasons: [{ type: 'Amount', score: 1 }] };
+  const matchCreated = { matchId: 'm1', confidence: 'HIGH', score: 0.88, reasons: [{ type: 'Amount', score: 1 }], matches: [{ id: 'b1' }] };
   assert.equal(astrada.webhooks.verify(...sign(bankCreated, 'banktransaction.created')).type, 'banktransaction.created');
   assert.equal(astrada.webhooks.verify(...sign(matchCreated, 'transaction.match.created')).type, 'transaction.match.created');
   assert.throws(() => astrada.webhooks.verify(...sign(bankCreated, 'banktransaction.deleted')), sdk.WebhookEventTypeMismatchError);
   assert.throws(() => astrada.webhooks.verify(...sign(matchCreated, 'transaction.match.deleted')), sdk.WebhookEventTypeMismatchError);
+  // reason counts by key presence (the same in the three SDKs): null is refused under the created type.
+  assert.throws(() => astrada.webhooks.verify(...sign({ ...matchCreated, reason: null }, 'transaction.match.created')), sdk.WebhookEventTypeMismatchError);
+  // deletedAt counts only with a value.
+  assert.equal(astrada.webhooks.verify(...sign({ ...bankCreated, deletedAt: null }, 'banktransaction.created')).type, 'banktransaction.created');
+});
+
+test('webhooks: transaction.match.deleted needs matchId, bankTransactionId and reason (the docs sample has all three)', () => {
+  const { astrada } = client(() => json({}), { webhookSecret: SECRET });
+  const samples = JSON.parse(readFileSync(new URL('./webhook-samples.json', import.meta.url), 'utf8'));
+  const documented = samples.find((x) => x.event === 'transaction.match.deleted' && !x.abridged).body;
+  const verify = (body) => astrada.webhooks.verify(JSON.stringify(body), testing.signTestWebhook(SECRET, JSON.stringify(body), { type: 'transaction.match.deleted' }));
+  assert.equal(verify(documented).type, 'transaction.match.deleted');
+  for (const field of ['matchId', 'bankTransactionId', 'reason']) {
+    const { [field]: _dropped, ...without } = documented;
+    assert.throws(() => verify(without), sdk.WebhookEventTypeMismatchError, `a body without ${field}`);
+  }
 });
 
 test('webhooks: every whole docs sample fits its own event type and no other resource\'s', () => {
@@ -721,8 +740,11 @@ test('webhooks: the shape check never refuses an extra field, reads an absolute 
   // A type newer than the SDK passes whatever its body, even a body the SDK recognises.
   assert.equal(verify(transaction, 'transaction.deleted').type, 'transaction.deleted');
   assert.equal(verify({ id: 'x' }, 'cardsubscription.deleted').type, 'cardsubscription.deleted');
-  // A bank event body under another bank event is refused (it lacks that event's fields).
+  // A bank event body under another bank event is refused: a created body, even one carrying
+  // "deletedAt": null, does not pass as a deletion (the guard reads deletedAt by value both ways).
   assert.throws(() => verify(created, 'banktransaction.deleted'), sdk.WebhookEventTypeMismatchError);
+  const { deletedAt: _d, ...plainCreated } = created;
+  assert.throws(() => verify(plainCreated, 'banktransaction.deleted'), sdk.WebhookEventTypeMismatchError);
   // With the body's eventType the shape check is not used at all.
   assert.equal(verify({ eventType: 'cardholder.updated', ...transaction }, 'cardholder.updated').type, 'cardholder.updated');
 });
@@ -733,4 +755,36 @@ test('idempotency: an empty Idempotency-Key header counts as not given', async (
   await astrada.webhooks.create(body, { headers: { 'Idempotency-Key': '' } });
   assert.equal(api().length, 1);
   assert.equal(Object.keys(api()[0].headers).some((name) => name.toLowerCase() === 'idempotency-key'), false);
+});
+
+// The shape rules follow what the producer always sets (src/webhook-body-type.ts cites each line),
+// key for key the same as the Python and Java SDKs; a key counts when present, null included.
+test('webhooks: shape rules follow the producer and the other SDKs', () => {
+  const { astrada } = client(() => json({}), { webhookSecret: SECRET });
+  const fits = (data, type) => {
+    const body = JSON.stringify(data);
+    try { return astrada.webhooks.verify(body, testing.signTestWebhook(SECRET, body, { type })).type === type; } catch (e) {
+      if (e instanceof sdk.WebhookEventTypeMismatchError) return false;
+      throw e;
+    }
+  };
+  // banktransaction.created and .deleted without bankAccountId: service-banking drops it when neither
+  // source has one.
+  assert.equal(fits({ id: 'b1', date: '2025-10-15', amount: 42.5, currency: 'USD' }, 'banktransaction.created'), true);
+  assert.equal(fits({ id: 'b1', amount: 42.5, deletedAt: '2026-07-11T04:52:10.000Z' }, 'banktransaction.created'), false);
+  assert.equal(fits({ id: 'b1', deletedAt: '2026-07-11T04:52:10.000Z', reason: 'provider_removed' }, 'banktransaction.deleted'), true);
+  // bankaccount.state_changed with previousState: null: the key is there, so it fits.
+  assert.equal(fits({ bankAccountId: 'a1', state: 'active', previousState: null, reason: null, expiresAt: null }, 'bankaccount.state_changed'), true);
+  assert.equal(fits({ bankAccountId: 'a1', state: 'active' }, 'bankaccount.state_changed'), false);
+  // transaction.match.created is told by matches (always on created, never on deleted), not confidence.
+  assert.equal(fits({ matchId: 'm1', matches: [], reasons: [] }, 'transaction.match.created'), true);
+  assert.equal(fits({ matchId: 'm1', confidence: 'HIGH', score: 0.9 }, 'transaction.match.created'), false);
+  // enrichment.merchant.created needs merchant only; banklink.completed the two keys, values aside.
+  assert.equal(fits({ id: 'e1', merchant: { name: 'Northwind' } }, 'enrichment.merchant.created'), true);
+  assert.equal(fits({ bankLinkId: 'l1', bankAccounts: null }, 'banklink.completed'), true);
+  // networkbulkfeed.statechanged needs its self link and newState.
+  const feed = { _links: { self: { href: '/network-bulk-feeds/f1' } }, id: 'f1', newState: 'active', oldState: 'submitted' };
+  assert.equal(fits(feed, 'networkbulkfeed.statechanged'), true);
+  const { newState: _n, ...noState } = feed;
+  assert.equal(fits(noState, 'networkbulkfeed.statechanged'), false);
 });
