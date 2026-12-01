@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/subaccounts/{id}",
+  "status": 404,
+  "body": {
+    "title": "Not Found",
+    "detail": "Subaccount with the given ID was not found."
+  }
+}

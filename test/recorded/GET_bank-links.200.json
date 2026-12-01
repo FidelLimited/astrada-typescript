@@ -1,0 +1,77 @@
+{
+  "method": "GET",
+  "path": "/bank-links",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "_links": {
+          "self": {
+            "href": "/bank-links/sdk_00000000-0000-4000-8000-000000000146"
+          }
+        },
+        "id": "sdk_00000000-0000-4000-8000-000000000146",
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "subaccountId": "00000000-0000-4000-8000-000000000006",
+        "state": "expired",
+        "provider": "plaid",
+        "hostedLink": "https://example.com/link",
+        "linkExpiresAt": "2026-11-18T22:18:16.000Z",
+        "createdAt": "2026-11-18T18:18:16.177Z",
+        "filters": {
+          "accountTypes": [
+            "credit"
+          ]
+        },
+        "lastRejection": {
+          "institutionName": "Example Bank",
+          "at": "2026-11-18T18:18:58.376Z"
+        }
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/bank-links/sdk_00000000-0000-4000-8000-000000000147"
+          }
+        },
+        "id": "sdk_00000000-0000-4000-8000-000000000147",
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "subaccountId": "00000000-0000-4000-8000-000000000006",
+        "state": "expired",
+        "provider": "plaid",
+        "hostedLink": "https://example.com/link",
+        "linkExpiresAt": "2026-11-18T22:18:02.000Z",
+        "createdAt": "2026-11-18T18:18:02.098Z",
+        "filters": {
+          "accountTypes": [
+            "credit"
+          ],
+          "linkCustomizationName": "default"
+        }
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "/bank-links/sdk_00000000-0000-4000-8000-000000000148"
+          }
+        },
+        "id": "sdk_00000000-0000-4000-8000-000000000148",
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "subaccountId": "00000000-0000-4000-8000-000000000006",
+        "state": "expired",
+        "provider": "plaid",
+        "hostedLink": "https://example.com/link",
+        "linkExpiresAt": "2026-11-18T22:14:28.000Z",
+        "createdAt": "2026-11-18T18:14:27.646Z",
+        "filters": {
+          "accountTypes": [
+            "credit"
+          ]
+        }
+      }
+    ],
+    "pagination": {
+      "hasMore": false
+    }
+  }
+}

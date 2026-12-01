@@ -1,0 +1,28 @@
+{
+  "method": "POST",
+  "path": "/enrollment-links",
+  "status": 201,
+  "body": {
+    "id": "00000000-0000-4000-8000-000000000142",
+    "kind": "cardholder",
+    "startingPoint": "card",
+    "subaccountId": "00000000-0000-4000-8000-000000000006",
+    "state": "active",
+    "expiresAt": "2026-12-05T03:26:04.831Z",
+    "maxUses": 1,
+    "uses": 0,
+    "starts": 0,
+    "customerReferenceId": "00000000-0000-4000-8000-000000000143",
+    "createdBy": {
+      "via": "api"
+    },
+    "createdAt": "2026-11-28T03:26:04.831Z",
+    "updatedAt": "2026-11-28T03:26:04.831Z",
+    "_links": {
+      "self": {
+        "href": "/enrollment-links/00000000-0000-4000-8000-000000000142"
+      }
+    },
+    "url": "https://example.com/astrada"
+  }
+}

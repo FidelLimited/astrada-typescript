@@ -1,0 +1,40 @@
+{
+  "method": "GET",
+  "path": "/transaction-messages/{id}",
+  "status": 200,
+  "body": {
+    "_links": {
+      "self": "/transaction-messages/00000000-0000-4000-8000-000000000144"
+    },
+    "acceptor": {
+      "acquirerId": null,
+      "city": "Austin",
+      "country": "USA",
+      "id": "000000000000001",
+      "mcc": "5814",
+      "name": "EXAMPLE COFFEE",
+      "state": ""
+    },
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "approvalCode": "123456",
+    "bankData": null,
+    "cardId": "00000000-0000-4000-8000-000000000004",
+    "cardType": null,
+    "cardholderBillingAmount": 12.34,
+    "cardholderBillingCurrency": "USD",
+    "createdDateTime": "2026-11-28T03:26:10.145Z",
+    "dateTime": "2026-11-28T03:26:08",
+    "discountAmount": null,
+    "id": "00000000-0000-4000-8000-000000000144",
+    "messageType": "AUTH_REQU",
+    "network": "MASTERCARD",
+    "result": "APPROVED",
+    "subaccountId": "00000000-0000-4000-8000-000000000006",
+    "traceId": null,
+    "transactionAmount": 12.34,
+    "transactionCurrency": "USD",
+    "transactionReference": "000000000000000",
+    "transactionType": "DEBIT_01",
+    "transmissionDateTime": "2026-11-28T03:26:08.448Z"
+  }
+}

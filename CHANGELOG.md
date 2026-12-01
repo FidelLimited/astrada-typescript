@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2 (2026-11-30)
+
+- fix(docs): llms link checks, split llms-full into parts
+- fix: read real API responses; methods work when passed on their own
+
 ## 2.0.1 (2026-11-25)
 
 - fix(docs): serve llms.txt and markdown pages with the reference site

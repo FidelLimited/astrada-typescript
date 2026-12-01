@@ -329,16 +329,21 @@ A transaction message's `dateTime` is a `TransactionDateTime`, because what it h
   used. Astrada does not receive that merchant's time zone, so it is not an exact moment: `offsetMinutes` is
   `null` and `toDate()` returns `null`. Show the local parts as they are, or use `toDateAtOffset(minutes)` if
   you know the merchant's offset. A `Date` would silently read it in your server's zone.
-- Some messages carry an end-of-day value rather than the moment they happened: Visa clearings (`FINL_ADVC`,
-  `FINL_REQU`) the settlement date at `23:59:59Z`, Visa reversals (`AUTH_ADVC` with a negative amount)
-  `23:59:59Z` on the day Astrada received them, Amex clearings the business date at `23:59:59Z`. Use the
-  transaction's `transactionOccurrenceDate` for the purchase date.
+- Some messages carry an end-of-day value rather than the moment they happened: Visa clearings (`FINL_ADVC`) the
+  settlement date at `23:59:59Z`, Visa refunds `23:59:59Z` on the day Astrada received them, Mastercard
+  clearings the settlement date at `23:59:59` with no offset, Amex clearings the business date at `23:59:59Z`.
+  Visa reversals keep the time they happened. Use the transaction's `transactionOccurrenceDate` for the purchase
+  date.
 - For other networks (such as `OPEN_BANKING`) the definition does not say which zone applies: with an offset the
   value is exact, without one it is a wall time of unknown zone.
 
-To order messages across networks, use `createdDateTime` (when Astrada recorded the message, UTC). `raw` and
-`JSON.stringify` give back exactly what the API sent. Transaction webhooks carry the transaction's messages under
-`_embedded.messages`, each with the same `TransactionDateTime`.
+To order messages across networks, use `createdDateTime` (when Astrada recorded the message, UTC). A
+`TransactionDateTime`'s `raw`, and `JSON.stringify` of it, give back exactly the string the API sent. Transaction
+webhooks carry the transaction's messages under `_embedded.messages`, each with the same `TransactionDateTime`.
+
+Fields that hold a date with no time (`transactionOccurrenceDate`, a bank transaction's `date`, a bulk feed's
+start date) are `Date` objects at midnight UTC. Read them with `toISOString().slice(0, 10)` or the `getUTC...`
+methods: the local ones (`getDate()`, `toLocaleDateString()`) show the day before in time zones west of UTC.
 
 ```ts
 import { TransactionMessagesApi } from '@astrada.co/ts-astrada-sdk';
@@ -717,6 +722,10 @@ console.log(fetchApi.calls.map((call) => call.operationId)); // [ 'login', 'list
 An answer without `status` gets the operation's own status (such as `201`). When your `basePath` has a path,
 pass it too: `createMockFetch({ basePath })`.
 
+Each API object binds its methods to itself when it is built. To stub a method with a mocking library, stub the
+object (`jest.spyOn(subaccounts, 'listSubaccounts')`); a stub put on `SubaccountsApi.prototype` after the object
+is built does not reach that object.
+
 To test against an HTTP server instead, run the published API definition under
 [Prism](https://github.com/stoplightio/prism), an open-source mock server. It answers from the same examples
 and checks your requests against the definition (a request it refuses throws `ValidationError`). Prism does not
@@ -802,7 +811,7 @@ Banking API pages are in [docs/banking](docs/banking). The sandbox simulations a
 
 ## Support
 
-Questions and problems: [support@astrada.co](mailto:support@astrada.co), or open an issue on
+Questions and problems: [developer@astrada.co](mailto:developer@astrada.co), or open an issue on
 [GitHub](https://github.com/FidelLimited/astrada-typescript/issues).
 
 ## License

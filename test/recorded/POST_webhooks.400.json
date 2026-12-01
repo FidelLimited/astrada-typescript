@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "path": "/webhooks",
+  "status": 400,
+  "body": {
+    "detail": "Request parameters are invalid",
+    "title": "Bad Request",
+    "errors": [
+      {
+        "instance": "/url",
+        "detail": "Must be a valid URL",
+        "title": "Invalid Parameter"
+      }
+    ]
+  }
+}
