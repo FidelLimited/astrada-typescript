@@ -170,7 +170,7 @@ export const EnrollmentLinkCreateResultKindEnum = {
     Cardholder: 'cardholder',
     Team: 'team'
 } as const;
-export type EnrollmentLinkCreateResultKindEnum = typeof EnrollmentLinkCreateResultKindEnum[keyof typeof EnrollmentLinkCreateResultKindEnum];
+export type EnrollmentLinkCreateResultKindEnum = typeof EnrollmentLinkCreateResultKindEnum[keyof typeof EnrollmentLinkCreateResultKindEnum] | (string & {});
 
 /**
  * @export
@@ -178,7 +178,7 @@ export type EnrollmentLinkCreateResultKindEnum = typeof EnrollmentLinkCreateResu
 export const EnrollmentLinkCreateResultStartingPointEnum = {
     Card: 'card'
 } as const;
-export type EnrollmentLinkCreateResultStartingPointEnum = typeof EnrollmentLinkCreateResultStartingPointEnum[keyof typeof EnrollmentLinkCreateResultStartingPointEnum];
+export type EnrollmentLinkCreateResultStartingPointEnum = typeof EnrollmentLinkCreateResultStartingPointEnum[keyof typeof EnrollmentLinkCreateResultStartingPointEnum] | (string & {});
 
 /**
  * @export
@@ -189,7 +189,7 @@ export const EnrollmentLinkCreateResultStateEnum = {
     Revoked: 'revoked',
     Expired: 'expired'
 } as const;
-export type EnrollmentLinkCreateResultStateEnum = typeof EnrollmentLinkCreateResultStateEnum[keyof typeof EnrollmentLinkCreateResultStateEnum];
+export type EnrollmentLinkCreateResultStateEnum = typeof EnrollmentLinkCreateResultStateEnum[keyof typeof EnrollmentLinkCreateResultStateEnum] | (string & {});
 
 
 /**

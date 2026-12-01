@@ -13,8 +13,9 @@ Always `true` on success.
 
 `boolean`, required
 
-Whether an active lock actually existed and was cleared. `false`
-when the card had no active lock (the idempotent no-op case).
+`true` when the card had failed attempts on record (locked or not)
+and they were cleared. `false` when there was nothing to clear (the
+idempotent no-op case).
 
 
 ## Example

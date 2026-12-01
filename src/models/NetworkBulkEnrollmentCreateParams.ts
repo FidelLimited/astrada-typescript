@@ -152,7 +152,7 @@ export const NetworkBulkEnrollmentCreateParamsNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkEnrollmentCreateParamsNetworkEnum = typeof NetworkBulkEnrollmentCreateParamsNetworkEnum[keyof typeof NetworkBulkEnrollmentCreateParamsNetworkEnum];
+export type NetworkBulkEnrollmentCreateParamsNetworkEnum = typeof NetworkBulkEnrollmentCreateParamsNetworkEnum[keyof typeof NetworkBulkEnrollmentCreateParamsNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -165,7 +165,7 @@ export const NetworkBulkEnrollmentCreateParamsCardCountBandEnum = {
     BAND_5001_25000: '5001-25000',
     BAND_25000_PLUS: '25000+'
 } as const;
-export type NetworkBulkEnrollmentCreateParamsCardCountBandEnum = typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum];
+export type NetworkBulkEnrollmentCreateParamsCardCountBandEnum = typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum] | (string & {});
 
 /**
  * @export
@@ -174,7 +174,7 @@ export const NetworkBulkEnrollmentCreateParamsOutreachEnum = {
     Astrada: 'astrada',
     Self: 'self'
 } as const;
-export type NetworkBulkEnrollmentCreateParamsOutreachEnum = typeof NetworkBulkEnrollmentCreateParamsOutreachEnum[keyof typeof NetworkBulkEnrollmentCreateParamsOutreachEnum];
+export type NetworkBulkEnrollmentCreateParamsOutreachEnum = typeof NetworkBulkEnrollmentCreateParamsOutreachEnum[keyof typeof NetworkBulkEnrollmentCreateParamsOutreachEnum] | (string & {});
 
 
 /**

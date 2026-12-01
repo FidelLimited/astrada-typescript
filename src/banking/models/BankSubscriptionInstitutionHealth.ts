@@ -74,7 +74,7 @@ export const BankSubscriptionInstitutionHealthRefreshIntervalEnum = {
     Delayed: 'DELAYED',
     Stopped: 'STOPPED'
 } as const;
-export type BankSubscriptionInstitutionHealthRefreshIntervalEnum = typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum[keyof typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum];
+export type BankSubscriptionInstitutionHealthRefreshIntervalEnum = typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum[keyof typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum] | (string & {});
 
 
 /**
@@ -97,7 +97,7 @@ export function BankSubscriptionInstitutionHealthFromJSONTyped(json: any, ignore
         'success': json['success'] == null ? undefined : json['success'],
         'errorInstitution': json['errorInstitution'] == null ? undefined : json['errorInstitution'],
         'errorProvider': json['errorProvider'] == null ? undefined : json['errorProvider'],
-        'refreshInterval': json['refreshInterval'] == null ? undefined : json['refreshInterval'],
+        'refreshInterval': json['refreshInterval'] === undefined ? undefined : json['refreshInterval'] === null ? null : json['refreshInterval'],
         'incidents': json['incidents'] == null ? undefined : ((json['incidents'] as Array<any>).map(BankInstitutionIncidentFromJSON)),
         'observedAt': json['observedAt'] == null ? undefined : (new Date(json['observedAt'])),
     };

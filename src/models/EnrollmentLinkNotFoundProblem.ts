@@ -46,7 +46,7 @@ export interface EnrollmentLinkNotFoundProblem {
 export const EnrollmentLinkNotFoundProblemTitleEnum = {
     NotFound: 'Not Found'
 } as const;
-export type EnrollmentLinkNotFoundProblemTitleEnum = typeof EnrollmentLinkNotFoundProblemTitleEnum[keyof typeof EnrollmentLinkNotFoundProblemTitleEnum];
+export type EnrollmentLinkNotFoundProblemTitleEnum = typeof EnrollmentLinkNotFoundProblemTitleEnum[keyof typeof EnrollmentLinkNotFoundProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -54,7 +54,7 @@ export type EnrollmentLinkNotFoundProblemTitleEnum = typeof EnrollmentLinkNotFou
 export const EnrollmentLinkNotFoundProblemCodeEnum = {
     EnrollmentLinkNotFound: 'ENROLLMENT_LINK_NOT_FOUND'
 } as const;
-export type EnrollmentLinkNotFoundProblemCodeEnum = typeof EnrollmentLinkNotFoundProblemCodeEnum[keyof typeof EnrollmentLinkNotFoundProblemCodeEnum];
+export type EnrollmentLinkNotFoundProblemCodeEnum = typeof EnrollmentLinkNotFoundProblemCodeEnum[keyof typeof EnrollmentLinkNotFoundProblemCodeEnum] | (string & {});
 
 
 /**

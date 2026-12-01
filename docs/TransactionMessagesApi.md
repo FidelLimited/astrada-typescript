@@ -92,7 +92,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **204** | The request has been successfully processed and there is no content to return |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -169,7 +169,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "cardholderBillingAmount": 1.18,
   "cardholderBillingCurrency": "GBP",
   "createdDateTime": "2024-04-26T01:41:22.544Z",
-  "dateTime": "2024-04-24T13:39:45Z",
+  "dateTime": "2024-04-25T23:59:59",
   "discountAmount": null,
   "id": "80b08eeb-c4cc-4e5c-8d0b-15bc2e04b4dc",
   "messageType": "FINL_ADVC",
@@ -196,7 +196,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Transaction message retrieved successfully |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 

@@ -6,6 +6,12 @@ A `400 Bad Request` body. `errors`, when present, lists each problem found in th
 
 ## Properties
 
+### `status`
+
+`number`, optional
+
+The HTTP status code of the response, repeated in the body.
+
 ### `detail`
 
 `string`, required

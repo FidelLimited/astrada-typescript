@@ -14,3 +14,10 @@ What helps us most:
 
 If you already have a fix, describe it in the issue (a short code sample is welcome). Never paste card
 numbers, tokens or secrets into an issue.
+
+## Releases
+
+Each release is published to npm by `.github/workflows/publish.yml`, which then installs the published
+version from npm on a clean runner and reads a recorded API answer with it before tagging the release. If that
+check fails, the version is on npm without a tag or GitHub release; the workflow file explains how to recover
+(re-run once npm serves the version, or fix forward with a patch release).

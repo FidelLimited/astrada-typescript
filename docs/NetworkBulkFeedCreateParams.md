@@ -54,7 +54,7 @@ Optional. When provided, the value is echoed back on the response and on the
 
 ### `transactionStartDate`
 
-`Date`, optional
+`string`, optional
 
 Optional. Transactions posted on or after this calendar date (`YYYY-MM-DD`,
 a valid date, not in the future) are taken in for this feed's deliveries,

@@ -34,6 +34,9 @@ export interface LookupBinRequest {
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class BinLookupApi extends runtime.BaseAPI {
 

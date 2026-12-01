@@ -108,7 +108,7 @@ export const BankLinkingPolicyAccountTypesEnum = {
     Savings: 'savings',
     Credit: 'credit'
 } as const;
-export type BankLinkingPolicyAccountTypesEnum = typeof BankLinkingPolicyAccountTypesEnum[keyof typeof BankLinkingPolicyAccountTypesEnum];
+export type BankLinkingPolicyAccountTypesEnum = typeof BankLinkingPolicyAccountTypesEnum[keyof typeof BankLinkingPolicyAccountTypesEnum] | (string & {});
 
 /**
  * @export
@@ -117,7 +117,7 @@ export const BankLinkingPolicyProvidersEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
-export type BankLinkingPolicyProvidersEnum = typeof BankLinkingPolicyProvidersEnum[keyof typeof BankLinkingPolicyProvidersEnum];
+export type BankLinkingPolicyProvidersEnum = typeof BankLinkingPolicyProvidersEnum[keyof typeof BankLinkingPolicyProvidersEnum] | (string & {});
 
 /**
  * @export
@@ -126,7 +126,7 @@ export const BankLinkingPolicyDefaultProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
-export type BankLinkingPolicyDefaultProviderEnum = typeof BankLinkingPolicyDefaultProviderEnum[keyof typeof BankLinkingPolicyDefaultProviderEnum];
+export type BankLinkingPolicyDefaultProviderEnum = typeof BankLinkingPolicyDefaultProviderEnum[keyof typeof BankLinkingPolicyDefaultProviderEnum] | (string & {});
 
 
 /**
@@ -146,12 +146,12 @@ export function BankLinkingPolicyFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'accountTypes': json['accountTypes'] == null ? undefined : json['accountTypes'],
-        'pinnedInstitutionId': json['pinnedInstitutionId'] == null ? undefined : json['pinnedInstitutionId'],
-        'plaidLinkCustomizationName': json['plaidLinkCustomizationName'] == null ? undefined : json['plaidLinkCustomizationName'],
-        'providers': json['providers'] == null ? undefined : json['providers'],
-        'defaultProvider': json['defaultProvider'] == null ? undefined : json['defaultProvider'],
-        'defaultCountryCode': json['defaultCountryCode'] == null ? undefined : json['defaultCountryCode'],
+        'accountTypes': json['accountTypes'] === undefined ? undefined : json['accountTypes'] === null ? null : json['accountTypes'],
+        'pinnedInstitutionId': json['pinnedInstitutionId'] === undefined ? undefined : json['pinnedInstitutionId'] === null ? null : json['pinnedInstitutionId'],
+        'plaidLinkCustomizationName': json['plaidLinkCustomizationName'] === undefined ? undefined : json['plaidLinkCustomizationName'] === null ? null : json['plaidLinkCustomizationName'],
+        'providers': json['providers'] === undefined ? undefined : json['providers'] === null ? null : json['providers'],
+        'defaultProvider': json['defaultProvider'] === undefined ? undefined : json['defaultProvider'] === null ? null : json['defaultProvider'],
+        'defaultCountryCode': json['defaultCountryCode'] === undefined ? undefined : json['defaultCountryCode'] === null ? null : json['defaultCountryCode'],
     };
 }
 

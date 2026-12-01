@@ -91,7 +91,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **201** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -146,7 +146,7 @@ Nothing (an empty response).
 | **204** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -224,7 +224,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -259,7 +259,7 @@ const api = new WebhooksApi(config);
 
 const result = await api.listWebhooks({
   // subaccountId: '2fd4d402-b759-479c-87a6-58d85e345356',
-  // limit: 25,
+  // limit: 50,
   // cursor: 'ZXhhbXBsZQ==',
 });
 console.log(result);
@@ -286,7 +286,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
     }
   },
   "_embedded": {
-    "webhooks": [
+    "items": [
       {
         "_links": {
           "self": {
@@ -337,7 +337,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).
@@ -420,7 +420,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 

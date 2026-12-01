@@ -96,7 +96,7 @@ export const EnrollmentLinkCreateParamsKindEnum = {
     Cardholder: 'cardholder',
     Team: 'team'
 } as const;
-export type EnrollmentLinkCreateParamsKindEnum = typeof EnrollmentLinkCreateParamsKindEnum[keyof typeof EnrollmentLinkCreateParamsKindEnum];
+export type EnrollmentLinkCreateParamsKindEnum = typeof EnrollmentLinkCreateParamsKindEnum[keyof typeof EnrollmentLinkCreateParamsKindEnum] | (string & {});
 
 /**
  * @export
@@ -104,7 +104,7 @@ export type EnrollmentLinkCreateParamsKindEnum = typeof EnrollmentLinkCreatePara
 export const EnrollmentLinkCreateParamsStartingPointEnum = {
     Card: 'card'
 } as const;
-export type EnrollmentLinkCreateParamsStartingPointEnum = typeof EnrollmentLinkCreateParamsStartingPointEnum[keyof typeof EnrollmentLinkCreateParamsStartingPointEnum];
+export type EnrollmentLinkCreateParamsStartingPointEnum = typeof EnrollmentLinkCreateParamsStartingPointEnum[keyof typeof EnrollmentLinkCreateParamsStartingPointEnum] | (string & {});
 
 
 /**

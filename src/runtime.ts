@@ -17,7 +17,8 @@
  * every request, and typed errors (src/errors.ts, hand-written). The main API and the Banking API
  * use this one file: src/banking/runtime.ts re-exports it (scripts/generate.sh writes it).
  */
-import { AuthenticationError, FetchError, ScopeRequiredError, TimeoutError, UnexpectedScopesError, errorFromResponse, retryAfterMs } from './errors.js';
+import { AuthenticationError, UnauthorizedError, FetchError, attachRequestIds, CORRELATION_ID_HEADER, ScopeRequiredError, TimeoutError, UnexpectedScopesError, errorFromResponse, readErrorBody, retryAfterMs } from './errors.js';
+import { USER_AGENT } from './version.js';
 export * from './errors.js';
 
 /**
@@ -46,8 +47,21 @@ const MAX_BACKOFF_MS = 8_000;
 const RETRY_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 /** The longest delay setTimeout takes (2^31 - 1 ms, about 24.8 days). */
 const MAX_TIMER_MS = 2147483647;
-/** Methods that are safe to send twice. POST and PATCH are never retried. */
+/**
+ * Methods that are safe to send twice. POST and PATCH are retried only on an operation that declares
+ * the Idempotency-Key header (RequestOpts.idempotent), under the same key.
+ * No operation takes the Idempotency-Key header yet, so no POST or PATCH is retried.
+ */
 const IDEMPOTENT_METHODS = new Set(['GET', 'HEAD', 'OPTIONS', 'PUT', 'DELETE']);
+/**
+ * The idempotency key header, for creates that declare it.
+ * No operation takes the Idempotency-Key header yet.
+ */
+export const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+/** The response header that says the API answered a repeated key with the first request's result. */
+export const IDEMPOTENT_REPLAYED_HEADER = 'Idempotent-Replayed';
+/** A 409 with this code: the first request with the key is still running. Retried with backoff. */
+export const IDEMPOTENCY_KEY_IN_FLIGHT = 'IDEMPOTENCY_KEY_IN_FLIGHT';
 
 export interface ConfigurationOptions {
     /** `'sandbox'` or `'production'`. Sets the API host and the token host. */
@@ -386,7 +400,7 @@ export class AuthenticationClient {
         // Asking for a token twice is harmless, so the token request is retried like a GET.
         const response = await this.authConfig.send(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT },
             body: params,
             // Never follow a redirect: fetch would send the client secret to the new address.
             redirect: 'manual',
@@ -416,7 +430,9 @@ export class AuthenticationClient {
             // Any refusal of the login, whatever its status: an account id from the other
             // environment names a realm that does not exist there (404), wrong credentials are 401.
             const error = await errorFromResponse(response, prefix);
-            throw new AuthenticationError(response, error.message, error.body);
+            // A 401 is an UnauthorizedError (also an AuthenticationError); any other refusal an AuthenticationError.
+            const Refused = response.status === 401 ? UnauthorizedError : AuthenticationError;
+            throw new Refused(response, error.message, error.body);
         }
         // A timeout while reading the body propagates (TimeoutError); only a body that is not JSON
         // counts as "no access_token".
@@ -790,7 +806,33 @@ export class BaseAPI {
      * outside 200 to 299 throws a ResponseError subclass. The body is read here, whole.
      */
     protected async request(context: RequestOpts, initOverrides?: RequestInit | InitOverrideFunction): Promise<Response> {
-        const maxRetries = context.maxRetries ?? (IDEMPOTENT_METHODS.has(context.method) ? this.configuration.maxRetries : 0);
+        // One correlation id per call, sent on every attempt of it (retries and the re-login
+        // included): the caller's header, else context.correlationId, else a new UUID.
+        const sent = Object.keys(context.headers).find((name) => name.toLowerCase() === CORRELATION_ID_HEADER);
+        const correlationId = (sent !== undefined && context.headers[sent]) || context.correlationId || newCorrelationId();
+        if (sent === undefined || !context.headers[sent]) {
+            context = { ...context, headers: { ...context.headers, [CORRELATION_ID_HEADER]: correlationId } };
+        }
+        let lastResponse: Response | undefined;
+        try {
+            return await this.requestOnce(context, initOverrides, (response) => { lastResponse = response; });
+        } catch (e) {
+            throw attachRequestIds(e, correlationId, lastResponse);
+        }
+    }
+
+    private async requestOnce(context: RequestOpts, initOverrides: RequestInit | InitOverrideFunction | undefined, seen: (response: Response) => void): Promise<Response> {
+        if (context.idempotent) {
+            // One key for every attempt of this call, in one header whatever its casing: the
+            // caller's (the first non-empty one), else a new one.
+            const names = Object.keys(context.headers).filter((name) => name.toLowerCase() === IDEMPOTENCY_KEY_HEADER.toLowerCase());
+            const given = names.map((name) => context.headers[name]).find((value) => value);
+            const headers = { ...context.headers };
+            for (const name of names) delete headers[name];
+            headers[IDEMPOTENCY_KEY_HEADER] = given || newIdempotencyKey();
+            context = { ...context, headers };
+        }
+        const maxRetries = context.maxRetries ?? (IDEMPOTENT_METHODS.has(context.method) || context.idempotent ? this.configuration.maxRetries : 0);
         const timeoutMs = context.timeoutMs ?? this.configuration.timeoutMs;
         let loggedInAgain = false;
         for (let retry = 0; ; ) {
@@ -798,6 +840,7 @@ export class BaseAPI {
             let response: Response;
             try {
                 response = await this.fetchApi(url, init, timeoutMs);
+                seen(response);
                 if (response.status >= 200 && response.status < 300) {
                     return await readWhole(response, init);
                 }
@@ -816,7 +859,16 @@ export class BaseAPI {
                 context = { ...context, headers: { ...context.headers, Authorization: await this.configuration.accessToken() } };
                 continue;
             }
-            const wait = retryWait(this.configuration, response, retry, maxRetries);
+            let wait = retryWait(this.configuration, response, retry, maxRetries);
+            if (wait === undefined && response.status === 409 && context.idempotent && retry < maxRetries) {
+                // The first request with this key is still running: wait and send it again.
+                response = await readBody(response, init);
+                const body = await readErrorBody(response, init.signal);
+                if (body?.code === IDEMPOTENCY_KEY_IN_FLIGHT) {
+                    const asked = retryAfterMs(response.headers);
+                    wait = asked !== undefined && asked <= MAX_RETRY_AFTER_MS ? asked : backoffMs(this.configuration, retry);
+                }
+            }
             if (wait !== undefined) {
                 retry++;
                 discard(response);
@@ -841,7 +893,11 @@ export class BaseAPI {
             url += '?' + this.configuration.queryParamsStringify(context.query);
         }
 
-        const headers = Object.assign({}, this.configuration.headers, context.headers);
+        const headers: HTTPHeaders = Object.assign({}, this.configuration.headers, context.headers);
+        // Says which SDK and version sent the call, unless the caller set its own User-Agent.
+        if (!Object.keys(headers).some((name) => name.toLowerCase() === 'user-agent')) {
+            headers['User-Agent'] = USER_AGENT;
+        }
         Object.keys(headers).forEach(key => headers[key] === undefined ? delete headers[key] : {});
 
         const initOverrideFn =
@@ -953,6 +1009,19 @@ export class BaseAPI {
     }
 };
 
+/** A new correlation id (a random UUID). */
+export function newCorrelationId(): string {
+    return globalThis.crypto.randomUUID();
+}
+
+/**
+ * A new idempotency key (a random UUID).
+ * No operation takes the Idempotency-Key header yet.
+ */
+export function newIdempotencyKey(): string {
+    return globalThis.crypto.randomUUID();
+}
+
 function isBlob(value: any): value is Blob {
     return typeof Blob !== 'undefined' && value instanceof Blob;
 }
@@ -996,6 +1065,14 @@ export interface RequestOpts {
     maxRetries?: number;
     /** This call's timeout in milliseconds, instead of the configuration's; 0 turns it off. */
     timeoutMs?: number;
+    /** The call's x-correlation-id when the headers have none; otherwise a new UUID is sent. */
+    correlationId?: string;
+    /**
+     * The operation declares the Idempotency-Key header: a key is generated when the headers have
+     * none, and the call is retried under that key like a GET, and after a 409 IDEMPOTENCY_KEY_IN_FLIGHT.
+     * No operation takes the Idempotency-Key header yet, so no generated operation sets this.
+     */
+    idempotent?: boolean;
     headers: HTTPHeaders;
     query?: HTTPQuery;
     body?: HTTPBody;

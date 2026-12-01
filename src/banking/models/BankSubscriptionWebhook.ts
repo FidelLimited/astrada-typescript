@@ -46,7 +46,7 @@ export const BankSubscriptionWebhookStatusEnum = {
     Confirmed: 'confirmed',
     None: 'none'
 } as const;
-export type BankSubscriptionWebhookStatusEnum = typeof BankSubscriptionWebhookStatusEnum[keyof typeof BankSubscriptionWebhookStatusEnum];
+export type BankSubscriptionWebhookStatusEnum = typeof BankSubscriptionWebhookStatusEnum[keyof typeof BankSubscriptionWebhookStatusEnum] | (string & {});
 
 
 /**
@@ -68,7 +68,7 @@ export function BankSubscriptionWebhookFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'url': json['url'],
+        'url': json['url'] == null ? null : json['url'],
         'status': json['status'],
     };
 }

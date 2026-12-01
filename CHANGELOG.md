@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.0.1 (2026-12-01)
+
+- fix: 3.0 README and release fixes
+
+### Breaking changes
+
+What to change is in [Upgrading from 2.x](https://github.com/FidelLimited/astrada-typescript/blob/v3.0.1/README.md#upgrading-from-2x). In short:
+
+- Start from the client
+- null stays null
+- The types say a field can be null
+- Date-only fields are strings
+- Enums are open
+- Other changed types
+- Error names follow the naming table the three Astrada SDKs share
+- Error messages end with the request's ids
+- Webhooks
+- `constructWebhookEvent` refuses a body that does not fit its type header
+- Hyphenated keys
+- Required parameters are checked before sending
+- Requests say who sent them
+
 ## 2.0.2 (2026-11-30)
 
 - fix(docs): llms link checks, split llms-full into parts

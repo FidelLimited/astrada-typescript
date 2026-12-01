@@ -67,7 +67,7 @@ export const SubaccountConfigurationAMEXCountriesEnum = {
     Aus: 'AUS',
     Nzl: 'NZL'
 } as const;
-export type SubaccountConfigurationAMEXCountriesEnum = typeof SubaccountConfigurationAMEXCountriesEnum[keyof typeof SubaccountConfigurationAMEXCountriesEnum];
+export type SubaccountConfigurationAMEXCountriesEnum = typeof SubaccountConfigurationAMEXCountriesEnum[keyof typeof SubaccountConfigurationAMEXCountriesEnum] | (string & {});
 
 
 /**

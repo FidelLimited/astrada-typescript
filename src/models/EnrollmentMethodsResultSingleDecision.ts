@@ -45,7 +45,7 @@ export const EnrollmentMethodsResultSingleDecisionReasonEnum = {
     NetworkRule: 'network-rule',
     Coverage: 'coverage'
 } as const;
-export type EnrollmentMethodsResultSingleDecisionReasonEnum = typeof EnrollmentMethodsResultSingleDecisionReasonEnum[keyof typeof EnrollmentMethodsResultSingleDecisionReasonEnum];
+export type EnrollmentMethodsResultSingleDecisionReasonEnum = typeof EnrollmentMethodsResultSingleDecisionReasonEnum[keyof typeof EnrollmentMethodsResultSingleDecisionReasonEnum] | (string & {});
 
 
 /**

@@ -7,6 +7,8 @@
 import { operations, type MockOperation } from './examples.js';
 
 export type { MockOperation } from './examples.js';
+// Signing a webhook body for a test of your own handler (src/webhooks.ts).
+export { signTestWebhook, type SignTestWebhookOptions, type SignedTestWebhookHeaders } from '../webhooks.js';
 
 /** The request a mock answer is for. */
 export interface MockRequest {

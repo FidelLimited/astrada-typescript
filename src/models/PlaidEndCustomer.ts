@@ -61,7 +61,7 @@ export function PlaidEndCustomerFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'enabled': json['enabled'] == null ? undefined : json['enabled'],
+        'enabled': json['enabled'] === undefined ? undefined : json['enabled'] === null ? null : json['enabled'],
     };
 }
 

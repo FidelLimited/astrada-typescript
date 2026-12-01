@@ -52,7 +52,7 @@ export interface Conflict {
 export const ConflictTitleEnum = {
     Conflict: 'Conflict'
 } as const;
-export type ConflictTitleEnum = typeof ConflictTitleEnum[keyof typeof ConflictTitleEnum];
+export type ConflictTitleEnum = typeof ConflictTitleEnum[keyof typeof ConflictTitleEnum] | (string & {});
 
 
 /**

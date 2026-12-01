@@ -78,7 +78,7 @@ export const NetworkBulkConfirmationSummaryNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkConfirmationSummaryNetworkEnum = typeof NetworkBulkConfirmationSummaryNetworkEnum[keyof typeof NetworkBulkConfirmationSummaryNetworkEnum];
+export type NetworkBulkConfirmationSummaryNetworkEnum = typeof NetworkBulkConfirmationSummaryNetworkEnum[keyof typeof NetworkBulkConfirmationSummaryNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -86,7 +86,7 @@ export type NetworkBulkConfirmationSummaryNetworkEnum = typeof NetworkBulkConfir
 export const NetworkBulkConfirmationSummaryStateEnum = {
     Requested: 'requested'
 } as const;
-export type NetworkBulkConfirmationSummaryStateEnum = typeof NetworkBulkConfirmationSummaryStateEnum[keyof typeof NetworkBulkConfirmationSummaryStateEnum];
+export type NetworkBulkConfirmationSummaryStateEnum = typeof NetworkBulkConfirmationSummaryStateEnum[keyof typeof NetworkBulkConfirmationSummaryStateEnum] | (string & {});
 
 
 /**

@@ -3,6 +3,12 @@
 export * from './runtime.js';
 export * from './apis/index.js';
 export * from './models/index.js';
+// The Astrada client (src/client/, since 3.0): `new Astrada({...})`, its namespaces and helpers.
+export * from './client/index.js';
+// The API's JSON as the client returns it: `types.Subaccount` (also @astrada.co/ts-astrada-sdk/types).
+export type * as types from './types.js';
+// The SDK version (sent as the User-Agent).
+export { VERSION } from './version.js';
 // Hand-written: webhook signature verification and typed events (src/webhooks.ts,
 // src/webhook-events.ts) and the pagination helper (src/pagination.ts). The errors come through
 // the runtime (src/errors.ts).

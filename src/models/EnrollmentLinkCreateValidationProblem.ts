@@ -60,7 +60,7 @@ export interface EnrollmentLinkCreateValidationProblem {
 export const EnrollmentLinkCreateValidationProblemTitleEnum = {
     BadRequest: 'Bad Request'
 } as const;
-export type EnrollmentLinkCreateValidationProblemTitleEnum = typeof EnrollmentLinkCreateValidationProblemTitleEnum[keyof typeof EnrollmentLinkCreateValidationProblemTitleEnum];
+export type EnrollmentLinkCreateValidationProblemTitleEnum = typeof EnrollmentLinkCreateValidationProblemTitleEnum[keyof typeof EnrollmentLinkCreateValidationProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -68,7 +68,7 @@ export type EnrollmentLinkCreateValidationProblemTitleEnum = typeof EnrollmentLi
 export const EnrollmentLinkCreateValidationProblemCodeEnum = {
     LinkNameNotAllowed: 'LINK_NAME_NOT_ALLOWED'
 } as const;
-export type EnrollmentLinkCreateValidationProblemCodeEnum = typeof EnrollmentLinkCreateValidationProblemCodeEnum[keyof typeof EnrollmentLinkCreateValidationProblemCodeEnum];
+export type EnrollmentLinkCreateValidationProblemCodeEnum = typeof EnrollmentLinkCreateValidationProblemCodeEnum[keyof typeof EnrollmentLinkCreateValidationProblemCodeEnum] | (string & {});
 
 
 /**

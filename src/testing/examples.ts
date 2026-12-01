@@ -841,7 +841,6 @@ export const operations: ReadonlyArray<MockOperation> = [
             "transactionHoldAmount": 0,
             "transactionOccurrenceDate": "2024-05-01",
             "transactionSettledAmount": 1,
-            "transactionType": "DEBIT_01",
             "updatedAt": "2024-05-02T08:41:43.810Z"
           }
         ]
@@ -861,7 +860,7 @@ export const operations: ReadonlyArray<MockOperation> = [
         }
       },
       "_embedded": {
-        "webhooks": [
+        "items": [
           {
             "_links": {
               "self": {
@@ -1059,6 +1058,9 @@ export const operations: ReadonlyArray<MockOperation> = [
           "state": "active",
           "subscriptionState": "active",
           "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+          "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+          "institutionLastFailedAt": null,
+          "institutionHealth": null,
           "createdAt": "2025-10-03T10:55:42.000Z",
           "updatedAt": "2025-10-03T10:55:42.000Z"
         },
@@ -1089,6 +1091,9 @@ export const operations: ReadonlyArray<MockOperation> = [
           "state": "active",
           "subscriptionState": "active",
           "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+          "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+          "institutionLastFailedAt": null,
+          "institutionHealth": null,
           "createdAt": "2025-10-03T10:55:42.000Z",
           "updatedAt": "2025-10-03T10:55:42.000Z"
         }
@@ -1312,6 +1317,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "updatedAt": "2024-02-04T18:41:16.142Z",
       "first6digits": "434343",
       "last4digits": "4343",
+      "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
       "subaccountId": "da6649a8-f0ea-4af0-b342-c0b5c3e024dd"
     }
   },
@@ -1867,7 +1873,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "cardholderBillingAmount": 1.18,
       "cardholderBillingCurrency": "GBP",
       "createdDateTime": "2024-04-26T01:41:22.544Z",
-      "dateTime": "2024-04-24T13:39:45Z",
+      "dateTime": "2024-04-25T23:59:59",
       "discountAmount": null,
       "id": "80b08eeb-c4cc-4e5c-8d0b-15bc2e04b4dc",
       "messageType": "FINL_ADVC",
@@ -1996,6 +2002,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
       "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
       "state": "completed",
+      "provider": "plaid",
       "hostedLink": null,
       "linkExpiresAt": null,
       "completedAt": "2025-10-03T10:55:42.000Z",
@@ -2040,6 +2047,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
       "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
       "state": "completed",
+      "provider": "plaid",
       "hostedLink": null,
       "linkExpiresAt": null,
       "completedAt": "2025-10-03T10:55:42.000Z",
@@ -2102,6 +2110,9 @@ export const operations: ReadonlyArray<MockOperation> = [
       "state": "active",
       "subscriptionState": "active",
       "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+      "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+      "institutionLastFailedAt": null,
+      "institutionHealth": null,
       "createdAt": "2025-10-03T10:55:42.000Z",
       "updatedAt": "2025-10-03T10:55:42.000Z"
     }
@@ -2347,8 +2358,8 @@ export const operations: ReadonlyArray<MockOperation> = [
             {
               "type": "Amount",
               "score": 1,
-              "cardValue": "42.50",
-              "bankValue": "42.50",
+              "cardValue": 42.5,
+              "bankValue": 42.5,
               "diff": 0,
               "message": "Exact amount match ($42.50)"
             },
@@ -2498,8 +2509,8 @@ export const operations: ReadonlyArray<MockOperation> = [
         {
           "type": "Amount",
           "score": 1,
-          "cardValue": "42.50",
-          "bankValue": "42.50",
+          "cardValue": 42.5,
+          "bankValue": 42.5,
           "diff": 0,
           "message": "Exact amount match ($42.50)"
         },

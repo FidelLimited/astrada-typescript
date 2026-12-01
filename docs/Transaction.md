@@ -31,13 +31,13 @@ The currency of the country of issuance following ISO 4217 alpha-3 format.
 
 `number`, required
 
-This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `cardholderBillingSettledAmount`
 
 `number`, required
 
-The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction.
+The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `controlAccountNumber`
 
@@ -49,7 +49,7 @@ The American Express Basic Control Account number associated with the card, as p
 
 `string`, required, can be `null`
 
-Cleansed merchant name.
+The merchant name as the transaction's messages carry it, unchanged (the first non-empty acceptor name among them). For a bank-only movement it is the bank's merchant name, or the bank's description when there is none.
 
 ### `id`
 
@@ -61,7 +61,7 @@ The unique identifier of this transaction entity.
 
 `string`, required
 
-The card network that processed this payment.
+The card network that processed this payment, in upper case (unlike `network` on a card), one of `VISA`, `MASTERCARD`, `AMEX` or `OPEN_BANKING` for a transaction built from a bank posting whose card network isn't known.
 
 ### `networkBulkFeedId`
 
@@ -99,19 +99,27 @@ The currency in which the transaction took place following ISO 4217 alpha-3 form
 
 `number`, required
 
-This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `transactionOccurrenceDate`
 
-`Date`, required, can be `null`
+`string`, required, can be `null`
 
-The UTC date when the transaction took place, following ISO 8601 format (YYYY-MM-DD). This is a date-only field with no time component.
+The date of the transaction as the card network reports it, following ISO 8601 format (YYYY-MM-DD), with no time or time zone. For Mastercard this is the network's settlement date, which can be a day after the purchase.
 
 ### `transactionSettledAmount`
 
 `number`, required
 
-The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction.
+The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
+
+### `transactionType`
+
+`string`, optional
+
+The `transactionType` of the transaction's first message (see the transaction message). Absent when that message had none.
+
+One of: `DEBIT_01`, `DEBIT_02`, `DEBIT_19`, `CREDIT_01`, `CREDIT_02`, `CREDIT_08`, `INQUIRY_01`, `TRANSFER_01`, `ADMIN_01`, `ADMIN_02`. A value the SDK does not know yet is passed through as a plain string.
 
 ### `createdAt`
 

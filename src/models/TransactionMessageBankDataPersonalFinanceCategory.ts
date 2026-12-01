@@ -51,7 +51,7 @@ export function TransactionMessageBankDataPersonalFinanceCategoryFromJSONTyped(j
     return {
         
         'primary': json['primary'] == null ? undefined : json['primary'],
-        'detailed': json['detailed'] == null ? undefined : json['detailed'],
+        'detailed': json['detailed'] === undefined ? undefined : json['detailed'] === null ? null : json['detailed'],
     };
 }
 

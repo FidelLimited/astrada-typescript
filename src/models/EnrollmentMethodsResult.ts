@@ -80,7 +80,7 @@ export const EnrollmentMethodsResultAvailableEnrollmentMethodsEnum = {
     NetworkBulk: 'network-bulk',
     CardholderSingle: 'cardholder-single'
 } as const;
-export type EnrollmentMethodsResultAvailableEnrollmentMethodsEnum = typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum[keyof typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum];
+export type EnrollmentMethodsResultAvailableEnrollmentMethodsEnum = typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum[keyof typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum] | (string & {});
 
 /**
  * @export
@@ -92,7 +92,7 @@ export const EnrollmentMethodsResultBulkLikelihoodEnum = {
     Low: 'low',
     None: 'none'
 } as const;
-export type EnrollmentMethodsResultBulkLikelihoodEnum = typeof EnrollmentMethodsResultBulkLikelihoodEnum[keyof typeof EnrollmentMethodsResultBulkLikelihoodEnum];
+export type EnrollmentMethodsResultBulkLikelihoodEnum = typeof EnrollmentMethodsResultBulkLikelihoodEnum[keyof typeof EnrollmentMethodsResultBulkLikelihoodEnum] | (string & {});
 
 /**
  * @export
@@ -100,7 +100,7 @@ export type EnrollmentMethodsResultBulkLikelihoodEnum = typeof EnrollmentMethods
 export const EnrollmentMethodsResultUnavailableEnum = {
     BulkLikelihood: 'bulkLikelihood'
 } as const;
-export type EnrollmentMethodsResultUnavailableEnum = typeof EnrollmentMethodsResultUnavailableEnum[keyof typeof EnrollmentMethodsResultUnavailableEnum];
+export type EnrollmentMethodsResultUnavailableEnum = typeof EnrollmentMethodsResultUnavailableEnum[keyof typeof EnrollmentMethodsResultUnavailableEnum] | (string & {});
 
 
 /**

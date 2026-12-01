@@ -21,16 +21,16 @@ import { mapValues } from '../runtime.js';
 export interface BankAccountCardsUpdateBackfill {
     /**
      * Start date for the backfill range in YYYY-MM-DD format.
-     * @type {Date}
+     * @type {string}
      * @memberof BankAccountCardsUpdateBackfill
      */
-    startDate?: Date;
+    startDate?: string;
     /**
      * End date for the backfill range in YYYY-MM-DD format.
-     * @type {Date}
+     * @type {string}
      * @memberof BankAccountCardsUpdateBackfill
      */
-    endDate?: Date;
+    endDate?: string;
 }
 
 /**
@@ -50,8 +50,8 @@ export function BankAccountCardsUpdateBackfillFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-        'startDate': json['startDate'] == null ? undefined : (new Date(json['startDate'])),
-        'endDate': json['endDate'] == null ? undefined : (new Date(json['endDate'])),
+        'startDate': json['startDate'] == null ? undefined : json['startDate'],
+        'endDate': json['endDate'] == null ? undefined : json['endDate'],
     };
 }
 
@@ -66,8 +66,8 @@ export function BankAccountCardsUpdateBackfillToJSONTyped(value?: BankAccountCar
 
     return {
         
-        'startDate': value['startDate'] == null ? value['startDate'] : value['startDate'].toISOString().substring(0,10),
-        'endDate': value['endDate'] == null ? value['endDate'] : value['endDate'].toISOString().substring(0,10),
+        'startDate': value['startDate'],
+        'endDate': value['endDate'],
     };
 }
 

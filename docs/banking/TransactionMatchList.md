@@ -54,8 +54,8 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
         {
           "type": "Amount",
           "score": 1,
-          "cardValue": "42.50",
-          "bankValue": "42.50",
+          "cardValue": 42.5,
+          "bankValue": 42.5,
           "diff": 0,
           "message": "Exact amount match ($42.50)"
         },

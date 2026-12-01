@@ -103,6 +103,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **200** | Successful operation |
+| **400** | The request was refused. `message`, and `code` where present, say why. |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token does not hold the `banking:read` scope this route needs. |
 | **404** | The resource was not found for this account. |
@@ -162,8 +163,8 @@ console.log(result);
 - **subaccountId** (`string`, required)
 - **bankAccountId** (`string`, optional): Filter to subscriptions whose card materialized from this bank account (bank-derived subscriptions).
 - **cardId** (`string`, optional)
-- **startDate** (`Date`, optional): Filter results from this date (inclusive), in YYYY-MM-DD format
-- **endDate** (`Date`, optional): Filter results up to this date (inclusive), in YYYY-MM-DD format
+- **startDate** (`string`, optional): Filter results from this date (inclusive), in YYYY-MM-DD format
+- **endDate** (`string`, optional): Filter results up to this date (inclusive), in YYYY-MM-DD format
 - **minAmount** (`number`, optional): Filter transactions with an amount greater than or equal to this value
 - **maxAmount** (`number`, optional): Filter transactions with an amount less than or equal to this value
 - **transactionType** (`'debit' | 'credit'`, optional): Filter bank transactions by transaction type One of: `debit`, `credit`.

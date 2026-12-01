@@ -72,13 +72,13 @@ export interface Transaction {
      */
     cardholderBillingCurrency: string;
     /**
-     * This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+     * This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof Transaction
      */
     cardholderBillingHoldAmount: number;
     /**
-     * The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction.
+     * The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof Transaction
      */
@@ -90,7 +90,7 @@ export interface Transaction {
      */
     controlAccountNumber?: string;
     /**
-     * Cleansed merchant name.
+     * The merchant name as the transaction's messages carry it, unchanged (the first non-empty acceptor name among them). For a bank-only movement it is the bank's merchant name, or the bank's description when there is none.
      * @type {string}
      * @memberof Transaction
      */
@@ -102,7 +102,7 @@ export interface Transaction {
      */
     id: string;
     /**
-     * The card network that processed this payment.
+     * The card network that processed this payment, in upper case (unlike `network` on a card), one of `VISA`, `MASTERCARD`, `AMEX` or `OPEN_BANKING` for a transaction built from a bank posting whose card network isn't known.
      * @type {string}
      * @memberof Transaction
      */
@@ -138,23 +138,29 @@ export interface Transaction {
      */
     transactionCurrency: string;
     /**
-     * This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+     * This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof Transaction
      */
     transactionHoldAmount: number;
     /**
-     * The UTC date when the transaction took place, following ISO 8601 format (YYYY-MM-DD). This is a date-only field with no time component.
-     * @type {Date}
+     * The date of the transaction as the card network reports it, following ISO 8601 format (YYYY-MM-DD), with no time or time zone. For Mastercard this is the network's settlement date, which can be a day after the purchase.
+     * @type {string}
      * @memberof Transaction
      */
-    transactionOccurrenceDate: Date | null;
+    transactionOccurrenceDate: string | null;
     /**
-     * The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction.
+     * The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof Transaction
      */
     transactionSettledAmount: number;
+    /**
+     * The `transactionType` of the transaction's first message (see the transaction message). Absent when that message had none.
+     * @type {string}
+     * @memberof Transaction
+     */
+    transactionType?: TransactionTransactionTypeEnum;
     /**
      * Date and time when this resource was created, in UTC, following ISO 8601 format.
      * @type {Date}
@@ -179,7 +185,24 @@ export const TransactionStatusEnum = {
     Declined: 'DECLINED',
     Settled: 'SETTLED'
 } as const;
-export type TransactionStatusEnum = typeof TransactionStatusEnum[keyof typeof TransactionStatusEnum];
+export type TransactionStatusEnum = typeof TransactionStatusEnum[keyof typeof TransactionStatusEnum] | (string & {});
+
+/**
+ * @export
+ */
+export const TransactionTransactionTypeEnum = {
+    Debit01: 'DEBIT_01',
+    Debit02: 'DEBIT_02',
+    Debit19: 'DEBIT_19',
+    Credit01: 'CREDIT_01',
+    Credit02: 'CREDIT_02',
+    Credit08: 'CREDIT_08',
+    Inquiry01: 'INQUIRY_01',
+    Transfer01: 'TRANSFER_01',
+    Admin01: 'ADMIN_01',
+    Admin02: 'ADMIN_02'
+} as const;
+export type TransactionTransactionTypeEnum = typeof TransactionTransactionTypeEnum[keyof typeof TransactionTransactionTypeEnum] | (string & {});
 
 
 /**
@@ -219,12 +242,12 @@ export function TransactionFromJSONTyped(json: any, ignoreDiscriminator: boolean
         '_links': TransactionLinksFromJSON(json['_links']),
         '_embedded': json['_embedded'] == null ? undefined : TransactionEmbeddedFromJSON(json['_embedded']),
         'acceptor': TransactionAcceptorFromJSON(json['acceptor']),
-        'cardId': json['cardId'],
+        'cardId': json['cardId'] == null ? null : json['cardId'],
         'cardholderBillingCurrency': json['cardholderBillingCurrency'],
         'cardholderBillingHoldAmount': json['cardholderBillingHoldAmount'],
         'cardholderBillingSettledAmount': json['cardholderBillingSettledAmount'],
         'controlAccountNumber': json['controlAccountNumber'] == null ? undefined : json['controlAccountNumber'],
-        'descriptor': json['descriptor'],
+        'descriptor': json['descriptor'] == null ? null : json['descriptor'],
         'id': json['id'],
         'network': json['network'],
         'networkBulkFeedId': json['networkBulkFeedId'] == null ? undefined : json['networkBulkFeedId'],
@@ -233,8 +256,9 @@ export function TransactionFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'status': json['status'],
         'transactionCurrency': json['transactionCurrency'],
         'transactionHoldAmount': json['transactionHoldAmount'],
-        'transactionOccurrenceDate': (json['transactionOccurrenceDate'] == null ? null : new Date(json['transactionOccurrenceDate'])),
+        'transactionOccurrenceDate': json['transactionOccurrenceDate'] == null ? null : json['transactionOccurrenceDate'],
         'transactionSettledAmount': json['transactionSettledAmount'],
+        'transactionType': json['transactionType'] == null ? undefined : json['transactionType'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };
@@ -268,8 +292,9 @@ export function TransactionToJSONTyped(value?: Transaction | null, ignoreDiscrim
         'status': value['status'],
         'transactionCurrency': value['transactionCurrency'],
         'transactionHoldAmount': value['transactionHoldAmount'],
-        'transactionOccurrenceDate': value['transactionOccurrenceDate'] == null ? value['transactionOccurrenceDate'] : value['transactionOccurrenceDate'].toISOString().substring(0,10),
+        'transactionOccurrenceDate': value['transactionOccurrenceDate'],
         'transactionSettledAmount': value['transactionSettledAmount'],
+        'transactionType': value['transactionType'],
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),
     };

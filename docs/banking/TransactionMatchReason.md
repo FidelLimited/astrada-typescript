@@ -1,7 +1,7 @@
 
 # TransactionMatchReason
 
-One scoring factor of a match and what it added to the score.
+One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.
 
 ## Properties
 
@@ -21,15 +21,11 @@ The individual score for this factor.
 
 ### `cardValue`
 
-`string`, optional, can be `null`
-
-The value from the card transaction used for comparison. May be a string or numeric value.
+[TransactionMatchReasonValue](TransactionMatchReasonValue.md), optional
 
 ### `bankValue`
 
-`string`, optional, can be `null`
-
-The value from the bank transaction used for comparison. May be a string or numeric value.
+[TransactionMatchReasonValue](TransactionMatchReasonValue.md), optional
 
 ### `diff`
 

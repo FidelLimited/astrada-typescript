@@ -72,7 +72,7 @@ export function TransactionMatchBankTransactionFromJSONTyped(json: any, ignoreDi
         'amount': json['amount'] == null ? undefined : json['amount'],
         'currency': json['currency'] == null ? undefined : json['currency'],
         'description': json['description'] == null ? undefined : json['description'],
-        'merchantName': json['merchantName'] == null ? undefined : json['merchantName'],
+        'merchantName': json['merchantName'] === undefined ? undefined : json['merchantName'] === null ? null : json['merchantName'],
     };
 }
 

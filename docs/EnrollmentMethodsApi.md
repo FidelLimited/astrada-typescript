@@ -74,7 +74,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The request failed validation, for example a `bin` that is not 6 to 11 digits or a `subaccountId` that is not a UUID. A `subaccountId` that is not one of your account\'s subaccounts also gets `400`, with the detail `Given subaccount is not valid`. |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 

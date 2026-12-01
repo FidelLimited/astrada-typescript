@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { TransactionMatchReasonValue } from './TransactionMatchReasonValue.js';
+import {
+    TransactionMatchReasonValueFromJSON,
+    TransactionMatchReasonValueFromJSONTyped,
+    TransactionMatchReasonValueToJSON,
+    TransactionMatchReasonValueToJSONTyped,
+} from './TransactionMatchReasonValue.js';
+
 /**
- * One scoring factor of a match and what it added to the score.
+ * One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.
  * @export
  * @interface TransactionMatchReason
  */
@@ -32,17 +40,17 @@ export interface TransactionMatchReason {
      */
     score?: number;
     /**
-     * The value from the card transaction used for comparison. May be a string or numeric value.
-     * @type {string}
+     * 
+     * @type {TransactionMatchReasonValue}
      * @memberof TransactionMatchReason
      */
-    cardValue?: string | null;
+    cardValue?: TransactionMatchReasonValue;
     /**
-     * The value from the bank transaction used for comparison. May be a string or numeric value.
-     * @type {string}
+     * 
+     * @type {TransactionMatchReasonValue}
      * @memberof TransactionMatchReason
      */
-    bankValue?: string | null;
+    bankValue?: TransactionMatchReasonValue;
     /**
      * The numeric difference between the card and bank values.
      * @type {number}
@@ -68,7 +76,7 @@ export const TransactionMatchReasonTypeEnum = {
     ReferenceId: 'ReferenceId',
     PreAuth: 'PreAuth'
 } as const;
-export type TransactionMatchReasonTypeEnum = typeof TransactionMatchReasonTypeEnum[keyof typeof TransactionMatchReasonTypeEnum];
+export type TransactionMatchReasonTypeEnum = typeof TransactionMatchReasonTypeEnum[keyof typeof TransactionMatchReasonTypeEnum] | (string & {});
 
 
 /**
@@ -90,8 +98,8 @@ export function TransactionMatchReasonFromJSONTyped(json: any, ignoreDiscriminat
         
         'type': json['type'] == null ? undefined : json['type'],
         'score': json['score'] == null ? undefined : json['score'],
-        'cardValue': json['cardValue'] == null ? undefined : json['cardValue'],
-        'bankValue': json['bankValue'] == null ? undefined : json['bankValue'],
+        'cardValue': json['cardValue'] == null ? undefined : TransactionMatchReasonValueFromJSON(json['cardValue']),
+        'bankValue': json['bankValue'] == null ? undefined : TransactionMatchReasonValueFromJSON(json['bankValue']),
         'diff': json['diff'] == null ? undefined : json['diff'],
         'message': json['message'] == null ? undefined : json['message'],
     };
@@ -110,8 +118,8 @@ export function TransactionMatchReasonToJSONTyped(value?: TransactionMatchReason
         
         'type': value['type'],
         'score': value['score'],
-        'cardValue': value['cardValue'],
-        'bankValue': value['bankValue'],
+        'cardValue': TransactionMatchReasonValueToJSON(value['cardValue']),
+        'bankValue': TransactionMatchReasonValueToJSON(value['bankValue']),
         'diff': value['diff'],
         'message': value['message'],
     };

@@ -52,7 +52,7 @@ export const ConsentPolicyAllowedChannelsEnum = {
     SdkLegacy: 'sdk-legacy',
     Api: 'api'
 } as const;
-export type ConsentPolicyAllowedChannelsEnum = typeof ConsentPolicyAllowedChannelsEnum[keyof typeof ConsentPolicyAllowedChannelsEnum];
+export type ConsentPolicyAllowedChannelsEnum = typeof ConsentPolicyAllowedChannelsEnum[keyof typeof ConsentPolicyAllowedChannelsEnum] | (string & {});
 
 /**
  * @export
@@ -62,7 +62,7 @@ export const ConsentPolicyModeEnum = {
     Log: 'log',
     Enforce: 'enforce'
 } as const;
-export type ConsentPolicyModeEnum = typeof ConsentPolicyModeEnum[keyof typeof ConsentPolicyModeEnum];
+export type ConsentPolicyModeEnum = typeof ConsentPolicyModeEnum[keyof typeof ConsentPolicyModeEnum] | (string & {});
 
 
 /**

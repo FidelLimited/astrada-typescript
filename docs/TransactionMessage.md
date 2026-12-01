@@ -17,11 +17,17 @@ The unique identifier of this transaction message entity.
 
 [TransactionMessageAcceptor](TransactionMessageAcceptor.md), required
 
+### `accountId`
+
+`string`, optional
+
+The unique identifier of the account related to this entity.
+
 ### `approvalCode`
 
 `string`, optional, can be `null`
 
-Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
+Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
 
 ### `traceId`
 
@@ -47,15 +53,15 @@ The unique identifier of the card related to this entity. Null only for bank-sou
 
 ### `cardType`
 
-`string`, optional
+`string`, optional, can be `null`
 
-The type of card used in the transaction. The only available value is 'virtual' and the field is nullable.
+The type of card used in the transaction. The only value is `virtual`; `null` otherwise.
 
 ### `cardholderBillingAmount`
 
 `number`, required
 
-The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions.
+The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `cardholderBillingCurrency`
 
@@ -80,9 +86,12 @@ The timestamp of the transaction message (e.g. authorization, movement of funds,
 The presence or absence of the `Z` suffix indicates whether the value is UTC or local time.
 
 Some messages carry an end-of-day value rather than the moment they happened:
-- **Visa clearings** (`FINL_ADVC`, `FINL_REQU`): the settlement date at `23:59:59Z`.
-- **Visa reversals** (`AUTH_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received the reversal.
+- **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).
+- **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.
+- **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.
 - **Amex clearings**: the business date at `23:59:59Z`.
+
+Visa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.
 
 For the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.
 
@@ -99,7 +108,7 @@ One of: `AUTH_ADVC`, `AUTH_REQU`, `FINL_ADVC`, `CBCK_ADVC`, `FINL_REQU`. A value
 
 `string`, required
 
-The rail that processed this payment. `OPEN_BANKING` marks a bank-sourced message with no card-network involvement (the concrete provider is in `bankData.provider`).
+The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
 
 One of: `VISA`, `MASTERCARD`, `AMEX`, `OPEN_BANKING`. A value the SDK does not know yet is passed through as a plain string.
 
@@ -121,7 +130,7 @@ One of: `APPROVED`, `DECLINED`. A value the SDK does not know yet is passed thro
 
 `number`, required
 
-The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies.
+The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `transactionCurrency`
 
@@ -180,7 +189,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
   "cardholderBillingAmount": 1.18,
   "cardholderBillingCurrency": "GBP",
   "createdDateTime": "2024-04-26T01:41:22.544Z",
-  "dateTime": "2024-04-24T13:39:45Z",
+  "dateTime": "2024-04-25T23:59:59",
   "discountAmount": null,
   "id": "80b08eeb-c4cc-4e5c-8d0b-15bc2e04b4dc",
   "messageType": "FINL_ADVC",

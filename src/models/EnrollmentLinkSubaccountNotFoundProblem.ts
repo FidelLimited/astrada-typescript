@@ -46,7 +46,7 @@ export interface EnrollmentLinkSubaccountNotFoundProblem {
 export const EnrollmentLinkSubaccountNotFoundProblemTitleEnum = {
     NotFound: 'Not Found'
 } as const;
-export type EnrollmentLinkSubaccountNotFoundProblemTitleEnum = typeof EnrollmentLinkSubaccountNotFoundProblemTitleEnum[keyof typeof EnrollmentLinkSubaccountNotFoundProblemTitleEnum];
+export type EnrollmentLinkSubaccountNotFoundProblemTitleEnum = typeof EnrollmentLinkSubaccountNotFoundProblemTitleEnum[keyof typeof EnrollmentLinkSubaccountNotFoundProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -54,7 +54,7 @@ export type EnrollmentLinkSubaccountNotFoundProblemTitleEnum = typeof Enrollment
 export const EnrollmentLinkSubaccountNotFoundProblemCodeEnum = {
     SubaccountNotFound: 'SUBACCOUNT_NOT_FOUND'
 } as const;
-export type EnrollmentLinkSubaccountNotFoundProblemCodeEnum = typeof EnrollmentLinkSubaccountNotFoundProblemCodeEnum[keyof typeof EnrollmentLinkSubaccountNotFoundProblemCodeEnum];
+export type EnrollmentLinkSubaccountNotFoundProblemCodeEnum = typeof EnrollmentLinkSubaccountNotFoundProblemCodeEnum[keyof typeof EnrollmentLinkSubaccountNotFoundProblemCodeEnum] | (string & {});
 
 
 /**

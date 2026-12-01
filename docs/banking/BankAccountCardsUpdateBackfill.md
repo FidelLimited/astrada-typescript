@@ -7,13 +7,13 @@ Optional backfill configuration to import historical bank transactions for the l
 
 ### `startDate`
 
-`Date`, optional
+`string`, optional
 
 Start date for the backfill range in YYYY-MM-DD format.
 
 ### `endDate`
 
-`Date`, optional
+`string`, optional
 
 End date for the backfill range in YYYY-MM-DD format.
 
