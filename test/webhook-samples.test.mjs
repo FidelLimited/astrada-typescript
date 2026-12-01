@@ -52,3 +52,16 @@ test('an excerpt is marked abridged and is not a whole payload', () => {
     assert.throws(() => sdk.constructWebhookEvent(body, headers, SECRET), sdk.WebhookVerificationError, label(sample));
   }
 });
+
+// The created-versus-deleted rule (src/webhook-body-type.ts BY_FIELDS) refuses a created bank
+// transaction with `deletedAt` and a created match with a top-level `reason` key. If the docs' created
+// samples ever gain those fields, the rule would refuse real deliveries: this fails first, loudly.
+test('the docs\' created bank-transaction and match samples carry no deletedAt and no top-level reason', () => {
+  for (const [event, field] of [['banktransaction.created', 'deletedAt'], ['transaction.match.created', 'reason']]) {
+    const created = samples.filter((s) => s.event === event && !s.abridged);
+    assert.ok(created.length > 0, `no whole ${event} sample in the docs`);
+    for (const sample of created) {
+      assert.ok(!(field in sample.body), `${label(sample)} now has ${field}: change the ${event} rule in src/webhook-body-type.ts (BY_FIELDS) before releasing, or every such delivery is refused`);
+    }
+  }
+});

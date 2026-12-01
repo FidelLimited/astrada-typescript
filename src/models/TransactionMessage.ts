@@ -304,7 +304,7 @@ export function TransactionMessageFromJSONTyped(json: any, ignoreDiscriminator: 
         'transactionCurrency': json['transactionCurrency'],
         'transactionReference': json['transactionReference'],
         'transactionType': json['transactionType'] == null ? null : json['transactionType'],
-        'transmissionDateTime': json['transmissionDateTime'] == null ? null : (new Date(json['transmissionDateTime'])),
+        'transmissionDateTime': json['transmissionDateTime'] == null || json['transmissionDateTime'] === '' ? null : (new Date(json['transmissionDateTime'])),
     };
 }
 

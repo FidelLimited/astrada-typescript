@@ -115,7 +115,9 @@ const shapes: { [K in ModelledEventType]: (value: object) => boolean } = {
 
 /** The required fields of each typed payload, from the API definition (named in WebhookPayloadError). */
 const REQUIRED: { [K in ModelledEventType]: readonly string[] } = {
-    'transactionmessage.created': requiredOf('transaction-message'),
+    // A transaction message is delivered without `_links` (every real one seen in the sandbox on
+    // 2026-12-01): that one field is not required of this event; every other required field is.
+    'transactionmessage.created': requiredOf('transaction-message').filter((name) => name !== '_links'),
     'transaction.created': requiredOf('transaction'),
     'transaction.updated': requiredOf('transaction'),
 };
@@ -144,7 +146,8 @@ const converters: { [K in ModelledEventType]: (json: unknown) => WebhookEventPay
  *   signed body does not fit the type the header names (keep the body, headers and message, then
  *   answer 2xx: a retry sends the same delivery, and after the 2xx the event is not sent again)
  * @throws WebhookPayloadError (a WebhookVerificationError) if the body is signed but is not JSON,
- *   not an object, or lacks a field its event type's payload requires
+ *   not an object, or lacks a field its event type's payload requires. It came from Astrada and a
+ *   retry cannot fix it: keep it and answer 2xx, as for a WebhookEventTypeMismatchError
  * @throws RangeError for a configuration mistake (see `verifyWebhook`)
  */
 export function constructWebhookEvent(
@@ -245,7 +248,10 @@ function eventFromVerifiedBody(json: unknown, type: string, id: string, timestam
     if (json === null || typeof json !== 'object' || Array.isArray(json)) {
         throw notThisEvent(`the body is ${json === null ? 'null' : Array.isArray(json) ? 'an array' : typeof json}, not an object`);
     }
-    if (!shapes[modelled](json)) {
+    // The generated shape check asks for `_links`, which a transactionmessage.created body leaves out
+    // (REQUIRED): check the rest. The data keeps the body as sent, `_links` absent.
+    const shaped = modelled === 'transactionmessage.created' && !('_links' in json) ? { ...json, _links: {} } : json;
+    if (!shapes[modelled](shaped)) {
         const missing = (REQUIRED[modelled] ?? []).filter((name) => (json as Record<string, unknown>)[name] === undefined);
         throw notThisEvent(missing.length
             ? `missing required field${missing.length > 1 ? 's' : ''} ${missing.map((name) => `$.${name}`).join(', ')}`

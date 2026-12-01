@@ -6,7 +6,9 @@
  * and reach another handler. Astrada's body is the resource itself and carries no event type, so the
  * body is checked against the type the header names: by its `_links.self` (the resource path) or,
  * for the bank, match and enrichment events, which carry no link, by the fields only that event
- * has. Limit: the created and updated events of one resource have the same body, so the header
+ * has. A transaction message is sent without `_links` (every real transactionmessage.created seen in
+ * the sandbox on 2026-12-01), so it is recognised by its own fields when it has no self link
+ * (LINKLESS_FIELDS). Limit: the created and updated events of one resource have the same body, so the header
  * still picks between those two.
  */
 
@@ -20,24 +22,66 @@ const BY_SELF_LINK: ReadonlyArray<[RegExp, readonly string[]]> = [
 ];
 
 /**
- * Event types whose bodies have no link, by the fields that event's body must have (with a value),
- * from the payloads on the API's Event Types page (the API definition has no schema for them).
- * A field the API adds later must not make a body fail the type it is, so absent fields are
- * tested only to tell a created event from its deleted sibling, and only by the field that names
- * the deletion: a created body with a `deletedAt` (bank transaction) or a top-level `reason` (match;
- * a created match has `reasons`) is the deleted event's, so a deleted delivery sent again under the
- * created type is refused, whatever other fields it carries.
+ * Event types whose bodies usually have a `_links.self` but can come without one, by the fields that
+ * body must have when it has none. A body whose `_links.self` points elsewhere is still refused.
+ * transactionmessage.created: `id` and `messageType` with a value, and a `cardId` key (null for a
+ * bank-only movement on an account with no card). No other event's body has a top-level
+ * `messageType`; a transaction carries its messages under `_embedded.messages`.
  */
-const has = (b: Record<string, unknown>, ...names: string[]) => names.every((n) => b[n] !== undefined && b[n] !== null);
+const LINKLESS_FIELDS: { readonly [type: string]: (body: Record<string, unknown>) => boolean } = {
+    'transactionmessage.created': (b) => b.id !== undefined && b.id !== null && b.messageType !== undefined
+        && b.messageType !== null && 'cardId' in b,
+};
+
+/**
+ * Event types whose bodies have no link, by the keys the producer always sets on that event, cited
+ * below (service-banking 59feb80, apps/banking-api/src/common/services/webhook.service.ts;
+ * service-enrichments 428a3e3). A key counts when it is there, whatever its value: a null value is
+ * present, as in the Python and Java SDKs. The one exception is the created/deleted guard for bank
+ * transactions, which reads `deletedAt` by value in both directions. A key the producer can leave out is never required
+ * (banktransaction.created and .deleted drop `bankAccountId` when neither source has one,
+ * webhook.service.ts:191-192 and :280-281).
+ * The same rules, key for key, as the Python and Java SDKs.
+ *
+ * A field the API adds later must not make a body fail the type it is, so absent keys are tested
+ * only to tell a created event from its deleted sibling: a banktransaction.created body with a
+ * non-null `deletedAt`, or a transaction.match.created body with a top-level `reason` key (null
+ * included; a created match has `reasons`), is the deleted event's. The Event Types page's created
+ * samples carry neither (test/webhook-samples.test.mjs checks it). If the API ever adds `deletedAt`
+ * or a top-level `reason` to a created body, these two rules must change with it.
+ */
+const hasKeys = (b: Record<string, unknown>, ...names: string[]) => names.every((n) => n in b);
+/** The few rules that read a value, not a key: present and not null. */
+const hasValue = (b: Record<string, unknown>, name: string) => b[name] !== undefined && b[name] !== null;
 const BY_FIELDS: ReadonlyArray<[(body: Record<string, unknown>) => boolean, string]> = [
-    [(b) => has(b, 'merchant', 'location'), 'enrichment.merchant.created'],
-    [(b) => has(b, 'bankLinkId') && Array.isArray(b.bankAccounts), 'banklink.completed'],
-    [(b) => has(b, 'bankAccountId', 'state', 'previousState'), 'bankaccount.state_changed'],
-    [(b) => has(b, 'id', 'bankAccountId', 'deletedAt'), 'banktransaction.deleted'],
-    [(b) => has(b, 'id', 'bankAccountId', 'amount') && !has(b, 'deletedAt'), 'banktransaction.created'],
-    [(b) => has(b, 'matchId', 'reason'), 'transaction.match.deleted'],
-    [(b) => has(b, 'matchId', 'confidence') && !has(b, 'reason'), 'transaction.match.created'],
+    // service-enrichments src/services/enrich-transaction-message-service.ts:262 (merchant: always an
+    // object, never null), so it needs a value: a body with "merchant": null is not an enrichment.
+    [(b) => hasValue(b, 'merchant'), 'enrichment.merchant.created'],
+    // webhook.service.ts:528,532 (bankLinkId, bankAccounts).
+    [(b) => hasKeys(b, 'bankLinkId', 'bankAccounts'), 'banklink.completed'],
+    // webhook.service.ts:602-604 (bankAccountId, state, previousState).
+    [(b) => hasKeys(b, 'bankAccountId', 'state', 'previousState'), 'bankaccount.state_changed'],
+    // webhook.service.ts:279,282 (id, deletedAt; bankAccountId at :280-281 can be left out). deletedAt
+    // needs a value here (the producer always sets one), mirroring the created rule, so the guard works
+    // both ways: a created body with "deletedAt": null is refused under the deleted type.
+    [(b) => hasKeys(b, 'id') && hasValue(b, 'deletedAt'), 'banktransaction.deleted'],
+    // webhook.service.ts:190,195 (id, amount; bankAccountId at :191-192 can be left out), and no
+    // deletedAt with a value.
+    [(b) => hasKeys(b, 'id', 'amount') && !hasValue(b, 'deletedAt'), 'banktransaction.created'],
+    // webhook.service.ts:348-351 (matchId, bankTransactionId, reason: reason is a required argument).
+    [(b) => hasKeys(b, 'matchId', 'bankTransactionId', 'reason'), 'transaction.match.deleted'],
+    // webhook.service.ts:427,440 (matchId, matches: always on created, never on deleted), no reason key.
+    [(b) => hasKeys(b, 'matchId', 'matches') && !('reason' in b), 'transaction.match.created'],
 ];
+
+/**
+ * Event types with a self link that also need a key the producer always sets:
+ * networkbulkfeed.statechanged carries `newState` (service-network-bulk-feed 8f40e66,
+ * src/services/network-bulk-feed-webhook-emission-service.ts:50), as in the Python and Java SDKs.
+ */
+const SELF_LINK_KEYS: { readonly [type: string]: readonly string[] } = {
+    'networkbulkfeed.statechanged': ['newState'],
+};
 
 /** Every event type this SDK can recognise from a body. */
 export const RECOGNISED_EVENT_TYPES: ReadonlySet<string> = new Set([
@@ -64,6 +108,9 @@ export function eventTypesOfBody(body: unknown): readonly string[] | undefined {
     if (path !== undefined) {
         const found = BY_SELF_LINK.find(([pattern]) => pattern.test(path));
         if (found) return found[1];
+    } else {
+        const linkless = Object.keys(LINKLESS_FIELDS).find((type) => LINKLESS_FIELDS[type]!(record));
+        if (linkless) return [linkless];
     }
     const byFields = BY_FIELDS.find(([matches]) => matches(record));
     return byFields ? [byFields[1]] : undefined;
@@ -79,8 +126,9 @@ export function eventTypesOfBody(body: unknown): readonly string[] | undefined {
  *   resource have the same body, so the header picks between them.
  * - A bank, match or enrichment type fits when the body has the fields that type must have, and has
  *   no self link of another resource.
- * - Fields the SDK does not know never make a body fail, except a deleted sibling's `deletedAt` or
- *   top-level `reason` under a bank-transaction or match created type (see BY_FIELDS).
+ * - Fields the SDK does not know never make a body fail, except a deleted sibling's non-null
+ *   `deletedAt` or top-level `reason` key under a bank-transaction or match created type (see
+ *   BY_FIELDS).
  */
 export function eventTypeMismatch(body: unknown, type: string): string | undefined {
     if (!RECOGNISED_EVENT_TYPES.has(type)) return undefined;
@@ -89,7 +137,12 @@ export function eventTypeMismatch(body: unknown, type: string): string | undefin
     const linked = path === undefined ? undefined : BY_SELF_LINK.find(([pattern]) => pattern.test(path));
     const ownLink = BY_SELF_LINK.find(([, types]) => types.includes(type));
     if (ownLink) {
-        if (linked === ownLink) return undefined;
+        if (linked === ownLink) {
+            const missing = (SELF_LINK_KEYS[type] ?? []).filter((key) => !(key in record));
+            return missing.length ? `the webhook-event-type header says ${type} but the signed body has no ${missing.join(', ')}` : undefined;
+        }
+        // No self link at all: a type that can come without one is checked by its fields.
+        if (path === undefined && LINKLESS_FIELDS[type]?.(record)) return undefined;
         return linked
             ? `the webhook-event-type header says ${type} but the signed body is ${linked[1].join(' or ')}`
             : `the webhook-event-type header says ${type} but the signed body has no ${type} self link`;

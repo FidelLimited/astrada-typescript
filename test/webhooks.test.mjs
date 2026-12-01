@@ -107,3 +107,20 @@ test('a body that is not valid UTF-8 is signed and checked over its raw bytes', 
   const overDecoded = createHmac('sha256', key).update(`${ASTRADA.id}.${ASTRADA.timestamp}.${decoded}`).digest('base64');
   assert.throws(() => verifyWebhook(bytes, { ...headers, 'webhook-signature': `v1,${overDecoded}` }, ASTRADA.secret, { now: at }), /No matching webhook signature/);
 });
+
+test('a signed body that is not JSON raises WebhookPayloadError; a bad signature or missing headers do not', () => {
+  const { signTestWebhook, WebhookPayloadError, Astrada, constructWebhookEvent } = require('../dist/index.js');
+  const SECRET = 'whsec_' + Buffer.from('standin webhook secret, 32 bytes').toString('base64');
+  const astrada = new Astrada({ environment: 'sandbox', accessToken: 't', webhookSecret: SECRET });
+  const signed = signTestWebhook(SECRET, 'not json', { type: 'transaction.created' });
+  // Signed by Astrada, so a receiver keeps it and answers 2xx: it must be told apart from a bad signature.
+  for (const read of [() => astrada.webhooks.verify('not json', signed), () => constructWebhookEvent('not json', signed, SECRET), () => verifyWebhook('not json', signed, SECRET)]) {
+    assert.throws(read, (e) => e instanceof WebhookPayloadError && /not JSON/.test(e.message));
+  }
+  const notPayload = (e) => e instanceof WebhookVerificationError && !(e instanceof WebhookPayloadError);
+  const wrongSecret = signTestWebhook('whsec_' + Buffer.from('some other secret, not this one').toString('base64'), 'not json', { type: 'transaction.created' });
+  assert.throws(() => astrada.webhooks.verify('not json', wrongSecret), notPayload);
+  assert.throws(() => astrada.webhooks.verify('{}', { 'webhook-event-type': 'transaction.created' }), notPayload);
+  const stale = signTestWebhook(SECRET, '{}', { type: 'transaction.created', timestamp: new Date(Date.now() - 3600_000) });
+  assert.throws(() => astrada.webhooks.verify('{}', stale), notPayload);
+});

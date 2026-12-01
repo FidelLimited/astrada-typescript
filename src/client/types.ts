@@ -2704,6 +2704,9 @@ export interface TransactionList {
 }
 
 export interface TransactionMessageLinks {
+    /**
+     * GET /transaction-messages/{id} sends this link as a bare path string (`"/transaction-messages/..."`) rather than `{ href }`, and the client returns it as sent (see "Data as the API sends it" in the README).
+     */
     self: Link;
     raw?: Link;
 }

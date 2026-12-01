@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.4 (2026-12-01)
+
+- fix: strict link and date checks; release notes since last public
+- fix: read real webhook and message shapes; README structure
+
 ## 3.0.2 (2026-12-01)
 
 First public 3.x release (earlier 3.x versions were not published).
