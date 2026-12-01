@@ -2,7 +2,11 @@
 
 ## 3.0.3 (2026-12-01)
 
-- fix: read real webhook and message shapes; README structure
+- `transactionmessage.created` webhooks are read again. They arrive without `_links`, and 3.0.2 refused every one.
+- Strict mode reads real transaction messages without `_links`, and accepts a `_links.self` sent as a plain string.
+- Webhook type checks follow what Astrada sends: bank transaction events no longer need `bankAccountId`, and a created match is recognised by `matches`.
+- Strict mode refuses an empty required date or date-time, and names the field.
+- README: "Upgrading from 2.x" moved to the end, and long sections split into lists and tables.
 
 ## 3.0.2 (2026-12-01)
 
