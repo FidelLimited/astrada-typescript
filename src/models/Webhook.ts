@@ -103,7 +103,7 @@ export const WebhookEventTypesEnum = {
     TransactionMatchCreated: 'transaction.match.created',
     TransactionMatchDeleted: 'transaction.match.deleted'
 } as const;
-export type WebhookEventTypesEnum = typeof WebhookEventTypesEnum[keyof typeof WebhookEventTypesEnum];
+export type WebhookEventTypesEnum = typeof WebhookEventTypesEnum[keyof typeof WebhookEventTypesEnum] | (string & {});
 
 
 /**
@@ -134,7 +134,7 @@ export function WebhookFromJSONTyped(json: any, ignoreDiscriminator: boolean): W
         '_links': SelfLinksFromJSON(json['_links']),
         'id': json['id'],
         'url': json['url'],
-        'description': json['description'],
+        'description': json['description'] == null ? null : json['description'],
         'eventTypes': json['eventTypes'],
         'subaccountId': json['subaccountId'],
         'createdAt': (new Date(json['createdAt'])),

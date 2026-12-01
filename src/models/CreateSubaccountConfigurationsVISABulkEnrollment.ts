@@ -40,7 +40,7 @@ export interface CreateSubaccountConfigurationsVISABulkEnrollment {
 export const CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum];
+export type CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -48,7 +48,7 @@ export type CreateSubaccountConfigurationsVISABulkEnrollmentBlockedCardTypesEnum
 export const CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum];
+export type CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISABulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

@@ -15,6 +15,12 @@ response without its own fields uses it.
 
 `string`, optional
 
+### `status`
+
+`number`, optional
+
+The HTTP status code of the response, repeated in the body.
+
 ### `detail`
 
 `string`, required

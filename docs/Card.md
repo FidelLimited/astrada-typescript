@@ -17,6 +17,12 @@
 
 The unique identifier of this card entity.
 
+### `accountId`
+
+`string`, optional
+
+The unique identifier of the account related to this entity.
+
 ### `subaccountId`
 
 `string`, required
@@ -27,13 +33,13 @@ The unique identifier of the subaccount related to this entity.
 
 `number`, required
 
-The month that the card will expire in MM format.
+The month the card expires, 1 to 12. A card from a bank sign-in shows 12/2099 until the card is entered by number. When the issuer sends no expiry, Astrada sets a date 24 months after it first received the card.
 
 ### `expiryYear`
 
 `number`, required
 
-The year that the card will expire in YYYY format.
+The year the card expires, in YYYY format. See `expiryMonth` for the values that stand in for a missing expiry.
 
 ### `first6digits`
 
@@ -55,10 +61,9 @@ The last 4 digits of the card number (PAN).
 
 `string`, optional, can be `null`
 
-The card network that processes payments for this card. `amex` and `null` occur only
-on bank-derived cards: Amex-institution connections mint `amex`; other institutions
-cannot reveal the network from bank data, so it stays `null` until the card is
-PAN-enrolled (upgrade-in-place).
+The card network that processes payments for this card. `null` occurs only on
+bank-derived cards whose institution cannot reveal the network from bank data, until
+the card is PAN-enrolled (upgrade-in-place).
 
 
 One of: `visa`, `mastercard`, `amex`. A value the SDK does not know yet is passed through as a plain string.
@@ -103,6 +108,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
   "updatedAt": "2024-02-04T18:41:16.142Z",
   "first6digits": "434343",
   "last4digits": "4343",
+  "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
   "subaccountId": "da6649a8-f0ea-4af0-b342-c0b5c3e024dd"
 }
 ```

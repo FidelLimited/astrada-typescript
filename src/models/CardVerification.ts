@@ -59,7 +59,11 @@ export interface CardVerification {
      */
     cardId: string;
     /**
-     * Verification Step Type
+     * How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values
+     * mean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier
+     * let the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it
+     * is a published test card (`TEST_CARD_BYPASS`).
+     * 
      * @type {string}
      * @memberof CardVerification
      */
@@ -141,9 +145,12 @@ export interface CardVerification {
  * @export
  */
 export const CardVerificationTypeEnum = {
-    THREE_DS: '3DS'
+    THREE_DS: '3DS',
+    AUTOMATIC_BYPASS: 'AUTOMATIC_BYPASS',
+    MANUAL_BYPASS: 'MANUAL_BYPASS',
+    TEST_CARD_BYPASS: 'TEST_CARD_BYPASS'
 } as const;
-export type CardVerificationTypeEnum = typeof CardVerificationTypeEnum[keyof typeof CardVerificationTypeEnum];
+export type CardVerificationTypeEnum = typeof CardVerificationTypeEnum[keyof typeof CardVerificationTypeEnum] | (string & {});
 
 /**
  * @export
@@ -155,7 +162,7 @@ export const CardVerificationCurrentStepIdEnum = {
     StripeHoldsPending: 'stripe-holds-pending',
     StripeAmountConfirm: 'stripe-amount-confirm'
 } as const;
-export type CardVerificationCurrentStepIdEnum = typeof CardVerificationCurrentStepIdEnum[keyof typeof CardVerificationCurrentStepIdEnum];
+export type CardVerificationCurrentStepIdEnum = typeof CardVerificationCurrentStepIdEnum[keyof typeof CardVerificationCurrentStepIdEnum] | (string & {});
 
 /**
  * @export
@@ -165,7 +172,7 @@ export const CardVerificationStateEnum = {
     Failed: 'failed',
     InProgress: 'in-progress'
 } as const;
-export type CardVerificationStateEnum = typeof CardVerificationStateEnum[keyof typeof CardVerificationStateEnum];
+export type CardVerificationStateEnum = typeof CardVerificationStateEnum[keyof typeof CardVerificationStateEnum] | (string & {});
 
 /**
  * @export
@@ -174,7 +181,7 @@ export const CardVerificationAuthenticationFlowEnum = {
     Challenge: 'challenge',
     Frictionless: 'frictionless'
 } as const;
-export type CardVerificationAuthenticationFlowEnum = typeof CardVerificationAuthenticationFlowEnum[keyof typeof CardVerificationAuthenticationFlowEnum];
+export type CardVerificationAuthenticationFlowEnum = typeof CardVerificationAuthenticationFlowEnum[keyof typeof CardVerificationAuthenticationFlowEnum] | (string & {});
 
 
 /**
@@ -207,11 +214,11 @@ export function CardVerificationFromJSONTyped(json: any, ignoreDiscriminator: bo
         'subaccountId': json['subaccountId'],
         'cardId': json['cardId'],
         'type': json['type'],
-        'currentStepId': json['currentStepId'] == null ? undefined : json['currentStepId'],
+        'currentStepId': json['currentStepId'] === undefined ? undefined : json['currentStepId'] === null ? null : json['currentStepId'],
         'state': json['state'],
         'clientSecret': json['clientSecret'] == null ? undefined : json['clientSecret'],
         'stripePublishableKey': json['stripePublishableKey'] == null ? undefined : json['stripePublishableKey'],
-        'authenticationFlow': json['authenticationFlow'] == null ? undefined : json['authenticationFlow'],
+        'authenticationFlow': json['authenticationFlow'] === undefined ? undefined : json['authenticationFlow'] === null ? null : json['authenticationFlow'],
         'failureReason': json['failureReason'] == null ? undefined : FailureReasonFromJSON(json['failureReason']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),

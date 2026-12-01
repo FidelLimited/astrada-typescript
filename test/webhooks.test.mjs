@@ -89,3 +89,21 @@ test('rejects a secret that is not base64 before checking the signature', () => 
     );
   }
 });
+
+test('a body that is not valid UTF-8 is signed and checked over its raw bytes', () => {
+  const { signTestWebhook, WebhookPayloadError } = require('../dist/index.js');
+  const { createHmac } = require('node:crypto');
+  // `{`, a lone 0xff byte (never valid UTF-8), `}`.
+  const bytes = Uint8Array.from([0x7b, 0xff, 0x7d]);
+  const at = new Date(ASTRADA.timestamp * 1000);
+  const headers = signTestWebhook(ASTRADA.secret, bytes, { id: ASTRADA.id, timestamp: at });
+  const key = Buffer.from(ASTRADA.secret, 'base64');
+  const overBytes = createHmac('sha256', key).update(`${ASTRADA.id}.${ASTRADA.timestamp}.`).update(bytes).digest('base64');
+  assert.equal(headers['webhook-signature'], `v1,${overBytes}`, 'signTestWebhook signs the bytes, not a UTF-8 decode');
+  // verifyWebhook checks the same bytes: the signature passes, and only the JSON read fails.
+  assert.throws(() => verifyWebhook(bytes, headers, ASTRADA.secret, { now: at }), (e) => e instanceof WebhookPayloadError && /not JSON/.test(e.message));
+  // A signature made over the replacement characters (what a decode would give) does not pass.
+  const decoded = new TextDecoder().decode(bytes);
+  const overDecoded = createHmac('sha256', key).update(`${ASTRADA.id}.${ASTRADA.timestamp}.${decoded}`).digest('base64');
+  assert.throws(() => verifyWebhook(bytes, { ...headers, 'webhook-signature': `v1,${overDecoded}` }, ASTRADA.secret, { now: at }), /No matching webhook signature/);
+});

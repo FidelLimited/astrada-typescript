@@ -5,7 +5,7 @@
 
 ### `transactionStartDate`
 
-`Date`, optional
+`string`, optional
 
 Transactions posted on or after this calendar date
 (`YYYY-MM-DD`, a valid date, not in the future) are taken in

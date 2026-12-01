@@ -50,7 +50,7 @@ export const SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum = {
     Ita: 'ITA',
     Swe: 'SWE'
 } as const;
-export type SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum];
+export type SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
@@ -58,7 +58,7 @@ export type SubaccountConfigurationAMEXSingleEnrollmentCountriesEnum = typeof Su
 export const SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum];
+export type SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -66,7 +66,7 @@ export type SubaccountConfigurationAMEXSingleEnrollmentBlockedCardTypesEnum = ty
 export const SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum];
+export type SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationAMEXSingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

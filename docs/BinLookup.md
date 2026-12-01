@@ -16,7 +16,7 @@ input is never echoed back.
 
 `string`, required
 
-The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; other endpoints spell it `AMEX`.
+The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; transactions spell it `AMEX` and cards `amex`.
 
 ### `type`
 

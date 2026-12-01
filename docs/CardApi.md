@@ -82,6 +82,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "updatedAt": "2024-02-04T18:41:16.142Z",
   "first6digits": "434343",
   "last4digits": "4343",
+  "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
   "subaccountId": "da6649a8-f0ea-4af0-b342-c0b5c3e024dd"
 }
 ```
@@ -97,7 +98,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -184,7 +185,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -230,7 +231,7 @@ const result = await api.listCards({
   // subaccountId: '2fd4d402-b759-479c-87a6-58d85e345356',
   // networkBulkFeedId: '2fd4d402-b759-479c-87a6-58d85e345356',
   // expand: ['cardholder'],
-  // limit: 25,
+  // limit: 50,
   // offset: 20,
 });
 console.log(result);
@@ -329,7 +330,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).
@@ -343,7 +344,9 @@ Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#
 
 Update cardholder information
 
-Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.
+Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.
+
+A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers `422` for it.
 
 **Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada.
 
@@ -417,8 +420,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Successful operation |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
+| **422** | The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).

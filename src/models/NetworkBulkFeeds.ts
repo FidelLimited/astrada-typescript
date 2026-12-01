@@ -132,10 +132,10 @@ export interface NetworkBulkFeeds {
      * field, so the cutoff is the start of the stated day with no
      * local-timezone adjustment.
      * 
-     * @type {Date}
+     * @type {string}
      * @memberof NetworkBulkFeeds
      */
-    transactionStartDate?: Date;
+    transactionStartDate?: string;
     /**
      * Date and time when this resource was created, in UTC, following ISO 8601 format.
      * @type {Date}
@@ -159,7 +159,7 @@ export const NetworkBulkFeedsNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkFeedsNetworkEnum = typeof NetworkBulkFeedsNetworkEnum[keyof typeof NetworkBulkFeedsNetworkEnum];
+export type NetworkBulkFeedsNetworkEnum = typeof NetworkBulkFeedsNetworkEnum[keyof typeof NetworkBulkFeedsNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -170,7 +170,7 @@ export const NetworkBulkFeedsStateEnum = {
     Deactivated: 'deactivated',
     Failed: 'failed'
 } as const;
-export type NetworkBulkFeedsStateEnum = typeof NetworkBulkFeedsStateEnum[keyof typeof NetworkBulkFeedsStateEnum];
+export type NetworkBulkFeedsStateEnum = typeof NetworkBulkFeedsStateEnum[keyof typeof NetworkBulkFeedsStateEnum] | (string & {});
 
 /**
  * @export
@@ -181,7 +181,7 @@ export const NetworkBulkFeedsTypeEnum = {
     Vbds: 'VBDS',
     Vcf: 'VCF'
 } as const;
-export type NetworkBulkFeedsTypeEnum = typeof NetworkBulkFeedsTypeEnum[keyof typeof NetworkBulkFeedsTypeEnum];
+export type NetworkBulkFeedsTypeEnum = typeof NetworkBulkFeedsTypeEnum[keyof typeof NetworkBulkFeedsTypeEnum] | (string & {});
 
 /**
  * @export
@@ -190,7 +190,7 @@ export const NetworkBulkFeedsPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
-export type NetworkBulkFeedsPanFormatEnum = typeof NetworkBulkFeedsPanFormatEnum[keyof typeof NetworkBulkFeedsPanFormatEnum];
+export type NetworkBulkFeedsPanFormatEnum = typeof NetworkBulkFeedsPanFormatEnum[keyof typeof NetworkBulkFeedsPanFormatEnum] | (string & {});
 
 
 /**
@@ -226,11 +226,11 @@ export function NetworkBulkFeedsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'network': json['network'],
         'networkReference': json['networkReference'],
         'state': json['state'],
-        'type': json['type'],
+        'type': json['type'] == null ? null : json['type'],
         'panFormat': json['panFormat'],
-        'errorReason': json['errorReason'] == null ? undefined : json['errorReason'],
+        'errorReason': json['errorReason'] === undefined ? undefined : json['errorReason'] === null ? null : json['errorReason'],
         'expectedCardCount': json['expectedCardCount'] == null ? undefined : json['expectedCardCount'],
-        'transactionStartDate': json['transactionStartDate'] == null ? undefined : (new Date(json['transactionStartDate'])),
+        'transactionStartDate': json['transactionStartDate'] == null ? undefined : json['transactionStartDate'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };
@@ -257,7 +257,7 @@ export function NetworkBulkFeedsToJSONTyped(value?: NetworkBulkFeeds | null, ign
         'panFormat': value['panFormat'],
         'errorReason': value['errorReason'],
         'expectedCardCount': value['expectedCardCount'],
-        'transactionStartDate': value['transactionStartDate'] == null ? value['transactionStartDate'] : value['transactionStartDate'].toISOString().substring(0,10),
+        'transactionStartDate': value['transactionStartDate'],
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),
     };

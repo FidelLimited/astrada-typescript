@@ -123,7 +123,7 @@ export const SubaccountEnrollmentPolicyBankEnrollmentEnum = {
     AmexVisa: 'amex-visa',
     On: 'on'
 } as const;
-export type SubaccountEnrollmentPolicyBankEnrollmentEnum = typeof SubaccountEnrollmentPolicyBankEnrollmentEnum[keyof typeof SubaccountEnrollmentPolicyBankEnrollmentEnum];
+export type SubaccountEnrollmentPolicyBankEnrollmentEnum = typeof SubaccountEnrollmentPolicyBankEnrollmentEnum[keyof typeof SubaccountEnrollmentPolicyBankEnrollmentEnum] | (string & {});
 
 /**
  * @export
@@ -133,7 +133,7 @@ export const SubaccountEnrollmentPolicyBulkEnrollmentEnum = {
     Suggested: 'suggested',
     Forced: 'forced'
 } as const;
-export type SubaccountEnrollmentPolicyBulkEnrollmentEnum = typeof SubaccountEnrollmentPolicyBulkEnrollmentEnum[keyof typeof SubaccountEnrollmentPolicyBulkEnrollmentEnum];
+export type SubaccountEnrollmentPolicyBulkEnrollmentEnum = typeof SubaccountEnrollmentPolicyBulkEnrollmentEnum[keyof typeof SubaccountEnrollmentPolicyBulkEnrollmentEnum] | (string & {});
 
 
 /**
@@ -153,12 +153,12 @@ export function SubaccountEnrollmentPolicyFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'linkAnotherCard': json['linkAnotherCard'] == null ? undefined : json['linkAnotherCard'],
-        'bulkEnrollmentEnabled': json['bulkEnrollmentEnabled'] == null ? undefined : json['bulkEnrollmentEnabled'],
-        'cardEnrollment': json['cardEnrollment'] == null ? undefined : json['cardEnrollment'],
-        'bankEnrollment': json['bankEnrollment'] == null ? undefined : json['bankEnrollment'],
-        'bankEnrollmentLocked': json['bankEnrollmentLocked'] == null ? undefined : json['bankEnrollmentLocked'],
-        'bulkEnrollment': json['bulkEnrollment'] == null ? undefined : json['bulkEnrollment'],
+        'linkAnotherCard': json['linkAnotherCard'] === undefined ? undefined : json['linkAnotherCard'] === null ? null : json['linkAnotherCard'],
+        'bulkEnrollmentEnabled': json['bulkEnrollmentEnabled'] === undefined ? undefined : json['bulkEnrollmentEnabled'] === null ? null : json['bulkEnrollmentEnabled'],
+        'cardEnrollment': json['cardEnrollment'] === undefined ? undefined : json['cardEnrollment'] === null ? null : json['cardEnrollment'],
+        'bankEnrollment': json['bankEnrollment'] === undefined ? undefined : json['bankEnrollment'] === null ? null : json['bankEnrollment'],
+        'bankEnrollmentLocked': json['bankEnrollmentLocked'] === undefined ? undefined : json['bankEnrollmentLocked'] === null ? null : json['bankEnrollmentLocked'],
+        'bulkEnrollment': json['bulkEnrollment'] === undefined ? undefined : json['bulkEnrollment'] === null ? null : json['bulkEnrollment'],
     };
 }
 

@@ -61,7 +61,7 @@ export const EnrollmentMethodsResultBinInfoTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
-export type EnrollmentMethodsResultBinInfoTypeEnum = typeof EnrollmentMethodsResultBinInfoTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoTypeEnum];
+export type EnrollmentMethodsResultBinInfoTypeEnum = typeof EnrollmentMethodsResultBinInfoTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoTypeEnum] | (string & {});
 
 /**
  * @export
@@ -71,7 +71,7 @@ export const EnrollmentMethodsResultBinInfoFundingTypeEnum = {
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
-export type EnrollmentMethodsResultBinInfoFundingTypeEnum = typeof EnrollmentMethodsResultBinInfoFundingTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoFundingTypeEnum];
+export type EnrollmentMethodsResultBinInfoFundingTypeEnum = typeof EnrollmentMethodsResultBinInfoFundingTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoFundingTypeEnum] | (string & {});
 
 /**
  * @export
@@ -87,7 +87,7 @@ export const EnrollmentMethodsResultBinInfoCardCategoryEnum = {
     Specialty: 'SPECIALTY',
     Unknown: 'UNKNOWN'
 } as const;
-export type EnrollmentMethodsResultBinInfoCardCategoryEnum = typeof EnrollmentMethodsResultBinInfoCardCategoryEnum[keyof typeof EnrollmentMethodsResultBinInfoCardCategoryEnum];
+export type EnrollmentMethodsResultBinInfoCardCategoryEnum = typeof EnrollmentMethodsResultBinInfoCardCategoryEnum[keyof typeof EnrollmentMethodsResultBinInfoCardCategoryEnum] | (string & {});
 
 
 /**

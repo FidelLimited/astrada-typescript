@@ -41,7 +41,7 @@ The provider account ID for the connected account.
 
 `Array<string>`, required
 
-The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Cards must belong to the same subaccount.
+The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Every card must be enrolled in this account's subaccount (PATCH refuses a card being added from another subaccount with `422`).
 
 ### `noLinkReason`
 
@@ -130,6 +130,22 @@ One of: `active`, `error`, `auth_required`, `disconnected`. A value the SDK does
 
 Last successful sync of the backing connection, in UTC, following ISO 8601 format. Pairs with `subscriptionState` as the freshness signal. Null until the first sync.
 
+### `institutionLastCheckedAt`
+
+`Date`, optional, can be `null`
+
+When the bank data provider last reached the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+
+### `institutionLastFailedAt`
+
+`Date`, optional, can be `null`
+
+When the bank data provider last failed to reach the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+
+### `institutionHealth`
+
+[BankSubscriptionInstitutionHealth](BankSubscriptionInstitutionHealth.md), optional, can be `null`
+
 ### `createdAt`
 
 `Date`, required
@@ -176,6 +192,9 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
   "state": "active",
   "subscriptionState": "active",
   "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+  "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+  "institutionLastFailedAt": null,
+  "institutionHealth": null,
   "createdAt": "2025-10-03T10:55:42.000Z",
   "updatedAt": "2025-10-03T10:55:42.000Z"
 }

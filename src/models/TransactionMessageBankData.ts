@@ -55,7 +55,7 @@ export const TransactionMessageBankDataProviderEnum = {
     Plaid: 'plaid',
     MastercardOpenFinance: 'mastercard-open-finance'
 } as const;
-export type TransactionMessageBankDataProviderEnum = typeof TransactionMessageBankDataProviderEnum[keyof typeof TransactionMessageBankDataProviderEnum];
+export type TransactionMessageBankDataProviderEnum = typeof TransactionMessageBankDataProviderEnum[keyof typeof TransactionMessageBankDataProviderEnum] | (string & {});
 
 
 /**
@@ -79,7 +79,7 @@ export function TransactionMessageBankDataFromJSONTyped(json: any, ignoreDiscrim
         
         'provider': json['provider'],
         'bankTransactionId': json['bankTransactionId'],
-        'personalFinanceCategory': json['personalFinanceCategory'] == null ? undefined : TransactionMessageBankDataPersonalFinanceCategoryFromJSON(json['personalFinanceCategory']),
+        'personalFinanceCategory': json['personalFinanceCategory'] === undefined ? undefined : json['personalFinanceCategory'] === null ? null : TransactionMessageBankDataPersonalFinanceCategoryFromJSON(json['personalFinanceCategory']),
     };
 }
 

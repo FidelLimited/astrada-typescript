@@ -66,7 +66,6 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
         "transactionHoldAmount": 0,
         "transactionOccurrenceDate": "2024-05-01",
         "transactionSettledAmount": 1,
-        "transactionType": "DEBIT_01",
         "updatedAt": "2024-05-02T08:41:43.810Z"
       }
     ]

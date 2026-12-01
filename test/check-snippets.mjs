@@ -4,6 +4,13 @@
 // `tsc --noEmit` (strict, module nodenext, ES2022). Run after `npm run build`:
 //   npm run test:snippets
 //
+// test/types/*.ts are checked the same way: type tests of the client (a `@ts-expect-error` line
+// fails the check when the line after it compiles).
+//
+// SNIPPETS_TYPESCRIPT names the compiler package in node_modules (default `typescript`); CI also runs
+// it with `typescript50` (TypeScript 5.0.4, the oldest version the README supports):
+//   npm run test:snippets:ts50
+//
 // Each block is its own module. A block whose first line is `// file: NAME.ts` is written under that
 // name, so the other blocks of the same page can import it (`import { config } from './NAME.js'`).
 import { execFileSync } from 'node:child_process';
@@ -14,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const work = join(root, '.snippets-check');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const compiler = process.env.SNIPPETS_TYPESCRIPT ?? 'typescript';
 
 function markdownFiles() {
   const files = [join(root, 'README.md')];
@@ -65,6 +73,15 @@ for (const file of markdownFiles()) {
   });
 }
 
+const typeTests = join(root, 'test', 'types');
+for (const name of readdirSync(typeTests).filter((n) => n.endsWith('.ts'))) {
+  const path = join(work, 'src', 'type-tests', name);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, readFileSync(join(typeTests, name), 'utf8'));
+  sources.push(path);
+  where.set(relative(work, path), `test/types/${name}`);
+}
+
 writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'snippets', private: true, type: 'module' }));
 writeFileSync(join(work, 'tsconfig.json'), JSON.stringify({
   compilerOptions: {
@@ -75,12 +92,16 @@ writeFileSync(join(work, 'tsconfig.json'), JSON.stringify({
     moduleResolution: 'nodenext',
     lib: ['ES2022', 'DOM'],
     types: ['node'],
-    skipLibCheck: false,
+    // The current @types/node needs a newer TypeScript than 5.0 for its own files, so the 5.0 run
+    // skips type errors inside .d.ts files (a syntax 5.0 cannot parse in the SDK's still fails, and
+    // every snippet is still checked against the SDK's types).
+    skipLibCheck: compiler !== 'typescript',
   },
   include: ['src/**/*.ts'],
 }));
 
-const tsc = join(root, 'node_modules', 'typescript', 'bin', 'tsc');
+const tsc = join(root, 'node_modules', compiler, 'bin', 'tsc');
+const tsVersion = JSON.parse(readFileSync(join(root, 'node_modules', compiler, 'package.json'), 'utf8')).version;
 try {
   execFileSync(process.execPath, [tsc, '-p', work], { cwd: work, encoding: 'utf8' });
 } catch (error) {
@@ -93,4 +114,4 @@ try {
   console.error(`Snippet check failed (${sources.length} blocks).`);
   process.exit(1);
 }
-console.log(`${sources.length} snippets type-check against ${pkg.name}@${pkg.version}.`);
+console.log(`${sources.length} snippets and type tests type-check against ${pkg.name}@${pkg.version} with TypeScript ${tsVersion}.`);

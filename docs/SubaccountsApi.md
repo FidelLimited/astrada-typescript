@@ -189,7 +189,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **201** | New subaccount created successfully. The body is the same effective read model `GET /subaccounts/{subaccountId}` returns (`enrollmentPolicy`, `bankLinkingPolicy`, `plaidEndCustomer` and `enforceIssuerCountry` resolved against the parent account, and `networkBlockedCards` resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).
@@ -354,7 +354,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Details of the subaccount giving the accountId and subaccountId |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -389,7 +389,7 @@ const api = new SubaccountsApi(config);
 
 const result = await api.listSubaccounts({
   // cursor: 'ZXhhbXBsZQ==',
-  // limit: 25,
+  // limit: 50,
 });
 console.log(result);
 ```
@@ -553,7 +553,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Subaccounts list retrieved successfully |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -733,7 +733,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Specified subaccount updated successfully. The body is the same effective read model `GET /subaccounts/{subaccountId}` returns (`enrollmentPolicy`, `bankLinkingPolicy`, `plaidEndCustomer` and `enforceIssuerCountry` resolved against the parent account, and `networkBlockedCards` resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request\'s `enrollmentPolicy` holds keys this endpoint does not accept, the body also carries `ignoredFields`, which names each of them. Unknown keys outside `enrollmentPolicy` are ignored and not listed.  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 

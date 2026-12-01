@@ -68,7 +68,7 @@ export function TransactionMatchCardTransactionFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-        'cardId': json['cardId'] == null ? undefined : json['cardId'],
+        'cardId': json['cardId'] === undefined ? undefined : json['cardId'] === null ? null : json['cardId'],
         'date': json['date'] == null ? undefined : json['date'],
         'amount': json['amount'] == null ? undefined : json['amount'],
         'currency': json['currency'] == null ? undefined : json['currency'],

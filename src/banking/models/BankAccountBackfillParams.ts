@@ -21,16 +21,16 @@ import { mapValues } from '../runtime.js';
 export interface BankAccountBackfillParams {
     /**
      * Start of the range in YYYY-MM-DD format. Defaults to 90 days before `endDate`.
-     * @type {Date}
+     * @type {string}
      * @memberof BankAccountBackfillParams
      */
-    startDate?: Date;
+    startDate?: string;
     /**
      * End of the range in YYYY-MM-DD format. Defaults to today.
-     * @type {Date}
+     * @type {string}
      * @memberof BankAccountBackfillParams
      */
-    endDate?: Date;
+    endDate?: string;
     /**
      * Mastercard accounts at US banks (`provider: mastercard`, `countryCode: USA`) only. Triggers the provider's billable deep-history generation (up to 2 years) for this account before the import. Generation is asynchronous; re-run the window without the flag if rows are missing. Providers without the capability return `400`.
      * @type {boolean}
@@ -56,8 +56,8 @@ export function BankAccountBackfillParamsFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'startDate': json['startDate'] == null ? undefined : (new Date(json['startDate'])),
-        'endDate': json['endDate'] == null ? undefined : (new Date(json['endDate'])),
+        'startDate': json['startDate'] == null ? undefined : json['startDate'],
+        'endDate': json['endDate'] == null ? undefined : json['endDate'],
         'loadHistoric': json['loadHistoric'] == null ? undefined : json['loadHistoric'],
     };
 }
@@ -73,8 +73,8 @@ export function BankAccountBackfillParamsToJSONTyped(value?: BankAccountBackfill
 
     return {
         
-        'startDate': value['startDate'] == null ? value['startDate'] : value['startDate'].toISOString().substring(0,10),
-        'endDate': value['endDate'] == null ? value['endDate'] : value['endDate'].toISOString().substring(0,10),
+        'startDate': value['startDate'],
+        'endDate': value['endDate'],
         'loadHistoric': value['loadHistoric'],
     };
 }

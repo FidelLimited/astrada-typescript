@@ -48,7 +48,7 @@ export const BankLinkLastMintFailureKindEnum = {
     Permanent: 'permanent',
     Transient: 'transient'
 } as const;
-export type BankLinkLastMintFailureKindEnum = typeof BankLinkLastMintFailureKindEnum[keyof typeof BankLinkLastMintFailureKindEnum];
+export type BankLinkLastMintFailureKindEnum = typeof BankLinkLastMintFailureKindEnum[keyof typeof BankLinkLastMintFailureKindEnum] | (string & {});
 
 
 /**

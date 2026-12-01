@@ -43,7 +43,7 @@ export const CardSubscriptionDeactivationReason = {
     NoLongerNeeded: 'no_longer_needed',
     Other: 'other'
 } as const;
-export type CardSubscriptionDeactivationReason = typeof CardSubscriptionDeactivationReason[keyof typeof CardSubscriptionDeactivationReason];
+export type CardSubscriptionDeactivationReason = typeof CardSubscriptionDeactivationReason[keyof typeof CardSubscriptionDeactivationReason] | (string & {});
 
 
 export function instanceOfCardSubscriptionDeactivationReason(value: any): boolean {

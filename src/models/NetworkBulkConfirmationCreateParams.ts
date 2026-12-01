@@ -124,7 +124,7 @@ export const NetworkBulkConfirmationCreateParamsNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkConfirmationCreateParamsNetworkEnum = typeof NetworkBulkConfirmationCreateParamsNetworkEnum[keyof typeof NetworkBulkConfirmationCreateParamsNetworkEnum];
+export type NetworkBulkConfirmationCreateParamsNetworkEnum = typeof NetworkBulkConfirmationCreateParamsNetworkEnum[keyof typeof NetworkBulkConfirmationCreateParamsNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -137,7 +137,7 @@ export const NetworkBulkConfirmationCreateParamsGradeEnum = {
     None: 'none',
     Unchecked: 'unchecked'
 } as const;
-export type NetworkBulkConfirmationCreateParamsGradeEnum = typeof NetworkBulkConfirmationCreateParamsGradeEnum[keyof typeof NetworkBulkConfirmationCreateParamsGradeEnum];
+export type NetworkBulkConfirmationCreateParamsGradeEnum = typeof NetworkBulkConfirmationCreateParamsGradeEnum[keyof typeof NetworkBulkConfirmationCreateParamsGradeEnum] | (string & {});
 
 
 /**

@@ -160,7 +160,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Transaction retrieved successfully |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
@@ -246,7 +246,7 @@ const result = await api.listTransactions({
   // companyId: '10021528',
   // legalEntityId: '1000001',
   // legalEntityName: 'Astrada Life',
-  // limit: 25,
+  // limit: 100,
   // order: 'asc',
   // expand: ['cardSubscription'],
 });
@@ -369,7 +369,6 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
         "transactionHoldAmount": 0,
         "transactionOccurrenceDate": "2024-05-01",
         "transactionSettledAmount": 1,
-        "transactionType": "DEBIT_01",
         "updatedAt": "2024-05-02T08:41:43.810Z"
       }
     ]
@@ -388,7 +387,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **200** | Transactions retrieved successfully |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
-| **403** | Authentication credentials used do not have have permissions to perform the request |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **404** | The requested resource was not found on the server |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 

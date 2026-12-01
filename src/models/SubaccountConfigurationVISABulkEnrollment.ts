@@ -60,6 +60,7 @@ export const SubaccountConfigurationVISABulkEnrollmentCountriesEnum = {
     Ita: 'ITA',
     Rou: 'ROU',
     Fin: 'FIN',
+    Dnk: 'DNK',
     Mlt: 'MLT',
     Aut: 'AUT',
     Fra: 'FRA',
@@ -72,7 +73,7 @@ export const SubaccountConfigurationVISABulkEnrollmentCountriesEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
-export type SubaccountConfigurationVISABulkEnrollmentCountriesEnum = typeof SubaccountConfigurationVISABulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentCountriesEnum];
+export type SubaccountConfigurationVISABulkEnrollmentCountriesEnum = typeof SubaccountConfigurationVISABulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
@@ -80,7 +81,7 @@ export type SubaccountConfigurationVISABulkEnrollmentCountriesEnum = typeof Suba
 export const SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum];
+export type SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -88,7 +89,7 @@ export type SubaccountConfigurationVISABulkEnrollmentBlockedCardTypesEnum = type
 export const SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum];
+export type SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationVISABulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

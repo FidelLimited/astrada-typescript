@@ -46,7 +46,7 @@ export const EnrollmentLinkCreatedByViaEnum = {
     Sdk: 'sdk',
     Staff: 'staff'
 } as const;
-export type EnrollmentLinkCreatedByViaEnum = typeof EnrollmentLinkCreatedByViaEnum[keyof typeof EnrollmentLinkCreatedByViaEnum];
+export type EnrollmentLinkCreatedByViaEnum = typeof EnrollmentLinkCreatedByViaEnum[keyof typeof EnrollmentLinkCreatedByViaEnum] | (string & {});
 
 
 /**

@@ -37,7 +37,7 @@ export interface BinLookup {
      */
     bin: string;
     /**
-     * The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; other endpoints spell it `AMEX`.
+     * The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; transactions spell it `AMEX` and cards `amex`.
      * @type {string}
      * @memberof BinLookup
      */
@@ -154,7 +154,7 @@ export const BinLookupTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
-export type BinLookupTypeEnum = typeof BinLookupTypeEnum[keyof typeof BinLookupTypeEnum];
+export type BinLookupTypeEnum = typeof BinLookupTypeEnum[keyof typeof BinLookupTypeEnum] | (string & {});
 
 /**
  * @export
@@ -164,7 +164,7 @@ export const BinLookupFundingTypeEnum = {
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
-export type BinLookupFundingTypeEnum = typeof BinLookupFundingTypeEnum[keyof typeof BinLookupFundingTypeEnum];
+export type BinLookupFundingTypeEnum = typeof BinLookupFundingTypeEnum[keyof typeof BinLookupFundingTypeEnum] | (string & {});
 
 /**
  * @export
@@ -180,7 +180,7 @@ export const BinLookupCardCategoryEnum = {
     Specialty: 'SPECIALTY',
     Unknown: 'UNKNOWN'
 } as const;
-export type BinLookupCardCategoryEnum = typeof BinLookupCardCategoryEnum[keyof typeof BinLookupCardCategoryEnum];
+export type BinLookupCardCategoryEnum = typeof BinLookupCardCategoryEnum[keyof typeof BinLookupCardCategoryEnum] | (string & {});
 
 /**
  * @export
@@ -193,7 +193,7 @@ export const BinLookupCardFundingTypeEnum = {
     Gift: 'GIFT',
     Unknown: 'UNKNOWN'
 } as const;
-export type BinLookupCardFundingTypeEnum = typeof BinLookupCardFundingTypeEnum[keyof typeof BinLookupCardFundingTypeEnum];
+export type BinLookupCardFundingTypeEnum = typeof BinLookupCardFundingTypeEnum[keyof typeof BinLookupCardFundingTypeEnum] | (string & {});
 
 /**
  * @export
@@ -206,7 +206,7 @@ export const BinLookupIssuerRegionEnum = {
     Mea: 'MEA',
     Unknown: 'UNKNOWN'
 } as const;
-export type BinLookupIssuerRegionEnum = typeof BinLookupIssuerRegionEnum[keyof typeof BinLookupIssuerRegionEnum];
+export type BinLookupIssuerRegionEnum = typeof BinLookupIssuerRegionEnum[keyof typeof BinLookupIssuerRegionEnum] | (string & {});
 
 
 /**
@@ -231,15 +231,15 @@ export function BinLookupFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         
         'bin': json['bin'],
         'network': json['network'],
-        'type': json['type'] == null ? undefined : json['type'],
+        'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
         'fundingType': json['fundingType'],
-        'cardCategory': json['cardCategory'] == null ? undefined : json['cardCategory'],
-        'cardFundingType': json['cardFundingType'] == null ? undefined : json['cardFundingType'],
+        'cardCategory': json['cardCategory'] === undefined ? undefined : json['cardCategory'] === null ? null : json['cardCategory'],
+        'cardFundingType': json['cardFundingType'] === undefined ? undefined : json['cardFundingType'] === null ? null : json['cardFundingType'],
         'issuerName': json['issuerName'] == null ? undefined : json['issuerName'],
-        'issuerCountry': json['issuerCountry'] == null ? undefined : json['issuerCountry'],
+        'issuerCountry': json['issuerCountry'] === undefined ? undefined : json['issuerCountry'] === null ? null : json['issuerCountry'],
         'issuerCountryAmbiguous': json['issuerCountryAmbiguous'] == null ? undefined : json['issuerCountryAmbiguous'],
         'issuerCountryCandidates': json['issuerCountryCandidates'] == null ? undefined : json['issuerCountryCandidates'],
-        'issuerRegion': json['issuerRegion'] == null ? undefined : json['issuerRegion'],
+        'issuerRegion': json['issuerRegion'] === undefined ? undefined : json['issuerRegion'] === null ? null : json['issuerRegion'],
         'warnings': json['warnings'] == null ? undefined : ((json['warnings'] as Array<any>).map(BinLookupWarningFromJSON)),
     };
 }

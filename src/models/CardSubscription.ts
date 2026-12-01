@@ -90,6 +90,11 @@ export interface CardSubscription {
      * transaction. It exits only by promotion to `active` (a later roster `active` record or the card's first
      * clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.
      * 
+     * `creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is
+     * being set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while
+     * a `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read
+     * either one, read the subscription again later. Neither can be used as a `state` filter.
+     * 
      * @type {string}
      * @memberof CardSubscription
      */
@@ -110,7 +115,7 @@ export interface CardSubscription {
      */
     effectiveDate: Date;
     /**
-     * Date and time when this card subscription will become expired and stop receiving data, in UTC, following ISO 8601 format.
+     * The card's expiry (the end of its expiry month), in UTC, following ISO 8601 format. A `pending` subscription moves to `expired` when it passes; an `active` one keeps receiving data. On a deactivated subscription it is the time of deactivation.
      * @type {Date}
      * @memberof CardSubscription
      */
@@ -128,7 +133,7 @@ export interface CardSubscription {
      */
     bankAccountId?: string | null;
     /**
-     * The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference.
+     * The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.
      * @type {string}
      * @memberof CardSubscription
      */
@@ -152,14 +157,16 @@ export interface CardSubscription {
  * @export
  */
 export const CardSubscriptionStateEnum = {
+    Creating: 'creating',
     Pending: 'pending',
     Active: 'active',
+    Deactivating: 'deactivating',
     Deactivated: 'deactivated',
     Expired: 'expired',
     ReqSca: 'reqSCA',
     FailedToCreate: 'failed-to-create'
 } as const;
-export type CardSubscriptionStateEnum = typeof CardSubscriptionStateEnum[keyof typeof CardSubscriptionStateEnum];
+export type CardSubscriptionStateEnum = typeof CardSubscriptionStateEnum[keyof typeof CardSubscriptionStateEnum] | (string & {});
 
 /**
  * @export
@@ -169,7 +176,7 @@ export const CardSubscriptionEnrollmentTypeEnum = {
     NetworkBulk: 'network-bulk',
     BankFeed: 'bank-feed'
 } as const;
-export type CardSubscriptionEnrollmentTypeEnum = typeof CardSubscriptionEnrollmentTypeEnum[keyof typeof CardSubscriptionEnrollmentTypeEnum];
+export type CardSubscriptionEnrollmentTypeEnum = typeof CardSubscriptionEnrollmentTypeEnum[keyof typeof CardSubscriptionEnrollmentTypeEnum] | (string & {});
 
 
 /**
@@ -205,13 +212,13 @@ export function CardSubscriptionFromJSONTyped(json: any, ignoreDiscriminator: bo
         'accountId': json['accountId'] == null ? undefined : json['accountId'],
         'subaccountId': json['subaccountId'],
         'cardId': json['cardId'],
-        'customerReferenceId': json['customerReferenceId'] == null ? undefined : json['customerReferenceId'],
+        'customerReferenceId': json['customerReferenceId'] === undefined ? undefined : json['customerReferenceId'] === null ? null : json['customerReferenceId'],
         'state': json['state'],
         'deactivationReason': json['deactivationReason'] == null ? undefined : CardSubscriptionDeactivationReasonFromJSON(json['deactivationReason']),
         'effectiveDate': (new Date(json['effectiveDate'])),
         'expirationDate': (new Date(json['expirationDate'])),
-        'networkBulkFeedId': json['networkBulkFeedId'] == null ? undefined : json['networkBulkFeedId'],
-        'bankAccountId': json['bankAccountId'] == null ? undefined : json['bankAccountId'],
+        'networkBulkFeedId': json['networkBulkFeedId'] === undefined ? undefined : json['networkBulkFeedId'] === null ? null : json['networkBulkFeedId'],
+        'bankAccountId': json['bankAccountId'] === undefined ? undefined : json['bankAccountId'] === null ? null : json['bankAccountId'],
         'enrollmentType': json['enrollmentType'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),

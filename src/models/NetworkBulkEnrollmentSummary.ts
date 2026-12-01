@@ -103,7 +103,7 @@ export const NetworkBulkEnrollmentSummaryNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkEnrollmentSummaryNetworkEnum = typeof NetworkBulkEnrollmentSummaryNetworkEnum[keyof typeof NetworkBulkEnrollmentSummaryNetworkEnum];
+export type NetworkBulkEnrollmentSummaryNetworkEnum = typeof NetworkBulkEnrollmentSummaryNetworkEnum[keyof typeof NetworkBulkEnrollmentSummaryNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -112,7 +112,7 @@ export const NetworkBulkEnrollmentSummaryStateEnum = {
     Requested: 'requested',
     FeedCreated: 'feed-created'
 } as const;
-export type NetworkBulkEnrollmentSummaryStateEnum = typeof NetworkBulkEnrollmentSummaryStateEnum[keyof typeof NetworkBulkEnrollmentSummaryStateEnum];
+export type NetworkBulkEnrollmentSummaryStateEnum = typeof NetworkBulkEnrollmentSummaryStateEnum[keyof typeof NetworkBulkEnrollmentSummaryStateEnum] | (string & {});
 
 
 /**
@@ -147,8 +147,8 @@ export function NetworkBulkEnrollmentSummaryFromJSONTyped(json: any, ignoreDiscr
         'subaccountId': json['subaccountId'],
         'network': json['network'],
         'state': json['state'],
-        'networkBulkFeedId': json['networkBulkFeedId'],
-        'requestId': json['requestId'],
+        'networkBulkFeedId': json['networkBulkFeedId'] == null ? null : json['networkBulkFeedId'],
+        'requestId': json['requestId'] == null ? null : json['requestId'],
         'createdAt': (new Date(json['createdAt'])),
     };
 }

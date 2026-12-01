@@ -2,7 +2,8 @@ name: Publish to npm
 
 # Each release reaches main as one commit that sets the version in package.json. When main has a
 # version with no v<version> tag yet, this builds, tests and publishes it to npm with provenance,
-# then tags the commit and makes the GitHub release from the CHANGELOG.md entry.
+# installs it back from npm on a clean runner and reads a recorded answer with it (smoke), then tags
+# the commit and makes the GitHub release from the CHANGELOG.md entry.
 on:
   push:
     branches:
@@ -48,8 +49,10 @@ jobs:
     if: needs.check.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment: npm-Prod
+    # Read only: this job holds the npm token and the AWS role, and the tag and GitHub release are
+    # made by the release job.
     permissions:
-      contents: write
+      contents: read
       id-token: write
     env:
       VERSION: ${{ needs.check.outputs.version }}
@@ -72,6 +75,8 @@ jobs:
       - name: Verify the provenance attestations and registry signatures of the dependencies
         run: npm audit signatures
 
+      # Includes test/smoke-published.test.mjs: the smoke script below, run on this package packed
+      # and installed into an empty folder, so a broken script stops here, before anything is published.
       - name: Test
         run: npm test
 
@@ -101,6 +106,72 @@ jobs:
             # prepare (and any other script) from running while the token is in the environment.
             npm publish --provenance --access public --ignore-scripts
           fi
+
+  # A clean runner with no credentials: install the version just published from npm into an empty
+  # folder and read one recorded API answer with it (test/smoke-published.mjs). The tag and the
+  # GitHub release wait for this, so "released" means npm serves a working package.
+  #
+  # If smoke fails, the version is on npm with no v<version> tag and no GitHub release. That state
+  # is expected after a failure, and nothing is lost. Read the smoke log:
+  # - "npm does not list ... yet" or an install error (npm still propagating): re-run the failed jobs.
+  #   publish finds the version already on npm and skips the upload; smoke and release run again.
+  # - "npm installed X, expected Y" or "did not return the recorded answer" (the package is broken):
+  #   fix forward with a patch release from the private repository. Do not tag the broken version by
+  #   hand. Ask an npm owner to deprecate it (`npm deprecate <name>@<version> "use <next>"`).
+  smoke:
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the published version from npm and read a recorded answer
+        run: |
+          name="$(node -p 'require("./package.json").name')"
+          dir="$RUNNER_TEMP/smoke"
+          mkdir -p "$dir"
+          echo '{"name":"smoke","private":true}' > "$dir/package.json"
+          # npm can take a little while to serve a new version everywhere: up to 10 checks, 30 s apart.
+          listed=false
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if npm view "${name}@${VERSION}" version --registry "$REGISTRY_URL" > /dev/null 2>&1; then
+              listed=true
+              break
+            fi
+            echo "npm does not list ${name}@${VERSION} yet (attempt ${attempt}); waiting"
+            sleep 30
+          done
+          if [[ "$listed" != true ]]; then
+            echo "npm still does not list ${name}@${VERSION} after 10 checks over about 5 minutes;" \
+              "re-run the failed jobs once it does (see the comment above this job)" >&2
+            exit 1
+          fi
+          (cd "$dir" && npm install --ignore-scripts --no-audit --no-fund --registry "$REGISTRY_URL" "${name}@${VERSION}")
+          node test/smoke-published.mjs "$dir" "$VERSION"
+
+  release:
+    needs: [check, smoke]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
 
       - name: Tag and make the GitHub release
         env:

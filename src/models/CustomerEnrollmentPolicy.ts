@@ -82,7 +82,7 @@ export const CustomerEnrollmentPolicyBankEnrollmentEnum = {
     AmexVisa: 'amex-visa',
     On: 'on'
 } as const;
-export type CustomerEnrollmentPolicyBankEnrollmentEnum = typeof CustomerEnrollmentPolicyBankEnrollmentEnum[keyof typeof CustomerEnrollmentPolicyBankEnrollmentEnum];
+export type CustomerEnrollmentPolicyBankEnrollmentEnum = typeof CustomerEnrollmentPolicyBankEnrollmentEnum[keyof typeof CustomerEnrollmentPolicyBankEnrollmentEnum] | (string & {});
 
 /**
  * @export
@@ -92,7 +92,7 @@ export const CustomerEnrollmentPolicyBulkEnrollmentEnum = {
     Suggested: 'suggested',
     Forced: 'forced'
 } as const;
-export type CustomerEnrollmentPolicyBulkEnrollmentEnum = typeof CustomerEnrollmentPolicyBulkEnrollmentEnum[keyof typeof CustomerEnrollmentPolicyBulkEnrollmentEnum];
+export type CustomerEnrollmentPolicyBulkEnrollmentEnum = typeof CustomerEnrollmentPolicyBulkEnrollmentEnum[keyof typeof CustomerEnrollmentPolicyBulkEnrollmentEnum] | (string & {});
 
 
 /**
@@ -112,9 +112,9 @@ export function CustomerEnrollmentPolicyFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'cardEnrollment': json['cardEnrollment'] == null ? undefined : json['cardEnrollment'],
-        'bankEnrollment': json['bankEnrollment'] == null ? undefined : json['bankEnrollment'],
-        'bulkEnrollment': json['bulkEnrollment'] == null ? undefined : json['bulkEnrollment'],
+        'cardEnrollment': json['cardEnrollment'] === undefined ? undefined : json['cardEnrollment'] === null ? null : json['cardEnrollment'],
+        'bankEnrollment': json['bankEnrollment'] === undefined ? undefined : json['bankEnrollment'] === null ? null : json['bankEnrollment'],
+        'bulkEnrollment': json['bulkEnrollment'] === undefined ? undefined : json['bulkEnrollment'] === null ? null : json['bulkEnrollment'],
     };
 }
 

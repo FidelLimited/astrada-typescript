@@ -89,6 +89,9 @@ export interface RevokeEnrollmentLinkRequest {
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class EnrollmentLinksApi extends runtime.BaseAPI {
 

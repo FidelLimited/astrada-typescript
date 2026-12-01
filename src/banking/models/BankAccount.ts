@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { BankSubscriptionInstitutionHealth } from './BankSubscriptionInstitutionHealth.js';
+import {
+    BankSubscriptionInstitutionHealthFromJSON,
+    BankSubscriptionInstitutionHealthFromJSONTyped,
+    BankSubscriptionInstitutionHealthToJSON,
+    BankSubscriptionInstitutionHealthToJSONTyped,
+} from './BankSubscriptionInstitutionHealth.js';
 import type { BankFeedCard } from './BankFeedCard.js';
 import {
     BankFeedCardFromJSON,
@@ -71,7 +78,7 @@ export interface BankAccount {
      */
     externalId: string;
     /**
-     * The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Cards must belong to the same subaccount.
+     * The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Every card must be enrolled in this account's subaccount (PATCH refuses a card being added from another subaccount with `422`).
      * @type {Array<string>}
      * @memberof BankAccount
      */
@@ -156,6 +163,24 @@ export interface BankAccount {
      */
     lastSyncedAt?: Date | null;
     /**
+     * When the bank data provider last reached the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+     * @type {Date}
+     * @memberof BankAccount
+     */
+    institutionLastCheckedAt?: Date | null;
+    /**
+     * When the bank data provider last failed to reach the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+     * @type {Date}
+     * @memberof BankAccount
+     */
+    institutionLastFailedAt?: Date | null;
+    /**
+     * 
+     * @type {BankSubscriptionInstitutionHealth}
+     * @memberof BankAccount
+     */
+    institutionHealth?: BankSubscriptionInstitutionHealth | null;
+    /**
      * Date and time when this resource was created, in UTC, following ISO 8601 format.
      * @type {Date}
      * @memberof BankAccount
@@ -182,7 +207,7 @@ export const BankAccountNoLinkReasonEnum = {
     NoInstitutionId: 'no_institution_id',
     MaskMatchesNoPlausibleCard: 'mask_matches_no_plausible_card'
 } as const;
-export type BankAccountNoLinkReasonEnum = typeof BankAccountNoLinkReasonEnum[keyof typeof BankAccountNoLinkReasonEnum];
+export type BankAccountNoLinkReasonEnum = typeof BankAccountNoLinkReasonEnum[keyof typeof BankAccountNoLinkReasonEnum] | (string & {});
 
 /**
  * @export
@@ -196,7 +221,7 @@ export const BankAccountTypeEnum = {
     Investment: 'investment',
     Other: 'other'
 } as const;
-export type BankAccountTypeEnum = typeof BankAccountTypeEnum[keyof typeof BankAccountTypeEnum];
+export type BankAccountTypeEnum = typeof BankAccountTypeEnum[keyof typeof BankAccountTypeEnum] | (string & {});
 
 /**
  * @export
@@ -206,7 +231,7 @@ export const BankAccountStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
-export type BankAccountStateEnum = typeof BankAccountStateEnum[keyof typeof BankAccountStateEnum];
+export type BankAccountStateEnum = typeof BankAccountStateEnum[keyof typeof BankAccountStateEnum] | (string & {});
 
 /**
  * @export
@@ -217,7 +242,7 @@ export const BankAccountSubscriptionStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
-export type BankAccountSubscriptionStateEnum = typeof BankAccountSubscriptionStateEnum[keyof typeof BankAccountSubscriptionStateEnum];
+export type BankAccountSubscriptionStateEnum = typeof BankAccountSubscriptionStateEnum[keyof typeof BankAccountSubscriptionStateEnum] | (string & {});
 
 
 /**
@@ -255,21 +280,24 @@ export function BankAccountFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'id': json['id'],
         'accountId': json['accountId'],
         'subaccountId': json['subaccountId'],
-        'bankLinkId': json['bankLinkId'] == null ? undefined : json['bankLinkId'],
+        'bankLinkId': json['bankLinkId'] === undefined ? undefined : json['bankLinkId'] === null ? null : json['bankLinkId'],
         'externalId': json['externalId'],
         'cardIds': json['cardIds'],
-        'noLinkReason': json['noLinkReason'] == null ? undefined : json['noLinkReason'],
+        'noLinkReason': json['noLinkReason'] === undefined ? undefined : json['noLinkReason'] === null ? null : json['noLinkReason'],
         'cards': ((json['cards'] as Array<any>).map(BankFeedCardFromJSON)),
         'institutionName': json['institutionName'],
-        'institutionId': json['institutionId'] == null ? undefined : json['institutionId'],
+        'institutionId': json['institutionId'] === undefined ? undefined : json['institutionId'] === null ? null : json['institutionId'],
         'name': json['name'],
-        'mask': json['mask'] == null ? undefined : json['mask'],
+        'mask': json['mask'] === undefined ? undefined : json['mask'] === null ? null : json['mask'],
         'type': json['type'],
-        'subtype': json['subtype'] == null ? undefined : json['subtype'],
+        'subtype': json['subtype'] === undefined ? undefined : json['subtype'] === null ? null : json['subtype'],
         'currency': json['currency'],
         'state': json['state'],
-        'subscriptionState': json['subscriptionState'] == null ? undefined : json['subscriptionState'],
-        'lastSyncedAt': json['lastSyncedAt'] == null ? undefined : (new Date(json['lastSyncedAt'])),
+        'subscriptionState': json['subscriptionState'] === undefined ? undefined : json['subscriptionState'] === null ? null : json['subscriptionState'],
+        'lastSyncedAt': json['lastSyncedAt'] === undefined ? undefined : json['lastSyncedAt'] === null ? null : (new Date(json['lastSyncedAt'])),
+        'institutionLastCheckedAt': json['institutionLastCheckedAt'] === undefined ? undefined : json['institutionLastCheckedAt'] === null ? null : (new Date(json['institutionLastCheckedAt'])),
+        'institutionLastFailedAt': json['institutionLastFailedAt'] === undefined ? undefined : json['institutionLastFailedAt'] === null ? null : (new Date(json['institutionLastFailedAt'])),
+        'institutionHealth': json['institutionHealth'] === undefined ? undefined : json['institutionHealth'] === null ? null : BankSubscriptionInstitutionHealthFromJSON(json['institutionHealth']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };
@@ -305,6 +333,9 @@ export function BankAccountToJSONTyped(value?: BankAccount | null, ignoreDiscrim
         'state': value['state'],
         'subscriptionState': value['subscriptionState'],
         'lastSyncedAt': value['lastSyncedAt'] == null ? value['lastSyncedAt'] : value['lastSyncedAt'].toISOString(),
+        'institutionLastCheckedAt': value['institutionLastCheckedAt'] == null ? value['institutionLastCheckedAt'] : value['institutionLastCheckedAt'].toISOString(),
+        'institutionLastFailedAt': value['institutionLastFailedAt'] == null ? value['institutionLastFailedAt'] : value['institutionLastFailedAt'].toISOString(),
+        'institutionHealth': BankSubscriptionInstitutionHealthToJSON(value['institutionHealth']),
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),
     };

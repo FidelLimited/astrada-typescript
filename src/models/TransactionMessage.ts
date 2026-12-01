@@ -61,7 +61,13 @@ export interface TransactionMessage {
      */
     acceptor: TransactionMessageAcceptor;
     /**
-     * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
+     * The unique identifier of the account related to this entity.
+     * @type {string}
+     * @memberof TransactionMessage
+     */
+    accountId?: string;
+    /**
+     * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
      * @type {string}
      * @memberof TransactionMessage
      */
@@ -91,13 +97,13 @@ export interface TransactionMessage {
      */
     cardId: string | null;
     /**
-     * The type of card used in the transaction. The only available value is 'virtual' and the field is nullable.
+     * The type of card used in the transaction. The only value is `virtual`; `null` otherwise.
      * @type {string}
      * @memberof TransactionMessage
      */
-    cardType?: string;
+    cardType?: string | null;
     /**
-     * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions.
+     * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof TransactionMessage
      */
@@ -122,9 +128,12 @@ export interface TransactionMessage {
      * The presence or absence of the `Z` suffix indicates whether the value is UTC or local time.
      * 
      * Some messages carry an end-of-day value rather than the moment they happened:
-     * - **Visa clearings** (`FINL_ADVC`, `FINL_REQU`): the settlement date at `23:59:59Z`.
-     * - **Visa reversals** (`AUTH_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received the reversal.
+     * - **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).
+     * - **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.
+     * - **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.
      * - **Amex clearings**: the business date at `23:59:59Z`.
+     * 
+     * Visa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.
      * 
      * For the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.
      * 
@@ -139,7 +148,7 @@ export interface TransactionMessage {
      */
     messageType: TransactionMessageMessageTypeEnum;
     /**
-     * The rail that processed this payment. `OPEN_BANKING` marks a bank-sourced message with no card-network involvement (the concrete provider is in `bankData.provider`).
+     * The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
      * @type {string}
      * @memberof TransactionMessage
      */
@@ -157,7 +166,7 @@ export interface TransactionMessage {
      */
     result: TransactionMessageResultEnum;
     /**
-     * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies.
+     * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof TransactionMessage
      */
@@ -199,7 +208,7 @@ export const TransactionMessageMessageTypeEnum = {
     CbckAdvc: 'CBCK_ADVC',
     FinlRequ: 'FINL_REQU'
 } as const;
-export type TransactionMessageMessageTypeEnum = typeof TransactionMessageMessageTypeEnum[keyof typeof TransactionMessageMessageTypeEnum];
+export type TransactionMessageMessageTypeEnum = typeof TransactionMessageMessageTypeEnum[keyof typeof TransactionMessageMessageTypeEnum] | (string & {});
 
 /**
  * @export
@@ -210,7 +219,7 @@ export const TransactionMessageNetworkEnum = {
     Amex: 'AMEX',
     OpenBanking: 'OPEN_BANKING'
 } as const;
-export type TransactionMessageNetworkEnum = typeof TransactionMessageNetworkEnum[keyof typeof TransactionMessageNetworkEnum];
+export type TransactionMessageNetworkEnum = typeof TransactionMessageNetworkEnum[keyof typeof TransactionMessageNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -219,7 +228,7 @@ export const TransactionMessageResultEnum = {
     Approved: 'APPROVED',
     Declined: 'DECLINED'
 } as const;
-export type TransactionMessageResultEnum = typeof TransactionMessageResultEnum[keyof typeof TransactionMessageResultEnum];
+export type TransactionMessageResultEnum = typeof TransactionMessageResultEnum[keyof typeof TransactionMessageResultEnum] | (string & {});
 
 /**
  * @export
@@ -236,7 +245,7 @@ export const TransactionMessageTransactionTypeEnum = {
     Admin01: 'ADMIN_01',
     Admin02: 'ADMIN_02'
 } as const;
-export type TransactionMessageTransactionTypeEnum = typeof TransactionMessageTransactionTypeEnum[keyof typeof TransactionMessageTransactionTypeEnum];
+export type TransactionMessageTransactionTypeEnum = typeof TransactionMessageTransactionTypeEnum[keyof typeof TransactionMessageTransactionTypeEnum] | (string & {});
 
 
 /**
@@ -276,12 +285,13 @@ export function TransactionMessageFromJSONTyped(json: any, ignoreDiscriminator: 
         '_links': TransactionMessageLinksFromJSON(json['_links']),
         'id': json['id'],
         'acceptor': TransactionMessageAcceptorFromJSON(json['acceptor']),
-        'approvalCode': json['approvalCode'] == null ? undefined : json['approvalCode'],
-        'traceId': json['traceId'] == null ? undefined : json['traceId'],
-        'discountAmount': json['discountAmount'] == null ? undefined : json['discountAmount'],
-        'bankData': json['bankData'] == null ? undefined : TransactionMessageBankDataFromJSON(json['bankData']),
-        'cardId': json['cardId'],
-        'cardType': json['cardType'] == null ? undefined : json['cardType'],
+        'accountId': json['accountId'] == null ? undefined : json['accountId'],
+        'approvalCode': json['approvalCode'] === undefined ? undefined : json['approvalCode'] === null ? null : json['approvalCode'],
+        'traceId': json['traceId'] === undefined ? undefined : json['traceId'] === null ? null : json['traceId'],
+        'discountAmount': json['discountAmount'] === undefined ? undefined : json['discountAmount'] === null ? null : json['discountAmount'],
+        'bankData': json['bankData'] === undefined ? undefined : json['bankData'] === null ? null : TransactionMessageBankDataFromJSON(json['bankData']),
+        'cardId': json['cardId'] == null ? null : json['cardId'],
+        'cardType': json['cardType'] === undefined ? undefined : json['cardType'] === null ? null : json['cardType'],
         'cardholderBillingAmount': json['cardholderBillingAmount'],
         'cardholderBillingCurrency': json['cardholderBillingCurrency'],
         'createdDateTime': (new Date(json['createdDateTime'])),
@@ -293,8 +303,8 @@ export function TransactionMessageFromJSONTyped(json: any, ignoreDiscriminator: 
         'transactionAmount': json['transactionAmount'],
         'transactionCurrency': json['transactionCurrency'],
         'transactionReference': json['transactionReference'],
-        'transactionType': json['transactionType'],
-        'transmissionDateTime': (json['transmissionDateTime'] == null ? null : new Date(json['transmissionDateTime'])),
+        'transactionType': json['transactionType'] == null ? null : json['transactionType'],
+        'transmissionDateTime': json['transmissionDateTime'] == null ? null : (new Date(json['transmissionDateTime'])),
     };
 }
 
@@ -312,6 +322,7 @@ export function TransactionMessageToJSONTyped(value?: TransactionMessage | null,
         '_links': TransactionMessageLinksToJSON(value['_links']),
         'id': value['id'],
         'acceptor': TransactionMessageAcceptorToJSON(value['acceptor']),
+        'accountId': value['accountId'],
         'approvalCode': value['approvalCode'],
         'traceId': value['traceId'],
         'discountAmount': value['discountAmount'],

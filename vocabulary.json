@@ -1,0 +1,65 @@
+{
+  "$comment": "The TypeScript column of the shared naming table of the Astrada SDKs (TypeScript, Python, Java). test/vocabulary.test.mjs fails when the package's exports differ from it. Change a name here and in the other two SDKs together.",
+  "language": "typescript",
+  "client": "Astrada",
+  "namespaces": [
+    "subaccounts",
+    "cards",
+    "cardSubscriptions",
+    "cardVerifications",
+    "enrollmentMethods",
+    "enrollmentLinks",
+    "networkBulkFeeds",
+    "networkBulkEnrollments",
+    "transactions",
+    "transactionMessages",
+    "webhooks",
+    "binLookup",
+    "bankLinks",
+    "bankAccounts",
+    "bankSubscriptions",
+    "bankTransactions",
+    "transactionMatches",
+    "sandbox"
+  ],
+  "page": {
+    "items": "items",
+    "hasMore": "hasMore",
+    "nextCursor": "nextCursor"
+  },
+  "allItems": "listAll",
+  "baseError": "AstradaError",
+  "httpErrors": {
+    "400": "BadRequestError",
+    "401": "UnauthorizedError",
+    "403": "ForbiddenError",
+    "404": "NotFoundError",
+    "409": "ConflictError",
+    "422": "UnprocessableEntityError",
+    "429": "RateLimitError",
+    "5xx": "ServerError"
+  },
+  "transportErrors": {
+    "connection": "AstradaConnectionError",
+    "timeout": "AstradaTimeoutError"
+  },
+  "errorFields": [
+    "status",
+    "code",
+    "title",
+    "detail",
+    "items",
+    "raw",
+    "correlationId",
+    "requestId"
+  ],
+  "retryAfter": "retryAfterSeconds",
+  "webhookDispatch": "on",
+  "testWebhookSigning": "signTestWebhook",
+  "userAgent": "astrada-typescript/<version>",
+  "correlationIdHeader": "x-correlation-id",
+  "correlationIdOption": "correlationId",
+  "requestIdHeader": "x-amzn-requestid",
+  "errorTextEnd": "Request id: <requestId> (correlation id <correlationId>)",
+  "webhookEventTypeMismatch": "WebhookEventTypeMismatchError"
+}

@@ -43,14 +43,17 @@ export interface ListTransactionMatchesRequest {
     bankTransactionId?: string;
     cardTransactionId?: string;
     minConfidence?: ListTransactionMatchesMinConfidenceEnum;
-    startDate?: Date;
-    endDate?: Date;
+    startDate?: string;
+    endDate?: string;
     limit?: number;
     cursor?: string;
 }
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class TransactionMatchesApi extends runtime.BaseAPI {
 

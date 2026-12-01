@@ -155,7 +155,7 @@ export const BankLinkStateEnum = {
     Completed: 'completed',
     Expired: 'expired'
 } as const;
-export type BankLinkStateEnum = typeof BankLinkStateEnum[keyof typeof BankLinkStateEnum];
+export type BankLinkStateEnum = typeof BankLinkStateEnum[keyof typeof BankLinkStateEnum] | (string & {});
 
 /**
  * @export
@@ -164,7 +164,7 @@ export const BankLinkProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
-export type BankLinkProviderEnum = typeof BankLinkProviderEnum[keyof typeof BankLinkProviderEnum];
+export type BankLinkProviderEnum = typeof BankLinkProviderEnum[keyof typeof BankLinkProviderEnum] | (string & {});
 
 
 /**
@@ -198,11 +198,11 @@ export function BankLinkFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'subaccountId': json['subaccountId'],
         'state': json['state'],
         'provider': json['provider'] == null ? undefined : json['provider'],
-        'hostedLink': json['hostedLink'],
-        'linkExpiresAt': (json['linkExpiresAt'] == null ? null : new Date(json['linkExpiresAt'])),
+        'hostedLink': json['hostedLink'] == null ? null : json['hostedLink'],
+        'linkExpiresAt': json['linkExpiresAt'] == null ? null : (new Date(json['linkExpiresAt'])),
         'completedAt': json['completedAt'] == null ? undefined : (new Date(json['completedAt'])),
-        'lastRejection': json['lastRejection'] == null ? undefined : BankLinkLastRejectionFromJSON(json['lastRejection']),
-        'lastMintFailure': json['lastMintFailure'] == null ? undefined : BankLinkLastMintFailureFromJSON(json['lastMintFailure']),
+        'lastRejection': json['lastRejection'] === undefined ? undefined : json['lastRejection'] === null ? null : BankLinkLastRejectionFromJSON(json['lastRejection']),
+        'lastMintFailure': json['lastMintFailure'] === undefined ? undefined : json['lastMintFailure'] === null ? null : BankLinkLastMintFailureFromJSON(json['lastMintFailure']),
         'filters': json['filters'] == null ? undefined : BankLinkFiltersFromJSON(json['filters']),
         'bankAccounts': json['bankAccounts'] == null ? undefined : ((json['bankAccounts'] as Array<any>).map(BankLinkBankAccountFromJSON)),
         'createdAt': (new Date(json['createdAt'])),

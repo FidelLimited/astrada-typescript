@@ -65,7 +65,7 @@ export const NetworkBulkEnrollmentOpenStateEnum = {
     Requested: 'requested',
     FeedCreated: 'feed-created'
 } as const;
-export type NetworkBulkEnrollmentOpenStateEnum = typeof NetworkBulkEnrollmentOpenStateEnum[keyof typeof NetworkBulkEnrollmentOpenStateEnum];
+export type NetworkBulkEnrollmentOpenStateEnum = typeof NetworkBulkEnrollmentOpenStateEnum[keyof typeof NetworkBulkEnrollmentOpenStateEnum] | (string & {});
 
 
 /**
