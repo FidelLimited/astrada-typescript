@@ -44,7 +44,7 @@ The unique identifier of the matched bank transaction.
 The confidence level of the match.
 - `HIGH`: Score >= 0.70
 - `MEDIUM`: Score >= 0.50
-- `LOW`: Score >= 0.20
+- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.
 
 
 One of: `HIGH`, `MEDIUM`, `LOW`. A value the SDK does not know yet is passed through as a plain string.
@@ -120,8 +120,8 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
     {
       "type": "Amount",
       "score": 1,
-      "cardValue": "42.50",
-      "bankValue": "42.50",
+      "cardValue": 42.5,
+      "bankValue": 42.5,
       "diff": 0,
       "message": "Exact amount match ($42.50)"
     },

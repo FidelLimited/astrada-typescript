@@ -46,7 +46,7 @@ export interface EnrollmentLinkConflictProblem {
 export const EnrollmentLinkConflictProblemTitleEnum = {
     Conflict: 'Conflict'
 } as const;
-export type EnrollmentLinkConflictProblemTitleEnum = typeof EnrollmentLinkConflictProblemTitleEnum[keyof typeof EnrollmentLinkConflictProblemTitleEnum];
+export type EnrollmentLinkConflictProblemTitleEnum = typeof EnrollmentLinkConflictProblemTitleEnum[keyof typeof EnrollmentLinkConflictProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -55,7 +55,7 @@ export const EnrollmentLinkConflictProblemCodeEnum = {
     EnrollmentLinksNotEnabled: 'ENROLLMENT_LINKS_NOT_ENABLED',
     CardEnrollmentOff: 'CARD_ENROLLMENT_OFF'
 } as const;
-export type EnrollmentLinkConflictProblemCodeEnum = typeof EnrollmentLinkConflictProblemCodeEnum[keyof typeof EnrollmentLinkConflictProblemCodeEnum];
+export type EnrollmentLinkConflictProblemCodeEnum = typeof EnrollmentLinkConflictProblemCodeEnum[keyof typeof EnrollmentLinkConflictProblemCodeEnum] | (string & {});
 
 
 /**

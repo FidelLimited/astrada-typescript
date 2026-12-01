@@ -70,9 +70,9 @@ export function BankInstitutionIncidentFromJSONTyped(json: any, ignoreDiscrimina
         
         'title': json['title'] == null ? undefined : json['title'],
         'startedAt': json['startedAt'] == null ? undefined : json['startedAt'],
-        'endedAt': json['endedAt'] == null ? undefined : json['endedAt'],
-        'status': json['status'] == null ? undefined : json['status'],
-        'update': json['update'] == null ? undefined : json['update'],
+        'endedAt': json['endedAt'] === undefined ? undefined : json['endedAt'] === null ? null : json['endedAt'],
+        'status': json['status'] === undefined ? undefined : json['status'] === null ? null : json['status'],
+        'update': json['update'] === undefined ? undefined : json['update'] === null ? null : json['update'],
     };
 }
 

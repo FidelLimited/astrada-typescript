@@ -42,7 +42,7 @@ export interface BinLookupWarning {
 export const BinLookupWarningCodeEnum = {
     IssuerCountryNotConfirmed: 'ISSUER_COUNTRY_NOT_CONFIRMED'
 } as const;
-export type BinLookupWarningCodeEnum = typeof BinLookupWarningCodeEnum[keyof typeof BinLookupWarningCodeEnum];
+export type BinLookupWarningCodeEnum = typeof BinLookupWarningCodeEnum[keyof typeof BinLookupWarningCodeEnum] | (string & {});
 
 
 /**

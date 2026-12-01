@@ -14,6 +14,12 @@ An error body in the problem details format (`application/problem+json`). Every 
 
 `string`, optional
 
+### `status`
+
+`number`, optional
+
+The HTTP status code of the response, repeated in the body.
+
 ### `detail`
 
 `string`, required

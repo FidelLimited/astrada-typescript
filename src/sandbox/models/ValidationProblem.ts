@@ -29,6 +29,12 @@ import {
  */
 export interface ValidationProblem {
     /**
+     * The HTTP status code of the response, repeated in the body.
+     * @type {number}
+     * @memberof ValidationProblem
+     */
+    status?: number;
+    /**
      * 
      * @type {string}
      * @memberof ValidationProblem
@@ -67,6 +73,7 @@ export function ValidationProblemFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
+        'status': json['status'] == null ? undefined : json['status'],
         'detail': json['detail'],
         'title': json['title'],
         'errors': json['errors'] == null ? undefined : ((json['errors'] as Array<any>).map(ValidationProblemItemFromJSON)),
@@ -84,6 +91,7 @@ export function ValidationProblemToJSONTyped(value?: ValidationProblem | null, i
 
     return {
         
+        'status': value['status'],
         'detail': value['detail'],
         'title': value['title'],
         'errors': value['errors'] == null ? undefined : ((value['errors'] as Array<any>).map(ValidationProblemItemToJSON)),

@@ -36,6 +36,7 @@ A refused create returns a JSON body with `statusCode` and `message`. These erro
 - `400` `PROVIDER_NOT_ENABLED_FOR_ACCOUNT`: `provider` is not enabled for the account.
 - `400` `PROVIDER_NOT_SUPPORTED_FOR_COUNTRY`: no provider supports `countryCode` for the chosen `provider`.
 - `503` `BANK_FEED_OWNER_NOT_CONFIGURED`: `persona: cardholder` in an environment where cardholder links are not set up yet. Nothing is created; a link without `persona: cardholder` still works. The message is `Cardholder bank linking is not available yet`.
+- `503` with no `code`: the bank data provider is temporarily unavailable. Send the request again later.
 
 A body that breaks the field formats (for example an empty `accountTypes` or a lower-case `countryCode`) answers `400` with message `Bad Request` and an `errors` list naming each field, and no `code`.
 
@@ -106,7 +107,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **404** | The resource was not found for this account. |
 | **409** | The resource is not in a state that allows this request. |
 | **500** | The service failed while handling the request. |
-| **503** | Cardholder bank links are not set up in this environment yet (`BANK_FEED_OWNER_NOT_CONFIGURED`). Nothing was created. |
+| **503** | Either cardholder bank links are not set up in this environment yet (`code` `BANK_FEED_OWNER_NOT_CONFIGURED`; nothing was created), or the bank data provider is temporarily unavailable (no `code`, and a message that can change; send the request again later).  |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
 
@@ -168,11 +169,9 @@ Nothing (an empty response).
 | Status | Description |
 |--------|-------------|
 | **204** | Bank link deleted |
-| **400** | The request was refused. `message`, and `code` where present, say why. |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | Needs the `banking:admin` scope. Your API client does not have it; ask Astrada to enable it if you need this operation.  |
 | **404** | The resource was not found for this account. |
-| **409** | The resource is not in a state that allows this request. |
 | **500** | The service failed while handling the request. |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
@@ -239,6 +238,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
   "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
   "state": "completed",
+  "provider": "plaid",
   "hostedLink": null,
   "linkExpiresAt": null,
   "completedAt": "2025-10-03T10:55:42.000Z",
@@ -271,6 +271,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **403** | The token does not hold the `banking:read` scope this route needs. |
 | **404** | The resource was not found for this account. |
 | **500** | The service failed while handling the request. |
+| **503** | The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
 
@@ -492,7 +493,9 @@ Completes a bank link enrollment, transitioning it from `pending` to `completed`
 
 When a bank link is completed, the system exchanges the enrollment credentials with the provider, creates a bank subscription (connection), and discovers the associated bank accounts.
 
-A link that is no longer `pending` answers `409`; read it with `GET /bank-links/{bankLinkId}`.
+A link that is no longer `pending` answers `409`; read it with `GET /bank-links/{bankLinkId}`. A `409` with `code: BANK_LINK_COMPLETION_IN_FLIGHT` means another completion of the same link is still running: retry the request shortly.
+
+If the person signed in at a bank this link does not allow (for example a bank other than American Express on an `amex_only` link), the answer is `200` with `state: pending` and `lastRejection`, and the same hosted link can be completed again.
 
 The PATCH response echoes the bank link record only. The discovered `bankAccounts` (with each account's `cardIds` and any minted `cards`) are returned by `GET /bank-links/{bankLinkId}`, not by this PATCH.
 
@@ -547,6 +550,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
   "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
   "state": "completed",
+  "provider": "plaid",
   "hostedLink": null,
   "linkExpiresAt": null,
   "completedAt": "2025-10-03T10:55:42.000Z",
@@ -578,8 +582,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token does not hold the `banking:write` scope this route needs. |
 | **404** | The resource was not found for this account. |
-| **409** | The resource is not in a state that allows this request. |
+| **409** | The link is no longer `pending`, or another completion of it is still running (`BANK_LINK_COMPLETION_IN_FLIGHT`; retry shortly). |
 | **500** | The service failed while handling the request. |
+| **503** | The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).
 

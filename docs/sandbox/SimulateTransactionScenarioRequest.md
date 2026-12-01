@@ -27,8 +27,10 @@ The subaccount identifier the card belongs to.
 
 `number`, optional
 
-Optional transaction amount in minor units (cents). When omitted, the
-scenario's default amount is used.
+Optional transaction amount in minor units, by the currency's ISO 4217
+exponent (cents for USD; JPY and KRW have none, so `450` is 450 JPY).
+When omitted, the scenario's default amount is used. Amounts you read
+back are decimals in the main unit (`4500` USD reads back as `45.00`).
 
 
 ### `currency`

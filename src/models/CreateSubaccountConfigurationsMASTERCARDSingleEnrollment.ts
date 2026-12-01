@@ -40,7 +40,7 @@ export interface CreateSubaccountConfigurationsMASTERCARDSingleEnrollment {
 export const CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum];
+export type CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -48,7 +48,7 @@ export type CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedCardT
 export const CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum];
+export type CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDSingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

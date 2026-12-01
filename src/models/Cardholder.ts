@@ -129,10 +129,10 @@ export function CardholderFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         '_links': SelfLinksFromJSON(json['_links']),
         'corporate': CardholderCorporateFromJSON(json['corporate']),
-        'firstName': json['firstName'] == null ? undefined : json['firstName'],
-        'lastName': json['lastName'] == null ? undefined : json['lastName'],
-        'email': json['email'] == null ? undefined : json['email'],
-        'postalCode': json['postalCode'] == null ? undefined : json['postalCode'],
+        'firstName': json['firstName'] === undefined ? undefined : json['firstName'] === null ? null : json['firstName'],
+        'lastName': json['lastName'] === undefined ? undefined : json['lastName'] === null ? null : json['lastName'],
+        'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
+        'postalCode': json['postalCode'] === undefined ? undefined : json['postalCode'] === null ? null : json['postalCode'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };

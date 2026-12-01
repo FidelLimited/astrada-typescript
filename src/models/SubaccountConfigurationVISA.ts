@@ -98,7 +98,7 @@ export const SubaccountConfigurationVISACountriesEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
-export type SubaccountConfigurationVISACountriesEnum = typeof SubaccountConfigurationVISACountriesEnum[keyof typeof SubaccountConfigurationVISACountriesEnum];
+export type SubaccountConfigurationVISACountriesEnum = typeof SubaccountConfigurationVISACountriesEnum[keyof typeof SubaccountConfigurationVISACountriesEnum] | (string & {});
 
 
 /**

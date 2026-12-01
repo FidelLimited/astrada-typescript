@@ -29,9 +29,13 @@ The unique identifier of the card related to this entity.
 
 `string`, required
 
-Verification Step Type
+How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values
+mean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier
+let the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it
+is a published test card (`TEST_CARD_BYPASS`).
 
-One of: `3DS`. A value the SDK does not know yet is passed through as a plain string.
+
+One of: `3DS`, `AUTOMATIC_BYPASS`, `MANUAL_BYPASS`, `TEST_CARD_BYPASS`. A value the SDK does not know yet is passed through as a plain string.
 
 ### `currentStepId`
 

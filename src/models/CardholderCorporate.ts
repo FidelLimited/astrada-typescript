@@ -86,9 +86,9 @@ export function CardholderCorporateFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'alternativeEmployeeId': json['alternativeEmployeeId'] == null ? undefined : json['alternativeEmployeeId'],
-        'employeeId': json['employeeId'] == null ? undefined : json['employeeId'],
-        'id': json['id'] == null ? undefined : json['id'],
+        'alternativeEmployeeId': json['alternativeEmployeeId'] === undefined ? undefined : json['alternativeEmployeeId'] === null ? null : json['alternativeEmployeeId'],
+        'employeeId': json['employeeId'] === undefined ? undefined : json['employeeId'] === null ? null : json['employeeId'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'legalEntity': json['legalEntity'] == null ? undefined : CardholderCorporateLegalEntityFromJSON(json['legalEntity']),
         'networkToken': json['networkToken'] == null ? undefined : json['networkToken'],
     };

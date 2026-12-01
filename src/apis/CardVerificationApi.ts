@@ -52,6 +52,9 @@ export interface UnlockCardVerificationAttemptsRequest {
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class CardVerificationApi extends runtime.BaseAPI {
 
@@ -151,7 +154,7 @@ export class CardVerificationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Clear the cross-network verification **attempt lockout** for a card, identified by its `cardId`. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers (Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
+     * Clear the cross-network verification **attempt lockout** for a card, identified by its `cardId`. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers. Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
      * Unlock a card\'s verification attempt lockout
      */
     async unlockCardVerificationAttemptsRaw(requestParameters: UnlockCardVerificationAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CardVerificationUnlockResult>> {
@@ -188,7 +191,7 @@ export class CardVerificationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Clear the cross-network verification **attempt lockout** for a card, identified by its `cardId`. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers (Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
+     * Clear the cross-network verification **attempt lockout** for a card, identified by its `cardId`. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers. Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
      * Unlock a card\'s verification attempt lockout
      */
     async unlockCardVerificationAttempts(requestParameters: UnlockCardVerificationAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CardVerificationUnlockResult> {

@@ -106,7 +106,7 @@ export const BankLinkBankAccountNoLinkReasonEnum = {
     NoInstitutionId: 'no_institution_id',
     MaskMatchesNoPlausibleCard: 'mask_matches_no_plausible_card'
 } as const;
-export type BankLinkBankAccountNoLinkReasonEnum = typeof BankLinkBankAccountNoLinkReasonEnum[keyof typeof BankLinkBankAccountNoLinkReasonEnum];
+export type BankLinkBankAccountNoLinkReasonEnum = typeof BankLinkBankAccountNoLinkReasonEnum[keyof typeof BankLinkBankAccountNoLinkReasonEnum] | (string & {});
 
 
 /**
@@ -128,12 +128,12 @@ export function BankLinkBankAccountFromJSONTyped(json: any, ignoreDiscriminator:
         
         'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
-        'institutionName': json['institutionName'] == null ? undefined : json['institutionName'],
-        'mask': json['mask'] == null ? undefined : json['mask'],
-        'type': json['type'] == null ? undefined : json['type'],
+        'institutionName': json['institutionName'] === undefined ? undefined : json['institutionName'] === null ? null : json['institutionName'],
+        'mask': json['mask'] === undefined ? undefined : json['mask'] === null ? null : json['mask'],
+        'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
         'cardIds': json['cardIds'] == null ? undefined : json['cardIds'],
         'cards': json['cards'] == null ? undefined : ((json['cards'] as Array<any>).map(BankFeedCardFromJSON)),
-        'noLinkReason': json['noLinkReason'] == null ? undefined : json['noLinkReason'],
+        'noLinkReason': json['noLinkReason'] === undefined ? undefined : json['noLinkReason'] === null ? null : json['noLinkReason'],
     };
 }
 

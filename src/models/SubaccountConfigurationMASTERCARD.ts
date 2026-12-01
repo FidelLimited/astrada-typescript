@@ -84,7 +84,7 @@ export const SubaccountConfigurationMASTERCARDCountriesEnum = {
     Nzl: 'NZL',
     Sgp: 'SGP'
 } as const;
-export type SubaccountConfigurationMASTERCARDCountriesEnum = typeof SubaccountConfigurationMASTERCARDCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDCountriesEnum];
+export type SubaccountConfigurationMASTERCARDCountriesEnum = typeof SubaccountConfigurationMASTERCARDCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDCountriesEnum] | (string & {});
 
 
 /**

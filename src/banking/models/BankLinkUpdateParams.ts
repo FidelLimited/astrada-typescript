@@ -48,7 +48,7 @@ export interface BankLinkUpdateParams {
 export const BankLinkUpdateParamsStateEnum = {
     Completed: 'completed'
 } as const;
-export type BankLinkUpdateParamsStateEnum = typeof BankLinkUpdateParamsStateEnum[keyof typeof BankLinkUpdateParamsStateEnum];
+export type BankLinkUpdateParamsStateEnum = typeof BankLinkUpdateParamsStateEnum[keyof typeof BankLinkUpdateParamsStateEnum] | (string & {});
 
 
 /**

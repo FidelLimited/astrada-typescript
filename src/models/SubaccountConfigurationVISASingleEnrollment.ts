@@ -80,7 +80,7 @@ export const SubaccountConfigurationVISASingleEnrollmentCountriesEnum = {
     Prt: 'PRT',
     Bel: 'BEL'
 } as const;
-export type SubaccountConfigurationVISASingleEnrollmentCountriesEnum = typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum];
+export type SubaccountConfigurationVISASingleEnrollmentCountriesEnum = typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
@@ -88,7 +88,7 @@ export type SubaccountConfigurationVISASingleEnrollmentCountriesEnum = typeof Su
 export const SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum];
+export type SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -96,7 +96,7 @@ export type SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = ty
 export const SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum];
+export type SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

@@ -87,10 +87,10 @@ export interface NetworkBulkFeedCreateCommon {
      * transaction whose posting date is 2026-06-30 or later, with no
      * local-timezone adjustment.
      * 
-     * @type {Date}
+     * @type {string}
      * @memberof NetworkBulkFeedCreateCommon
      */
-    transactionStartDate?: Date;
+    transactionStartDate?: string;
     /**
      * Sandbox only. The number of synthetic Visa cards to create when this
      * bulk feed is created in the sandbox environment. The cards are drawn
@@ -138,7 +138,7 @@ export const NetworkBulkFeedCreateCommonPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
-export type NetworkBulkFeedCreateCommonPanFormatEnum = typeof NetworkBulkFeedCreateCommonPanFormatEnum[keyof typeof NetworkBulkFeedCreateCommonPanFormatEnum];
+export type NetworkBulkFeedCreateCommonPanFormatEnum = typeof NetworkBulkFeedCreateCommonPanFormatEnum[keyof typeof NetworkBulkFeedCreateCommonPanFormatEnum] | (string & {});
 
 
 /**
@@ -164,7 +164,7 @@ export function NetworkBulkFeedCreateCommonFromJSONTyped(json: any, ignoreDiscri
         'subaccountId': json['subaccountId'],
         'networkBulkEnrollmentId': json['networkBulkEnrollmentId'] == null ? undefined : json['networkBulkEnrollmentId'],
         'expectedCardCount': json['expectedCardCount'] == null ? undefined : json['expectedCardCount'],
-        'transactionStartDate': json['transactionStartDate'] == null ? undefined : (new Date(json['transactionStartDate'])),
+        'transactionStartDate': json['transactionStartDate'] == null ? undefined : json['transactionStartDate'],
         'cardCount': json['cardCount'] == null ? undefined : json['cardCount'],
         'newCards': json['newCards'] == null ? undefined : json['newCards'],
         'panFormat': json['panFormat'] == null ? undefined : json['panFormat'],
@@ -186,7 +186,7 @@ export function NetworkBulkFeedCreateCommonToJSONTyped(value?: NetworkBulkFeedCr
         'subaccountId': value['subaccountId'],
         'networkBulkEnrollmentId': value['networkBulkEnrollmentId'],
         'expectedCardCount': value['expectedCardCount'],
-        'transactionStartDate': value['transactionStartDate'] == null ? value['transactionStartDate'] : value['transactionStartDate'].toISOString().substring(0,10),
+        'transactionStartDate': value['transactionStartDate'],
         'cardCount': value['cardCount'],
         'newCards': value['newCards'],
         'panFormat': value['panFormat'],

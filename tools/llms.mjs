@@ -16,8 +16,10 @@
 // It fails when a link in llms.txt, a guide page or a reference page points at a page or file
 // that does not exist, or when the guides, modules or classes come out empty (a changed README or
 // plugin layout).
-// It fails when a part is over the limit (naming the part and its size).
+// It fails when a part is over the limit (naming the part and its size), or llms.txt is: when the
+// Optional list would make it so, the list moves into llms-index-<N>.txt files that llms.txt links.
 //   LLMS_PART_LIMIT the most bytes one llms-full part may hold (default 102400)
+//   LLMS_INDEX_LIMIT the most bytes llms.txt and each llms-index file may hold (default 102400)
 //   LLMS_BASE_URL   where the site is served (default https://fidellimited.github.io/astrada-typescript/)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, normalize } from 'node:path';
@@ -352,7 +354,41 @@ if (optionalAt === -1) {
   process.exit(1);
 }
 llms.splice(optionalAt, 0, '## Full text in parts', '', 'The same pages as plain text, split by area so that each part fits a model context:', '', ...parts.map(partLink), '');
+// llms.txt itself must fit a model context too. When the one-link-per-page Optional list makes it
+// bigger than the limit, the list moves into llms-index-<N>.txt files (each under the limit) and
+// llms.txt links those instead. The build fails if llms.txt is still over the limit.
+const indexLimit = Number(process.env.LLMS_INDEX_LIMIT ?? 102400);
+const indexRoom = indexLimit - 200;
+const indexes = [];
+if (Buffer.byteLength(llms.join('\n')) > indexLimit) {
+  const listStart = llms.indexOf('## Optional') + 4;
+  const entries = llms.slice(listStart).filter((line) => line.startsWith('- ['));
+  let current = [];
+  let size = 0;
+  const flush = () => {
+    if (!current.length) return;
+    const name = `llms-index-${indexes.length + 1}.txt`;
+    indexes.push({ name, count: current.length, text: [`# ${pkg.name}: reference pages, part ${indexes.length + 1}`, '', ...current, ''].join('\n') });
+    current = [];
+    size = 0;
+  };
+  for (const entry of entries) {
+    const bytes = Buffer.byteLength(entry) + 1;
+    if (size + bytes > indexRoom) flush();
+    current.push(entry);
+    size += bytes;
+  }
+  flush();
+  llms.splice(listStart, llms.length - listStart,
+    ...indexes.map((index) => `- [${index.name}](${base}${index.name}): ${index.count} reference pages (models, request arguments, functions and types), one link each`), '');
+}
+const llmsBytes = Buffer.byteLength(llms.join('\n'));
+if (llmsBytes > indexLimit) {
+  console.error(`llms: llms.txt is ${llmsBytes} bytes, over the ${indexLimit} byte limit`);
+  process.exit(1);
+}
 writeFileSync(join(site, 'llms.txt'), llms.join('\n'));
+for (const index of indexes) writeFileSync(join(site, index.name), index.text);
 for (const part of parts) writeFileSync(join(site, part.name), part.text);
 writeFileSync(join(site, 'llms-full.txt'), [
   `# ${pkg.name}: full text`,
@@ -362,5 +398,7 @@ writeFileSync(join(site, 'llms-full.txt'), [
   ...parts.map(partLink),
   '',
 ].join('\n'));
+if (indexes.length) console.log(`llms: the Optional list is in ${indexes.length} index files (llms.txt would be over the limit)`);
+console.log(`llms: llms.txt ${llmsBytes} bytes`);
 console.log(`llms: ${guides.length} guide pages, ${modules.length} modules, ${classes.length} classes, ${others.length} other reference pages; ${pages.length} links checked; ${parts.length} full-text parts`);
 for (const part of parts) console.log(`llms:   ${part.name} ${part.bytes} bytes`);

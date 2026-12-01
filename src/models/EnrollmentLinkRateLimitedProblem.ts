@@ -46,7 +46,7 @@ export interface EnrollmentLinkRateLimitedProblem {
 export const EnrollmentLinkRateLimitedProblemTitleEnum = {
     TooManyRequests: 'Too Many Requests'
 } as const;
-export type EnrollmentLinkRateLimitedProblemTitleEnum = typeof EnrollmentLinkRateLimitedProblemTitleEnum[keyof typeof EnrollmentLinkRateLimitedProblemTitleEnum];
+export type EnrollmentLinkRateLimitedProblemTitleEnum = typeof EnrollmentLinkRateLimitedProblemTitleEnum[keyof typeof EnrollmentLinkRateLimitedProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -54,7 +54,7 @@ export type EnrollmentLinkRateLimitedProblemTitleEnum = typeof EnrollmentLinkRat
 export const EnrollmentLinkRateLimitedProblemCodeEnum = {
     RateLimited: 'RATE_LIMITED'
 } as const;
-export type EnrollmentLinkRateLimitedProblemCodeEnum = typeof EnrollmentLinkRateLimitedProblemCodeEnum[keyof typeof EnrollmentLinkRateLimitedProblemCodeEnum];
+export type EnrollmentLinkRateLimitedProblemCodeEnum = typeof EnrollmentLinkRateLimitedProblemCodeEnum[keyof typeof EnrollmentLinkRateLimitedProblemCodeEnum] | (string & {});
 
 
 /**

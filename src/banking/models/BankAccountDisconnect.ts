@@ -47,7 +47,7 @@ export interface BankAccountDisconnect {
 export const BankAccountDisconnectStateEnum = {
     Disconnected: 'disconnected'
 } as const;
-export type BankAccountDisconnectStateEnum = typeof BankAccountDisconnectStateEnum[keyof typeof BankAccountDisconnectStateEnum];
+export type BankAccountDisconnectStateEnum = typeof BankAccountDisconnectStateEnum[keyof typeof BankAccountDisconnectStateEnum] | (string & {});
 
 
 /**

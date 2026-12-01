@@ -5,13 +5,13 @@
 
 ### `startDate`
 
-`Date`, optional
+`string`, optional
 
 Start of the range in YYYY-MM-DD format. Defaults to 90 days before `endDate`.
 
 ### `endDate`
 
-`Date`, optional
+`string`, optional
 
 End of the range in YYYY-MM-DD format. Defaults to today.
 

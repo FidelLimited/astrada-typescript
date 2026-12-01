@@ -46,7 +46,7 @@ export const BankLinkSyncParamsWebhooksEnum = {
     BanktransactionCreated: 'banktransaction.created',
     TransactionMatchCreated: 'transaction.match.created'
 } as const;
-export type BankLinkSyncParamsWebhooksEnum = typeof BankLinkSyncParamsWebhooksEnum[keyof typeof BankLinkSyncParamsWebhooksEnum];
+export type BankLinkSyncParamsWebhooksEnum = typeof BankLinkSyncParamsWebhooksEnum[keyof typeof BankLinkSyncParamsWebhooksEnum] | (string & {});
 
 
 /**

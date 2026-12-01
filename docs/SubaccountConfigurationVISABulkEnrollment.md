@@ -9,7 +9,7 @@
 
 List of countries supported for Visa bulk enrollment
 
-One of: `USA`, `CAN`, `IRL`, `DEU`, `CZE`, `SWE`, `NLD`, `GBR`, `SVN`, `LUX`, `POL`, `SVK`, `HUN`, `ITA`, `ROU`, `FIN`, `MLT`, `AUT`, `FRA`, `ESP`, `NOR`, `CHE`, `AUS`, `NZL`, `PRT`, `BEL`, `SGP`. A value the SDK does not know yet is passed through as a plain string.
+One of: `USA`, `CAN`, `IRL`, `DEU`, `CZE`, `SWE`, `NLD`, `GBR`, `SVN`, `LUX`, `POL`, `SVK`, `HUN`, `ITA`, `ROU`, `FIN`, `DNK`, `MLT`, `AUT`, `FRA`, `ESP`, `NOR`, `CHE`, `AUS`, `NZL`, `PRT`, `BEL`, `SGP`. A value the SDK does not know yet is passed through as a plain string.
 
 ### `blockedCardTypes`
 

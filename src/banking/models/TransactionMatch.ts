@@ -88,7 +88,7 @@ export interface TransactionMatch {
      * The confidence level of the match.
      * - `HIGH`: Score >= 0.70
      * - `MEDIUM`: Score >= 0.50
-     * - `LOW`: Score >= 0.20
+     * - `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.
      * 
      * @type {string}
      * @memberof TransactionMatch
@@ -135,7 +135,7 @@ export const TransactionMatchConfidenceEnum = {
     Medium: 'MEDIUM',
     Low: 'LOW'
 } as const;
-export type TransactionMatchConfidenceEnum = typeof TransactionMatchConfidenceEnum[keyof typeof TransactionMatchConfidenceEnum];
+export type TransactionMatchConfidenceEnum = typeof TransactionMatchConfidenceEnum[keyof typeof TransactionMatchConfidenceEnum] | (string & {});
 
 
 /**

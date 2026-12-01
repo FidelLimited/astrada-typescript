@@ -182,7 +182,7 @@ export const NetworkBulkEnrollmentNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkEnrollmentNetworkEnum = typeof NetworkBulkEnrollmentNetworkEnum[keyof typeof NetworkBulkEnrollmentNetworkEnum];
+export type NetworkBulkEnrollmentNetworkEnum = typeof NetworkBulkEnrollmentNetworkEnum[keyof typeof NetworkBulkEnrollmentNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -195,7 +195,7 @@ export const NetworkBulkEnrollmentCardCountBandEnum = {
     BAND_5001_25000: '5001-25000',
     BAND_25000_PLUS: '25000+'
 } as const;
-export type NetworkBulkEnrollmentCardCountBandEnum = typeof NetworkBulkEnrollmentCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCardCountBandEnum];
+export type NetworkBulkEnrollmentCardCountBandEnum = typeof NetworkBulkEnrollmentCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCardCountBandEnum] | (string & {});
 
 /**
  * @export
@@ -204,7 +204,7 @@ export const NetworkBulkEnrollmentOutreachEnum = {
     Astrada: 'astrada',
     Self: 'self'
 } as const;
-export type NetworkBulkEnrollmentOutreachEnum = typeof NetworkBulkEnrollmentOutreachEnum[keyof typeof NetworkBulkEnrollmentOutreachEnum];
+export type NetworkBulkEnrollmentOutreachEnum = typeof NetworkBulkEnrollmentOutreachEnum[keyof typeof NetworkBulkEnrollmentOutreachEnum] | (string & {});
 
 /**
  * @export
@@ -214,7 +214,7 @@ export const NetworkBulkEnrollmentStateEnum = {
     FeedCreated: 'feed-created',
     Cancelled: 'cancelled'
 } as const;
-export type NetworkBulkEnrollmentStateEnum = typeof NetworkBulkEnrollmentStateEnum[keyof typeof NetworkBulkEnrollmentStateEnum];
+export type NetworkBulkEnrollmentStateEnum = typeof NetworkBulkEnrollmentStateEnum[keyof typeof NetworkBulkEnrollmentStateEnum] | (string & {});
 
 
 /**
@@ -256,16 +256,16 @@ export function NetworkBulkEnrollmentFromJSONTyped(json: any, ignoreDiscriminato
         'subaccountId': json['subaccountId'],
         'network': json['network'],
         'bin': json['bin'],
-        'binInfo': NetworkBulkEnrollmentBinInfoFromJSON(json['binInfo']),
+        'binInfo': json['binInfo'] == null ? null : NetworkBulkEnrollmentBinInfoFromJSON(json['binInfo']),
         'company': NetworkBulkEnrollmentCompanyFromJSON(json['company']),
         'cardAdmin': NetworkBulkEnrollmentCardAdminFromJSON(json['cardAdmin']),
-        'bankContact': NetworkBulkBankContactFromJSON(json['bankContact']),
-        'cardCountBand': json['cardCountBand'],
+        'bankContact': json['bankContact'] == null ? null : NetworkBulkBankContactFromJSON(json['bankContact']),
+        'cardCountBand': json['cardCountBand'] == null ? null : json['cardCountBand'],
         'outreach': json['outreach'],
         'consent': NetworkBulkEnrollmentConsentFromJSON(json['consent']),
         'state': json['state'],
-        'networkBulkFeedId': json['networkBulkFeedId'],
-        'customerReferenceId': json['customerReferenceId'],
+        'networkBulkFeedId': json['networkBulkFeedId'] == null ? null : json['networkBulkFeedId'],
+        'customerReferenceId': json['customerReferenceId'] == null ? null : json['customerReferenceId'],
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };

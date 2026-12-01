@@ -66,10 +66,10 @@ export function TransactionAcceptorFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'city': json['city'],
-        'country': json['country'],
-        'mcc': json['mcc'],
-        'state': json['state'],
+        'city': json['city'] == null ? null : json['city'],
+        'country': json['country'] == null ? null : json['country'],
+        'mcc': json['mcc'] == null ? null : json['mcc'],
+        'state': json['state'] == null ? null : json['state'],
     };
 }
 

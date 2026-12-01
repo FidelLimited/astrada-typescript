@@ -91,8 +91,8 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
     {
       "type": "Amount",
       "score": 1,
-      "cardValue": "42.50",
-      "bankValue": "42.50",
+      "cardValue": 42.5,
+      "bankValue": 42.5,
       "diff": 0,
       "message": "Exact amount match ($42.50)"
     },
@@ -126,6 +126,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **200** | Successful operation |
+| **400** | The request was refused. `message`, and `code` where present, say why. |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token does not hold the `banking:read` scope this route needs. |
 | **404** | The resource was not found for this account. |
@@ -188,8 +189,8 @@ console.log(result);
 - **bankTransactionId** (`string`, optional): Filter by bank transaction identifier
 - **cardTransactionId** (`string`, optional): Filter by card transaction identifier
 - **minConfidence** (`'HIGH' | 'MEDIUM' | 'LOW'`, optional): Filter transaction matches by minimum confidence level. Defaults to `MEDIUM`, which returns HIGH and MEDIUM matches. One of: `HIGH`, `MEDIUM`, `LOW`.
-- **startDate** (`Date`, optional): Filter results from this date (inclusive), in YYYY-MM-DD format
-- **endDate** (`Date`, optional): Filter results up to this date (inclusive), in YYYY-MM-DD format
+- **startDate** (`string`, optional): Filter results from this date (inclusive), in YYYY-MM-DD format
+- **endDate** (`string`, optional): Filter results up to this date (inclusive), in YYYY-MM-DD format
 - **limit** (`number`, optional): Maximum number of items to return
 - **cursor** (`string`, optional): The cursor to use for pagination. Identifies your place on the list
 
@@ -238,8 +239,8 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
         {
           "type": "Amount",
           "score": 1,
-          "cardValue": "42.50",
-          "bankValue": "42.50",
+          "cardValue": 42.5,
+          "bankValue": 42.5,
           "diff": 0,
           "message": "Exact amount match ($42.50)"
         },
@@ -278,6 +279,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **200** | Successful operation |
+| **400** | The request was refused. `message`, and `code` where present, say why. |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token does not hold the `banking:read` scope this route needs. |
 | **500** | The service failed while handling the request. |

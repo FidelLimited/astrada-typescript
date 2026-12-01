@@ -46,7 +46,7 @@ The identifier of the transaction match, if this bank transaction has been match
 
 ### `date`
 
-`Date`, required
+`string`, required
 
 The date the transaction was posted, in YYYY-MM-DD format.
 

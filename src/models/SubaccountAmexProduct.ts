@@ -66,8 +66,8 @@ export function SubaccountAmexProductFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'clearing': json['clearing'] == null ? undefined : SubaccountAmexProductClearingFromJSON(json['clearing']),
-        'realTimeAuth': json['realTimeAuth'] == null ? undefined : SubaccountAmexProductRealTimeAuthFromJSON(json['realTimeAuth']),
+        'clearing': json['clearing'] === undefined ? undefined : json['clearing'] === null ? null : SubaccountAmexProductClearingFromJSON(json['clearing']),
+        'realTimeAuth': json['realTimeAuth'] === undefined ? undefined : json['realTimeAuth'] === null ? null : SubaccountAmexProductRealTimeAuthFromJSON(json['realTimeAuth']),
     };
 }
 

@@ -137,7 +137,7 @@ export const NetworkBulkConfirmationNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
-export type NetworkBulkConfirmationNetworkEnum = typeof NetworkBulkConfirmationNetworkEnum[keyof typeof NetworkBulkConfirmationNetworkEnum];
+export type NetworkBulkConfirmationNetworkEnum = typeof NetworkBulkConfirmationNetworkEnum[keyof typeof NetworkBulkConfirmationNetworkEnum] | (string & {});
 
 /**
  * @export
@@ -150,7 +150,7 @@ export const NetworkBulkConfirmationGradeEnum = {
     None: 'none',
     Unchecked: 'unchecked'
 } as const;
-export type NetworkBulkConfirmationGradeEnum = typeof NetworkBulkConfirmationGradeEnum[keyof typeof NetworkBulkConfirmationGradeEnum];
+export type NetworkBulkConfirmationGradeEnum = typeof NetworkBulkConfirmationGradeEnum[keyof typeof NetworkBulkConfirmationGradeEnum] | (string & {});
 
 /**
  * @export
@@ -158,7 +158,7 @@ export type NetworkBulkConfirmationGradeEnum = typeof NetworkBulkConfirmationGra
 export const NetworkBulkConfirmationStateEnum = {
     Requested: 'requested'
 } as const;
-export type NetworkBulkConfirmationStateEnum = typeof NetworkBulkConfirmationStateEnum[keyof typeof NetworkBulkConfirmationStateEnum];
+export type NetworkBulkConfirmationStateEnum = typeof NetworkBulkConfirmationStateEnum[keyof typeof NetworkBulkConfirmationStateEnum] | (string & {});
 
 
 /**
@@ -197,12 +197,12 @@ export function NetworkBulkConfirmationFromJSONTyped(json: any, ignoreDiscrimina
         'network': json['network'],
         'bin': json['bin'],
         'grade': json['grade'],
-        'binInfo': NetworkBulkConfirmationBinInfoFromJSON(json['binInfo']),
+        'binInfo': json['binInfo'] == null ? null : NetworkBulkConfirmationBinInfoFromJSON(json['binInfo']),
         'company': NetworkBulkConfirmationCompanyFromJSON(json['company']),
         'cardAdmin': NetworkBulkConfirmationCardAdminFromJSON(json['cardAdmin']),
-        'bankContact': NetworkBulkBankContactFromJSON(json['bankContact']),
+        'bankContact': json['bankContact'] == null ? null : NetworkBulkBankContactFromJSON(json['bankContact']),
         'state': json['state'],
-        'customerReferenceId': json['customerReferenceId'],
+        'customerReferenceId': json['customerReferenceId'] == null ? null : json['customerReferenceId'],
         'createdAt': (new Date(json['createdAt'])),
     };
 }

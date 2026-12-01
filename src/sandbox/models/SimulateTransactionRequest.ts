@@ -52,8 +52,10 @@ export interface SimulateTransactionRequest {
      */
     type: SimulateTransactionRequestTypeEnum;
     /**
-     * Transaction amount in minor units of `currency` (for example `4500` for
-     * 45.00 USD). Defaults to `4500`.
+     * Transaction amount in minor units of `currency`, by its ISO 4217
+     * exponent (for example `4500` for 45.00 USD, `450` for 450 JPY).
+     * Defaults to `4500`. Amounts you read back are decimals in the main unit
+     * (`4500` USD reads back as `45.00`).
      * 
      * @type {number}
      * @memberof SimulateTransactionRequest
@@ -101,7 +103,7 @@ export const SimulateTransactionRequestTypeEnum = {
     Authorization: 'authorization',
     Settlement: 'settlement'
 } as const;
-export type SimulateTransactionRequestTypeEnum = typeof SimulateTransactionRequestTypeEnum[keyof typeof SimulateTransactionRequestTypeEnum];
+export type SimulateTransactionRequestTypeEnum = typeof SimulateTransactionRequestTypeEnum[keyof typeof SimulateTransactionRequestTypeEnum] | (string & {});
 
 /**
  * @export
@@ -111,7 +113,7 @@ export const SimulateTransactionRequestNetworkEnum = {
     Mastercard: 'MASTERCARD',
     Amex: 'AMEX'
 } as const;
-export type SimulateTransactionRequestNetworkEnum = typeof SimulateTransactionRequestNetworkEnum[keyof typeof SimulateTransactionRequestNetworkEnum];
+export type SimulateTransactionRequestNetworkEnum = typeof SimulateTransactionRequestNetworkEnum[keyof typeof SimulateTransactionRequestNetworkEnum] | (string & {});
 
 
 /**

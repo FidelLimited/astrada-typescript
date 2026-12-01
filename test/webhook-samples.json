@@ -1,0 +1,705 @@
+[
+  {
+    "event": "transactionmessage.created",
+    "note": "Amex reconciliation — `traceId`",
+    "abridged": true,
+    "line": 61,
+    "body": {
+      "_links": {
+        "self": {
+          "href": "/transaction-messages/9c1f4b8e-2d63-4a17-b5c0-7e83a2f6d411"
+        }
+      },
+      "accountId": "a49fdf13-62ce-4704-80bf-82f317cc215e",
+      "approvalCode": null,
+      "cardId": "bf4d1e23-0f5a-42a7-81f2-bc66f392a98c",
+      "id": "9c1f4b8e-2d63-4a17-b5c0-7e83a2f6d411",
+      "messageType": "AUTH_REQU",
+      "network": "AMEX",
+      "result": "APPROVED",
+      "subaccountId": "cb4d801e-a10a-4f42-b9de-1c51685ffd8a",
+      "traceId": "000123456789",
+      "transactionAmount": 42.5,
+      "transactionCurrency": "USD"
+    }
+  },
+  {
+    "event": "transaction.created",
+    "line": 86,
+    "body": {
+      "_embedded": {
+        "messages": [
+          {
+            "_links": {
+              "self": {
+                "href": "/transaction-messages/f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4"
+              }
+            },
+            "approvalCode": "537254",
+            "bankData": null,
+            "cardholderBillingAmount": 0.81,
+            "cardholderBillingCurrency": "GBP",
+            "dateTime": "2024-04-25T23:59:59",
+            "id": "f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4",
+            "messageType": "FINL_ADVC",
+            "network": "MASTERCARD",
+            "result": "APPROVED",
+            "superseded": false,
+            "traceId": null,
+            "transactionAmount": 1,
+            "transactionCurrency": "USD",
+            "transactionReference": "IWVQ22_2024-04-24"
+          }
+        ]
+      },
+      "_links": {
+        "self": {
+          "href": "/transactions/884820d4-1b11-4dfd-ab83-988f754712da"
+        },
+        "subaccount": {
+          "href": "/subaccounts/c6d5e036-361e-4773-a514-b9496cf2d2b5"
+        },
+        "card": {
+          "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562"
+        },
+        "messages": [
+          {
+            "href": "/transaction-messages/f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4"
+          }
+        ]
+      },
+      "acceptor": {
+        "city": "LONDON",
+        "country": "GBR",
+        "mcc": "5734",
+        "state": "LND"
+      },
+      "cardId": "4d1ff59f-4286-4209-9662-92e174193562",
+      "cardholderBillingCurrency": "GBP",
+      "cardholderBillingHoldAmount": 0,
+      "cardholderBillingSettledAmount": 0.81,
+      "createdAt": "2024-05-01T06:41:43.810Z",
+      "descriptor": "Uber",
+      "id": "884820d4-1b11-4dfd-ab83-988f754712da",
+      "network": "MASTERCARD",
+      "status": "SETTLED",
+      "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+      "supersededMessageIds": [],
+      "transactionCurrency": "USD",
+      "transactionHoldAmount": 0,
+      "transactionOccurrenceDate": "2024-04-25",
+      "transactionSettledAmount": 1,
+      "transactionType": "DEBIT_01",
+      "updatedAt": "2024-05-02T08:41:43.810Z"
+    }
+  },
+  {
+    "event": "transaction.updated",
+    "line": 161,
+    "body": {
+      "_embedded": {
+        "messages": [
+          {
+            "_links": {
+              "self": {
+                "href": "/transaction-messages/f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4"
+              }
+            },
+            "approvalCode": "537254",
+            "bankData": null,
+            "cardholderBillingAmount": 0.81,
+            "cardholderBillingCurrency": "GBP",
+            "dateTime": "2024-04-24T13:39:45",
+            "id": "f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4",
+            "messageType": "AUTH_REQU",
+            "network": "MASTERCARD",
+            "result": "APPROVED",
+            "superseded": false,
+            "traceId": null,
+            "transactionAmount": 1,
+            "transactionCurrency": "USD",
+            "transactionReference": "IWVQ22_2024-04-24"
+          },
+          {
+            "_links": {
+              "self": {
+                "href": "/transaction-messages/934f8701-53e3-4a2b-a000-6bb52195d2ea"
+              }
+            },
+            "approvalCode": "537254",
+            "bankData": null,
+            "cardholderBillingAmount": 0.81,
+            "cardholderBillingCurrency": "GBP",
+            "dateTime": "2024-04-25T23:59:59",
+            "id": "934f8701-53e3-4a2b-a000-6bb52195d2ea",
+            "messageType": "FINL_ADVC",
+            "network": "MASTERCARD",
+            "result": "APPROVED",
+            "superseded": false,
+            "traceId": null,
+            "transactionAmount": 1,
+            "transactionCurrency": "USD",
+            "transactionReference": "IWVQ22_2024-04-24"
+          }
+        ]
+      },
+      "_links": {
+        "self": {
+          "href": "/transactions/884820d4-1b11-4dfd-ab83-988f754712da"
+        },
+        "subaccount": {
+          "href": "/subaccounts/c6d5e036-361e-4773-a514-b9496cf2d2b5"
+        },
+        "card": {
+          "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562"
+        },
+        "messages": [
+          {
+            "href": "/transaction-messages/f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4"
+          },
+          {
+            "href": "/transaction-messages/934f8701-53e3-4a2b-a000-6bb52195d2ea"
+          }
+        ]
+      },
+      "acceptor": {
+        "city": "LONDON",
+        "country": "GBR",
+        "mcc": "5734",
+        "state": "LND"
+      },
+      "cardId": "4d1ff59f-4286-4209-9662-92e174193562",
+      "cardholderBillingCurrency": "GBP",
+      "cardholderBillingHoldAmount": 0,
+      "cardholderBillingSettledAmount": 0.81,
+      "createdAt": "2024-05-01T06:41:43.810Z",
+      "descriptor": "Uber",
+      "id": "884820d4-1b11-4dfd-ab83-988f754712da",
+      "network": "MASTERCARD",
+      "status": "SETTLED",
+      "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+      "supersededMessageIds": [],
+      "transactionCurrency": "USD",
+      "transactionHoldAmount": 0,
+      "transactionOccurrenceDate": "2024-04-25",
+      "transactionSettledAmount": 1,
+      "transactionType": "DEBIT_01",
+      "updatedAt": "2024-05-02T08:41:43.810Z"
+    }
+  },
+  {
+    "event": "transaction.updated",
+    "note": "Card subscription in transaction webhooks: `_embedded.cardSubscription`",
+    "abridged": true,
+    "line": 274,
+    "body": {
+      "_embedded": {
+        "messages": [
+          {
+            "...": "as in the transaction.updated sample above"
+          }
+        ],
+        "cardSubscription": {
+          "_links": {
+            "self": {
+              "href": "/card-subscriptions/75ea3c99-6bf5-4b16-8f68-0cdc43d75806"
+            },
+            "card": {
+              "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562"
+            },
+            "networkBulkFeed": {
+              "href": "/network-bulk-feeds/2fd4d402-b759-479c-87a6-58d85e345356"
+            }
+          },
+          "id": "75ea3c99-6bf5-4b16-8f68-0cdc43d75806",
+          "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+          "cardId": "4d1ff59f-4286-4209-9662-92e174193562",
+          "customerReferenceId": null,
+          "networkBulkFeedId": "2fd4d402-b759-479c-87a6-58d85e345356",
+          "bankAccountId": null,
+          "enrollmentType": "network-bulk",
+          "state": "active",
+          "effectiveDate": "2024-04-01T00:00:00Z",
+          "expirationDate": "2027-04-01T00:00:00Z",
+          "createdAt": "2024-03-31T14:45:00Z",
+          "updatedAt": "2024-03-31T14:45:00Z"
+        }
+      }
+    }
+  },
+  {
+    "event": "transaction.updated",
+    "note": "Card and cardholder in transaction webhooks: `_embedded.card` and `_embedded.cardholder`",
+    "abridged": true,
+    "line": 336,
+    "body": {
+      "_embedded": {
+        "messages": [
+          {
+            "...": "as in the transaction.updated sample above"
+          }
+        ],
+        "cardSubscription": {
+          "...": "as in the card subscription sample above"
+        },
+        "card": {
+          "_links": {
+            "self": {
+              "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562"
+            },
+            "cardholder": {
+              "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562/cardholder"
+            }
+          },
+          "id": "4d1ff59f-4286-4209-9662-92e174193562",
+          "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+          "expiryMonth": 11,
+          "expiryYear": 2028,
+          "network": "mastercard",
+          "country": "GBR",
+          "first6digits": "434343",
+          "last4digits": "4343",
+          "createdAt": "2024-03-31T14:40:00Z",
+          "updatedAt": "2024-03-31T14:40:00Z"
+        },
+        "cardholder": {
+          "_links": {
+            "self": {
+              "href": "/cards/4d1ff59f-4286-4209-9662-92e174193562/cardholder"
+            }
+          },
+          "firstName": "John",
+          "lastName": "Doe",
+          "email": "john.doe@example.com",
+          "postalCode": "SW1A 1AA",
+          "corporate": {
+            "id": "ABC123456789",
+            "employeeId": "bb1afe4eb840",
+            "alternativeEmployeeId": "ALT-EMP-12345",
+            "legalEntity": {
+              "id": "FR01",
+              "name": "Example Company France SAS"
+            }
+          },
+          "createdAt": "2024-03-31T14:45:00Z",
+          "updatedAt": "2024-03-31T14:45:00Z"
+        }
+      }
+    }
+  },
+  {
+    "event": "transaction.updated",
+    "note": "Superseded messages: reconciling the message list against settled amounts",
+    "title": "Transaction (abridged)",
+    "abridged": true,
+    "line": 396,
+    "body": {
+      "id": "884820d4-1b11-4dfd-ab83-988f754712da",
+      "transactionSettledAmount": -9.16,
+      "supersededMessageIds": [
+        "934f8701-53e3-4a2b-a000-6bb52195d2ea"
+      ],
+      "_links": {
+        "messages": [
+          {
+            "href": "/transaction-messages/f4b24a0a-6a37-4ce3-8845-ddf0b604a9b4"
+          },
+          {
+            "href": "/transaction-messages/934f8701-53e3-4a2b-a000-6bb52195d2ea"
+          },
+          {
+            "href": "/transaction-messages/1c9e2a77-0d41-4b02-9a35-5f8fd21f406b"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "event": "banklink.completed",
+    "line": 462,
+    "body": {
+      "bankLinkId": "enrollment_amex_7f2c",
+      "bankAccounts": [
+        {
+          "id": "059d5e6a-cfb1-46e6-ab84-6586582b6b58",
+          "name": "Platinum Card",
+          "mask": "1005",
+          "type": "credit",
+          "cardIds": [
+            "9e107d9d-372b-4d1a-9f4a-654321abcdef"
+          ],
+          "cards": [
+            {
+              "id": "9e107d9d-372b-4d1a-9f4a-654321abcdef",
+              "subscriptionId": "1b671a64-40d5-491e-99b0-da01ff1f3341",
+              "last4digits": "1005",
+              "network": "amex",
+              "enrollmentType": "bank-feed"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "event": "bankaccount.state_changed",
+    "line": 490,
+    "body": {
+      "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
+      "state": "auth_required",
+      "previousState": "active",
+      "reason": "consent_expiring",
+      "expiresAt": "2026-07-09T00:00:00.000Z"
+    }
+  },
+  {
+    "event": "banktransaction.created",
+    "line": 504,
+    "body": {
+      "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
+      "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
+      "bankAccountName": "Checking",
+      "date": "2025-10-15",
+      "amount": 42.5,
+      "currency": "USD",
+      "description": "UBER TRIP",
+      "merchantName": "Uber",
+      "category": "Travel",
+      "pending": false,
+      "transactionType": "debit"
+    }
+  },
+  {
+    "event": "banktransaction.deleted",
+    "line": 524,
+    "body": {
+      "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
+      "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
+      "deletedAt": "2026-07-11T04:52:10.000Z",
+      "reason": "provider_removed"
+    }
+  },
+  {
+    "event": "transaction.match.created",
+    "line": 547,
+    "body": {
+      "matchId": "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      "confidence": "HIGH",
+      "score": 0.88,
+      "cardTransaction": {
+        "id": "9c8b7a6d-5e4f-3c2b-1a0d-9e8f7c6b5a4d",
+        "cardId": "5dec2c49-0aa5-4683-a317-427eb5d115f3",
+        "date": "2025-10-15",
+        "amount": 42.5,
+        "currency": "USD",
+        "descriptor": "UBER   *TRIP",
+        "source": "Card"
+      },
+      "reasons": [
+        {
+          "type": "Amount",
+          "score": 1,
+          "cardValue": 42.5,
+          "bankValue": 42.5,
+          "diff": 0,
+          "message": "Exact match"
+        },
+        {
+          "type": "Date",
+          "score": 1,
+          "cardValue": "2025-10-15",
+          "bankValue": "2025-10-15",
+          "diff": 0,
+          "message": "Exact match"
+        },
+        {
+          "type": "Merchant",
+          "score": 0.88,
+          "cardValue": "UBER   *TRIP",
+          "bankValue": "Uber",
+          "diff": 12,
+          "message": "88% similarity"
+        }
+      ],
+      "matches": [
+        {
+          "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
+          "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
+          "bankAccountName": "Checking",
+          "date": "2025-10-15",
+          "amount": 42.5,
+          "currency": "USD",
+          "source": "Plaid",
+          "description": "UBER TRIP"
+        }
+      ]
+    }
+  },
+  {
+    "event": "transaction.match.deleted",
+    "line": 606,
+    "body": {
+      "matchId": "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      "bankTransactionId": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
+      "cardTransactionId": "9c8b7a6d-5e4f-3c2b-1a0d-9e8f7c6b5a4d",
+      "reason": "rematch_superseded"
+    }
+  },
+  {
+    "event": "cardsubscription.created",
+    "line": 623,
+    "body": {
+      "_links": {
+        "card": {
+          "href": "/cards/94b9b0ce-5775-470d-855e-0c0d0e72b0ea"
+        },
+        "self": {
+          "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
+        }
+      },
+      "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
+      "createdAt": "2024-09-02T09:42:39.678Z",
+      "customerReferenceId": null,
+      "effectiveDate": "2024-09-02T09:42:39.677Z",
+      "enrollmentType": "cardholder-single",
+      "expirationDate": "2025-09-02T09:42:43.270Z",
+      "id": "aadf6c89-0356-4d94-8fa8-b5465077a0fb",
+      "networkBulkFeedId": null,
+      "state": "reqSCA",
+      "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
+      "updatedAt": "2024-09-02T09:42:43.576Z"
+    }
+  },
+  {
+    "event": "cardsubscription.created",
+    "line": 649,
+    "body": {
+      "_links": {
+        "card": {
+          "href": "/cards/94b9b0ce-5775-470d-855e-0c0d0e72b0ea"
+        },
+        "networkBulkFeed": {
+          "href": "/network-bulk-feeds/5ccc9922-e763-4492-b693-b6a922d96049"
+        },
+        "self": {
+          "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
+        }
+      },
+      "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
+      "createdAt": "2024-09-02T09:42:39.678Z",
+      "customerReferenceId": null,
+      "effectiveDate": "2024-09-02T09:42:39.677Z",
+      "enrollmentType": "network-bulk",
+      "expirationDate": "2025-09-02T09:42:43.270Z",
+      "id": "aadf6c89-0356-4d94-8fa8-b5465077a0fb",
+      "networkBulkFeedId": "5ccc9922-e763-4492-b693-b6a922d96049",
+      "state": "active",
+      "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
+      "updatedAt": "2024-09-02T09:42:43.576Z"
+    }
+  },
+  {
+    "event": "cardsubscription.created",
+    "line": 678,
+    "body": {
+      "_links": {
+        "card": {
+          "href": "/cards/9e107d9d-372b-4d1a-9f4a-654321abcdef"
+        },
+        "bankAccount": {
+          "href": "/bank-accounts/059d5e6a-cfb1-46e6-ab84-6586582b6b58"
+        },
+        "self": {
+          "href": "/card-subscriptions/1b671a64-40d5-491e-99b0-da01ff1f3341"
+        }
+      },
+      "cardId": "9e107d9d-372b-4d1a-9f4a-654321abcdef",
+      "createdAt": "2026-07-14T12:00:00.000Z",
+      "customerReferenceId": null,
+      "effectiveDate": "2026-07-14T12:00:00.000Z",
+      "enrollmentType": "bank-feed",
+      "expirationDate": "2099-12-31T23:59:59.999Z",
+      "id": "1b671a64-40d5-491e-99b0-da01ff1f3341",
+      "networkBulkFeedId": null,
+      "bankAccountId": "059d5e6a-cfb1-46e6-ab84-6586582b6b58",
+      "state": "active",
+      "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
+      "updatedAt": "2026-07-14T12:00:00.000Z"
+    }
+  },
+  {
+    "event": "cardsubscription.updated",
+    "line": 729,
+    "body": {
+      "_links": {
+        "card": {
+          "href": "/cards/94b9b0ce-5775-470d-855e-0c0d0e72b0ea"
+        },
+        "self": {
+          "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
+        }
+      },
+      "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
+      "createdAt": "2024-09-02T09:42:39.678Z",
+      "customerReferenceId": null,
+      "effectiveDate": "2024-09-02T09:42:39.677Z",
+      "enrollmentType": "cardholder-single",
+      "expirationDate": "2025-09-02T09:42:43.270Z",
+      "id": "aadf6c89-0356-4d94-8fa8-b5465077a0fb",
+      "networkBulkFeedId": null,
+      "state": "active",
+      "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
+      "updatedAt": "2024-09-02T10:01:44.176Z"
+    }
+  },
+  {
+    "event": "cardsubscription.updated",
+    "line": 757,
+    "body": {
+      "_links": {
+        "card": {
+          "href": "/cards/94b9b0ce-5775-470d-855e-0c0d0e72b0ea"
+        },
+        "networkBulkFeed": {
+          "href": "/network-bulk-feeds/5ccc9922-e763-4492-b693-b6a922d96049"
+        },
+        "self": {
+          "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
+        }
+      },
+      "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
+      "createdAt": "2024-09-02T09:42:39.678Z",
+      "customerReferenceId": null,
+      "effectiveDate": "2024-09-02T09:42:39.677Z",
+      "enrollmentType": "network-bulk",
+      "expirationDate": "2025-09-02T09:42:43.270Z",
+      "id": "aadf6c89-0356-4d94-8fa8-b5465077a0fb",
+      "networkBulkFeedId": "5ccc9922-e763-4492-b693-b6a922d96049",
+      "state": "active",
+      "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
+      "updatedAt": "2024-09-02T10:01:44.176Z"
+    }
+  },
+  {
+    "event": "cardholder.updated",
+    "line": 796,
+    "body": {
+      "accountId": "a49fdf13-62ce-4704-80bf-82f317cc215e",
+      "subaccountId": "cb4d801e-a10a-4f42-b9de-1c51685ffd8a",
+      "cardId": "bf4d1e23-0f5a-42a7-81f2-bc66f392a98c",
+      "corporate": {
+        "id": null,
+        "employeeId": "9516",
+        "alternativeEmployeeId": null,
+        "networkToken": "AXTK-EXAMPLE-NETWORK-TOKEN"
+      },
+      "email": "jane@example.com",
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "postalCode": "94107",
+      "createdAt": "2026-09-01T10:00:00.000Z",
+      "updatedAt": "2026-09-29T08:00:00.000Z",
+      "_links": {
+        "self": {
+          "href": "/cards/bf4d1e23-0f5a-42a7-81f2-bc66f392a98c/cardholder"
+        },
+        "card": {
+          "href": "/cards/bf4d1e23-0f5a-42a7-81f2-bc66f392a98c"
+        }
+      }
+    }
+  },
+  {
+    "event": "networkbulkfeed.statechanged",
+    "line": 829,
+    "body": {
+      "_links": {
+        "self": {
+          "href": "/network-bulk-feeds/884820d4-1b11-4dfd-ab83-988f754712da"
+        }
+      },
+      "createdAt": "2024-05-01T06:41:43.810Z",
+      "id": "884820d4-1b11-4dfd-ab83-988f754712da",
+      "network": "MASTERCARD",
+      "networkReference": "G234621",
+      "newState": "active",
+      "oldState": "submitted",
+      "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+      "updatedAt": "2024-05-02T08:41:43.810Z"
+    }
+  },
+  {
+    "event": "networkbulkfeed.statechanged",
+    "line": 849,
+    "body": {
+      "_links": {
+        "self": {
+          "href": "/network-bulk-feeds/a23bb1e5-2bb9-4472-be8b-a500e21c8a42"
+        }
+      },
+      "createdAt": "2026-04-08T22:54:32.111Z",
+      "errorReason": "A bad request error occurred while requesting starter data: \"789452INVALID: Your Company ID is not a numeric value. Please provide a valid company ID!; No records found for the given inputs. Please provide valid inputs!\"",
+      "id": "a23bb1e5-2bb9-4472-be8b-a500e21c8a42",
+      "network": "VISA",
+      "networkReference": "1_1_9999_789452INVALID",
+      "newState": "failed",
+      "oldState": "submitted",
+      "subaccountId": "2f394ae7-5eef-4dfa-b3c3-0e973ae2ec51",
+      "updatedAt": "2026-04-08T22:54:32.111Z"
+    }
+  },
+  {
+    "event": "networkbulkfeed.statechanged",
+    "line": 870,
+    "body": {
+      "_links": {
+        "self": {
+          "href": "/network-bulk-feeds/884820d4-1b11-4dfd-ab83-988f754712da"
+        }
+      },
+      "createdAt": "2024-05-01T06:41:43.810Z",
+      "id": "884820d4-1b11-4dfd-ab83-988f754712da",
+      "network": "MASTERCARD",
+      "networkReference": "G234621",
+      "newState": "active",
+      "expectedCardCount": 5000,
+      "oldState": "submitted",
+      "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
+      "updatedAt": "2024-05-02T08:41:43.810Z"
+    }
+  },
+  {
+    "event": "enrichment.merchant.created",
+    "line": 891,
+    "body": {
+      "_links": {
+        "message": {
+          "href": "/transaction-messages/884820d4-1b11-4dfd-ab83-988f754712da"
+        },
+        "merchant": {
+          "href": "https://www.amazon.com",
+          "title": "Amazon"
+        },
+        "merchant-logo": {
+          "href": "https://static.v2.spadeapi.com/logos/5f35110e8de74f9cadc6b28bf87dd5b6/light.png",
+          "type": "image/png",
+          "title": "Amazon logo"
+        }
+      },
+      "id": "6fb8303a-3a91-41d1-a56d-5056cc7e84a9",
+      "createdAt": "2025-10-20T17:38:317Z",
+      "merchant": {
+        "name": "Amazon",
+        "category": "Online Marketplace"
+      },
+      "location": {
+        "address": "1234 W 5th Ave Suite 100",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "postalCode": "10001",
+        "phoneNumber": "+18664862360"
+      }
+    }
+  }
+]

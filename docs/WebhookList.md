@@ -25,7 +25,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
     }
   },
   "_embedded": {
-    "webhooks": [
+    "items": [
       {
         "_links": {
           "self": {

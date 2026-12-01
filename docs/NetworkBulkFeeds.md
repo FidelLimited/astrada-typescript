@@ -107,7 +107,7 @@ Only present when the feed was created with this field.
 
 ### `transactionStartDate`
 
-`Date`, optional
+`string`, optional
 
 Transactions posted on or after this calendar date are ingested for this
 feed's deliveries, replacing the default 15-day ingestion window.

@@ -32,7 +32,7 @@ export interface CardSubscriptionUpdateParams {
      * @type {string}
      * @memberof CardSubscriptionUpdateParams
      */
-    state?: CardSubscriptionUpdateParamsStateEnum;
+    state: CardSubscriptionUpdateParamsStateEnum;
     /**
      * Optional reason for the deactivation. Only accepted together with `state: deactivated`;
      * sending it on its own returns `400`. Returned in the `deactivationReason` field of the card subscription.
@@ -50,13 +50,14 @@ export interface CardSubscriptionUpdateParams {
 export const CardSubscriptionUpdateParamsStateEnum = {
     Deactivated: 'deactivated'
 } as const;
-export type CardSubscriptionUpdateParamsStateEnum = typeof CardSubscriptionUpdateParamsStateEnum[keyof typeof CardSubscriptionUpdateParamsStateEnum];
+export type CardSubscriptionUpdateParamsStateEnum = typeof CardSubscriptionUpdateParamsStateEnum[keyof typeof CardSubscriptionUpdateParamsStateEnum] | (string & {});
 
 
 /**
  * Check if a given object implements the CardSubscriptionUpdateParams interface.
  */
 export function instanceOfCardSubscriptionUpdateParams(value: object): value is CardSubscriptionUpdateParams {
+    if (!('state' in value) || value['state'] === undefined) return false;
     return true;
 }
 
@@ -70,7 +71,7 @@ export function CardSubscriptionUpdateParamsFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'state': json['state'] == null ? undefined : json['state'],
+        'state': json['state'],
         'deactivationReason': json['deactivationReason'] == null ? undefined : CardSubscriptionDeactivationReasonFromJSON(json['deactivationReason']),
     };
 }

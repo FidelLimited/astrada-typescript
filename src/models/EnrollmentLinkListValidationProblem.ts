@@ -60,7 +60,7 @@ export interface EnrollmentLinkListValidationProblem {
 export const EnrollmentLinkListValidationProblemTitleEnum = {
     BadRequest: 'Bad Request'
 } as const;
-export type EnrollmentLinkListValidationProblemTitleEnum = typeof EnrollmentLinkListValidationProblemTitleEnum[keyof typeof EnrollmentLinkListValidationProblemTitleEnum];
+export type EnrollmentLinkListValidationProblemTitleEnum = typeof EnrollmentLinkListValidationProblemTitleEnum[keyof typeof EnrollmentLinkListValidationProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -68,7 +68,7 @@ export type EnrollmentLinkListValidationProblemTitleEnum = typeof EnrollmentLink
 export const EnrollmentLinkListValidationProblemCodeEnum = {
     InvalidCursor: 'INVALID_CURSOR'
 } as const;
-export type EnrollmentLinkListValidationProblemCodeEnum = typeof EnrollmentLinkListValidationProblemCodeEnum[keyof typeof EnrollmentLinkListValidationProblemCodeEnum];
+export type EnrollmentLinkListValidationProblemCodeEnum = typeof EnrollmentLinkListValidationProblemCodeEnum[keyof typeof EnrollmentLinkListValidationProblemCodeEnum] | (string & {});
 
 
 /**

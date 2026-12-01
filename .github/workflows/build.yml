@@ -29,8 +29,14 @@ jobs:
       - name: Install and build
         run: npm ci
 
+      # Includes test/smoke-published.test.mjs, which runs the publish workflow's smoke script on this
+      # package packed and installed into an empty folder.
       - name: Test
         run: npm test
 
       - name: Type-check the README and docs snippets
         run: npm run test:snippets
+
+      # The same check with TypeScript 5.0, the oldest version the README says the types support.
+      - name: Type-check the snippets with TypeScript 5.0
+        run: npm run test:snippets:ts50

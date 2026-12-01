@@ -43,7 +43,7 @@ export const NetworkBlockedCardRuleCardTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
-export type NetworkBlockedCardRuleCardTypeEnum = typeof NetworkBlockedCardRuleCardTypeEnum[keyof typeof NetworkBlockedCardRuleCardTypeEnum];
+export type NetworkBlockedCardRuleCardTypeEnum = typeof NetworkBlockedCardRuleCardTypeEnum[keyof typeof NetworkBlockedCardRuleCardTypeEnum] | (string & {});
 
 /**
  * @export
@@ -53,7 +53,7 @@ export const NetworkBlockedCardRuleFundingTypesEnum = {
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
-export type NetworkBlockedCardRuleFundingTypesEnum = typeof NetworkBlockedCardRuleFundingTypesEnum[keyof typeof NetworkBlockedCardRuleFundingTypesEnum];
+export type NetworkBlockedCardRuleFundingTypesEnum = typeof NetworkBlockedCardRuleFundingTypesEnum[keyof typeof NetworkBlockedCardRuleFundingTypesEnum] | (string & {});
 
 
 /**

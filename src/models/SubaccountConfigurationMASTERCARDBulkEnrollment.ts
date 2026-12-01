@@ -66,7 +66,7 @@ export const SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = {
     Nzl: 'NZL',
     Sgp: 'SGP'
 } as const;
-export type SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum];
+export type SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
@@ -74,7 +74,7 @@ export type SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = typeo
 export const SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
-export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum];
+export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
@@ -82,7 +82,7 @@ export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum 
 export const SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
-export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum];
+export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 
 /**

@@ -46,7 +46,7 @@ export interface EnrollmentLinkForbiddenProblem {
 export const EnrollmentLinkForbiddenProblemTitleEnum = {
     Forbidden: 'Forbidden'
 } as const;
-export type EnrollmentLinkForbiddenProblemTitleEnum = typeof EnrollmentLinkForbiddenProblemTitleEnum[keyof typeof EnrollmentLinkForbiddenProblemTitleEnum];
+export type EnrollmentLinkForbiddenProblemTitleEnum = typeof EnrollmentLinkForbiddenProblemTitleEnum[keyof typeof EnrollmentLinkForbiddenProblemTitleEnum] | (string & {});
 
 /**
  * @export
@@ -54,7 +54,7 @@ export type EnrollmentLinkForbiddenProblemTitleEnum = typeof EnrollmentLinkForbi
 export const EnrollmentLinkForbiddenProblemCodeEnum = {
     LinkSessionForbidden: 'LINK_SESSION_FORBIDDEN'
 } as const;
-export type EnrollmentLinkForbiddenProblemCodeEnum = typeof EnrollmentLinkForbiddenProblemCodeEnum[keyof typeof EnrollmentLinkForbiddenProblemCodeEnum];
+export type EnrollmentLinkForbiddenProblemCodeEnum = typeof EnrollmentLinkForbiddenProblemCodeEnum[keyof typeof EnrollmentLinkForbiddenProblemCodeEnum] | (string & {});
 
 
 /**

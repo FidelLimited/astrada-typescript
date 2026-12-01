@@ -35,8 +35,10 @@ One of: `authorization`, `settlement`. A value the SDK does not know yet is pass
 
 `number`, optional
 
-Transaction amount in minor units of `currency` (for example `4500` for
-45.00 USD). Defaults to `4500`.
+Transaction amount in minor units of `currency`, by its ISO 4217
+exponent (for example `4500` for 45.00 USD, `450` for 450 JPY).
+Defaults to `4500`. Amounts you read back are decimals in the main unit
+(`4500` USD reads back as `45.00`).
 
 
 ### `currency`

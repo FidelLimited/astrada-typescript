@@ -46,8 +46,8 @@ export interface ListBankTransactionsRequest {
     subaccountId: string;
     bankAccountId?: string;
     cardId?: string;
-    startDate?: Date;
-    endDate?: Date;
+    startDate?: string;
+    endDate?: string;
     minAmount?: number;
     maxAmount?: number;
     transactionType?: ListBankTransactionsTransactionTypeEnum;
@@ -64,6 +64,9 @@ export interface TriggerBankTransactionWebhooksRequest {
 
 /**
  * 
+ *
+ * @deprecated Since 3.0: use the `Astrada` client (`new Astrada({...})`), whose methods take plain
+ *   arguments and return the API's JSON as sent. This class is removed in a later major version.
  */
 export class BankTransactionsApi extends runtime.BaseAPI {
 

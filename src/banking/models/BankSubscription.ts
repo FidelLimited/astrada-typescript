@@ -150,7 +150,7 @@ export const BankSubscriptionProviderEnum = {
     MastercardUs: 'MASTERCARD_US',
     MastercardEu: 'MASTERCARD_EU'
 } as const;
-export type BankSubscriptionProviderEnum = typeof BankSubscriptionProviderEnum[keyof typeof BankSubscriptionProviderEnum];
+export type BankSubscriptionProviderEnum = typeof BankSubscriptionProviderEnum[keyof typeof BankSubscriptionProviderEnum] | (string & {});
 
 /**
  * @export
@@ -161,7 +161,7 @@ export const BankSubscriptionStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
-export type BankSubscriptionStateEnum = typeof BankSubscriptionStateEnum[keyof typeof BankSubscriptionStateEnum];
+export type BankSubscriptionStateEnum = typeof BankSubscriptionStateEnum[keyof typeof BankSubscriptionStateEnum] | (string & {});
 
 
 /**
@@ -200,12 +200,12 @@ export function BankSubscriptionFromJSONTyped(json: any, ignoreDiscriminator: bo
         'institutionName': json['institutionName'],
         'state': json['state'],
         'webhook': BankSubscriptionWebhookFromJSON(json['webhook']),
-        'syncCursor': json['syncCursor'],
-        'lastSyncedAt': json['lastSyncedAt'] == null ? undefined : (new Date(json['lastSyncedAt'])),
-        'authErrorFirstSeenAt': json['authErrorFirstSeenAt'] == null ? undefined : (new Date(json['authErrorFirstSeenAt'])),
-        'institutionLastCheckedAt': json['institutionLastCheckedAt'] == null ? undefined : (new Date(json['institutionLastCheckedAt'])),
-        'institutionLastFailedAt': json['institutionLastFailedAt'] == null ? undefined : (new Date(json['institutionLastFailedAt'])),
-        'institutionHealth': json['institutionHealth'] == null ? undefined : BankSubscriptionInstitutionHealthFromJSON(json['institutionHealth']),
+        'syncCursor': json['syncCursor'] == null ? null : json['syncCursor'],
+        'lastSyncedAt': json['lastSyncedAt'] === undefined ? undefined : json['lastSyncedAt'] === null ? null : (new Date(json['lastSyncedAt'])),
+        'authErrorFirstSeenAt': json['authErrorFirstSeenAt'] === undefined ? undefined : json['authErrorFirstSeenAt'] === null ? null : (new Date(json['authErrorFirstSeenAt'])),
+        'institutionLastCheckedAt': json['institutionLastCheckedAt'] === undefined ? undefined : json['institutionLastCheckedAt'] === null ? null : (new Date(json['institutionLastCheckedAt'])),
+        'institutionLastFailedAt': json['institutionLastFailedAt'] === undefined ? undefined : json['institutionLastFailedAt'] === null ? null : (new Date(json['institutionLastFailedAt'])),
+        'institutionHealth': json['institutionHealth'] === undefined ? undefined : json['institutionHealth'] === null ? null : BankSubscriptionInstitutionHealthFromJSON(json['institutionHealth']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
     };

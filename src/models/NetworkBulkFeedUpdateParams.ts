@@ -33,10 +33,10 @@ export interface NetworkBulkFeedUpdateParams {
      * date is 2026-06-30 or later, with no local-timezone
      * adjustment.
      * 
-     * @type {Date}
+     * @type {string}
      * @memberof NetworkBulkFeedUpdateParams
      */
-    transactionStartDate?: Date;
+    transactionStartDate?: string;
     /**
      * The expected number of cards that will be enrolled under this bulk feed.
      * @type {number}
@@ -62,7 +62,7 @@ export function NetworkBulkFeedUpdateParamsFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'transactionStartDate': json['transactionStartDate'] == null ? undefined : (new Date(json['transactionStartDate'])),
+        'transactionStartDate': json['transactionStartDate'] == null ? undefined : json['transactionStartDate'],
         'expectedCardCount': json['expectedCardCount'] == null ? undefined : json['expectedCardCount'],
     };
 }
@@ -78,7 +78,7 @@ export function NetworkBulkFeedUpdateParamsToJSONTyped(value?: NetworkBulkFeedUp
 
     return {
         
-        'transactionStartDate': value['transactionStartDate'] == null ? value['transactionStartDate'] : value['transactionStartDate'].toISOString().substring(0,10),
+        'transactionStartDate': value['transactionStartDate'],
         'expectedCardCount': value['expectedCardCount'],
     };
 }
