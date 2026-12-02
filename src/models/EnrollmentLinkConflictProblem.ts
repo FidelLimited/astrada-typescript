@@ -50,11 +50,13 @@ export type EnrollmentLinkConflictProblemTitleEnum = typeof EnrollmentLinkConfli
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkConflictCode (same values).
  */
 export const EnrollmentLinkConflictProblemCodeEnum = {
     EnrollmentLinksNotEnabled: 'ENROLLMENT_LINKS_NOT_ENABLED',
     CardEnrollmentOff: 'CARD_ENROLLMENT_OFF'
 } as const;
+/** @deprecated Use EnrollmentLinkConflictCode (same values). */
 export type EnrollmentLinkConflictProblemCodeEnum = typeof EnrollmentLinkConflictProblemCodeEnum[keyof typeof EnrollmentLinkConflictProblemCodeEnum] | (string & {});
 
 

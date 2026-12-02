@@ -40,12 +40,14 @@ export interface BankLinkCreateParamsFilters {
 
 /**
  * @export
+ * @deprecated Use BankLinkAccountType (same values).
  */
 export const BankLinkCreateParamsFiltersAccountTypesEnum = {
     Checking: 'checking',
     Savings: 'savings',
     Credit: 'credit'
 } as const;
+/** @deprecated Use BankLinkAccountType (same values). */
 export type BankLinkCreateParamsFiltersAccountTypesEnum = typeof BankLinkCreateParamsFiltersAccountTypesEnum[keyof typeof BankLinkCreateParamsFiltersAccountTypesEnum] | (string & {});
 
 

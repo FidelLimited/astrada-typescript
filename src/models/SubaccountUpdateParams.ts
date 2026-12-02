@@ -71,6 +71,15 @@ export interface SubaccountUpdateParams {
      * @memberof SubaccountUpdateParams
      */
     enrollmentPolicy?: CustomerEnrollmentPolicy;
+    /**
+     * Turn merchant enrichment on or off for this subaccount. Turning it on works only when
+     * Astrada has turned it on for your account (on request); otherwise the request is refused.
+     * Turning it off always works. Leave it out to keep the current value.
+     * 
+     * @type {boolean}
+     * @memberof SubaccountUpdateParams
+     */
+    merchantEnrichmentEnabled?: boolean;
 }
 
 /**
@@ -94,6 +103,7 @@ export function SubaccountUpdateParamsFromJSONTyped(json: any, ignoreDiscriminat
         'name': json['name'] == null ? undefined : json['name'],
         'verificationPolicy': json['verificationPolicy'] == null ? undefined : VerificationPolicyFromJSON(json['verificationPolicy']),
         'enrollmentPolicy': json['enrollmentPolicy'] == null ? undefined : CustomerEnrollmentPolicyFromJSON(json['enrollmentPolicy']),
+        'merchantEnrichmentEnabled': json['merchantEnrichmentEnabled'] == null ? undefined : json['merchantEnrichmentEnabled'],
     };
 }
 
@@ -112,6 +122,7 @@ export function SubaccountUpdateParamsToJSONTyped(value?: SubaccountUpdateParams
         'name': value['name'],
         'verificationPolicy': VerificationPolicyToJSON(value['verificationPolicy']),
         'enrollmentPolicy': CustomerEnrollmentPolicyToJSON(value['enrollmentPolicy']),
+        'merchantEnrichmentEnabled': value['merchantEnrichmentEnabled'],
     };
 }
 

@@ -15,9 +15,16 @@ const TYPED = new Set(['transactionmessage.created', 'transaction.created', 'tra
 
 const label = (s) => `${s.event} / ${s.note ?? '(main sample)'}`;
 
+// Event types the docs leave out on purpose: transaction.match.deleted is sent and stays in the SDK,
+// but the docs do not describe it (Peter, 2026-12-01); its body is tested in astrada-client.test.mjs.
+const UNDOCUMENTED = new Set(['transaction.match.deleted']);
+
 test('the docs have samples of every event type a webhook can subscribe to', () => {
   const documented = new Set(samples.map((s) => s.event));
-  for (const type of Object.values(sdk.WebhookEventType)) assert.ok(documented.has(type), type);
+  for (const type of Object.values(sdk.EventType)) {
+    if (UNDOCUMENTED.has(type)) assert.ok(!documented.has(type), `${type} is documented now: drop it from UNDOCUMENTED`);
+    else assert.ok(documented.has(type), type);
+  }
 });
 
 for (const sample of samples) {
@@ -54,14 +61,15 @@ test('an excerpt is marked abridged and is not a whole payload', () => {
 });
 
 // The created-versus-deleted rule (src/webhook-body-type.ts BY_FIELDS) refuses a created bank
-// transaction with `deletedAt` and a created match with a top-level `reason` key. If the docs' created
-// samples ever gain those fields, the rule would refuse real deliveries: this fails first, loudly.
+// transaction with a `deletedAt` value and a created match with a top-level `reason` value. If the
+// docs' created samples ever gain those, the rule would refuse real deliveries: this fails first,
+// loudly. A key with null passes the rule, so it does not fail here either.
 test('the docs\' created bank-transaction and match samples carry no deletedAt and no top-level reason', () => {
   for (const [event, field] of [['banktransaction.created', 'deletedAt'], ['transaction.match.created', 'reason']]) {
     const created = samples.filter((s) => s.event === event && !s.abridged);
     assert.ok(created.length > 0, `no whole ${event} sample in the docs`);
     for (const sample of created) {
-      assert.ok(!(field in sample.body), `${label(sample)} now has ${field}: change the ${event} rule in src/webhook-body-type.ts (BY_FIELDS) before releasing, or every such delivery is refused`);
+      assert.ok(sample.body[field] === undefined || sample.body[field] === null, `${label(sample)} now has ${field}: change the ${event} rule in src/webhook-body-type.ts (BY_FIELDS) before releasing, or every such delivery is refused`);
     }
   }
 });

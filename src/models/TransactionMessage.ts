@@ -79,7 +79,7 @@ export interface TransactionMessage {
      */
     traceId?: string | null;
     /**
-     * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive amount in the message's `cardholderBillingCurrency`. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
+     * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
      * @type {number}
      * @memberof TransactionMessage
      */
@@ -200,6 +200,7 @@ export interface TransactionMessage {
 
 /**
  * @export
+ * @deprecated Use MessageType (same values).
  */
 export const TransactionMessageMessageTypeEnum = {
     AuthAdvc: 'AUTH_ADVC',
@@ -208,10 +209,12 @@ export const TransactionMessageMessageTypeEnum = {
     CbckAdvc: 'CBCK_ADVC',
     FinlRequ: 'FINL_REQU'
 } as const;
+/** @deprecated Use MessageType (same values). */
 export type TransactionMessageMessageTypeEnum = typeof TransactionMessageMessageTypeEnum[keyof typeof TransactionMessageMessageTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use TransactionNetwork (same values).
  */
 export const TransactionMessageNetworkEnum = {
     Visa: 'VISA',
@@ -219,19 +222,23 @@ export const TransactionMessageNetworkEnum = {
     Amex: 'AMEX',
     OpenBanking: 'OPEN_BANKING'
 } as const;
+/** @deprecated Use TransactionNetwork (same values). */
 export type TransactionMessageNetworkEnum = typeof TransactionMessageNetworkEnum[keyof typeof TransactionMessageNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use TransactionMessageResult (same values).
  */
 export const TransactionMessageResultEnum = {
     Approved: 'APPROVED',
     Declined: 'DECLINED'
 } as const;
+/** @deprecated Use TransactionMessageResult (same values). */
 export type TransactionMessageResultEnum = typeof TransactionMessageResultEnum[keyof typeof TransactionMessageResultEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use TransactionType (same values).
  */
 export const TransactionMessageTransactionTypeEnum = {
     Debit01: 'DEBIT_01',
@@ -245,6 +252,7 @@ export const TransactionMessageTransactionTypeEnum = {
     Admin01: 'ADMIN_01',
     Admin02: 'ADMIN_02'
 } as const;
+/** @deprecated Use TransactionType (same values). */
 export type TransactionMessageTransactionTypeEnum = typeof TransactionMessageTransactionTypeEnum[keyof typeof TransactionMessageTransactionTypeEnum] | (string & {});
 
 

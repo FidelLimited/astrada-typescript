@@ -9,7 +9,7 @@
 
 The enrollment methods this card can use: `network-bulk` when `bulkLikelihood` is present and not `none` (for Visa and Mastercard cards, only `high` or `proven`), and `cardholder-single` when `singleEligible` is `true`. Empty when neither applies, for example for a card from a country Astrada doesn't cover for its network.
 
-One of: `network-bulk`, `cardholder-single`. A value the SDK does not know yet is passed through as a plain string.
+One of: `network-bulk`, `cardholder-single`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentType` constants hold these values.
 
 ### `bulkLikelihood`
 
@@ -17,7 +17,7 @@ One of: `network-bulk`, `cardholder-single`. A value the SDK does not know yet i
 
 Graded likelihood that network-bulk enrollment will succeed for this BIN. A country-coverage veto forces `none`. Omitted when it could not be determined for this request; `unavailable` then lists it. `none` is only returned when it was established, never because the data was unavailable. Whether `network-bulk` is offered is in `availableEnrollmentMethods`: for Visa and Mastercard cards it needs `high` or `proven`.
 
-One of: `proven`, `high`, `medium`, `low`, `none`. A value the SDK does not know yet is passed through as a plain string.
+One of: `proven`, `high`, `medium`, `low`, `none`. A value the SDK does not know yet is passed through as a plain string. The `BulkLikelihood` constants hold these values.
 
 ### `singleEligible`
 

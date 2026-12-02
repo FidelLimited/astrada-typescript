@@ -7,7 +7,7 @@
 
 `string`, required
 
-One of: `deactivated`. A value the SDK does not know yet is passed through as a plain string.
+One of: `deactivated`. A value the SDK does not know yet is passed through as a plain string. The `CardSubscriptionState` constants hold these values.
 
 ### `deactivationReason`
 

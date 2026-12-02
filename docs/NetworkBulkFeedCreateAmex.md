@@ -102,7 +102,7 @@ environment, or for any non-GL feed type, are rejected with
 a 400. When omitted, the feed defaults to `encrypted`.
 
 
-One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string.
+One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string. The `PanFormat` constants hold these values.
 
 ### `network`
 
@@ -110,7 +110,7 @@ One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed th
 
 The network that the feed belongs
 
-One of: `AMEX`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `type`
 
@@ -118,7 +118,7 @@ One of: `AMEX`. A value the SDK does not know yet is passed through as a plain s
 
 The type of card network's bulk enrollment feed
 
-One of: `GL`. A value the SDK does not know yet is passed through as a plain string.
+One of: `GL`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkFeedType` constants hold these values.
 
 [Back to top](#) · [Back to README](../README.md)
 

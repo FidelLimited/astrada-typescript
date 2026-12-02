@@ -43,10 +43,12 @@ export interface BankAccountDisconnect {
 
 /**
  * @export
+ * @deprecated Use BankAccountState; this field takes only some of its values.
  */
 export const BankAccountDisconnectStateEnum = {
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankAccountState; this field takes only some of its values. */
 export type BankAccountDisconnectStateEnum = typeof BankAccountDisconnectStateEnum[keyof typeof BankAccountDisconnectStateEnum] | (string & {});
 
 

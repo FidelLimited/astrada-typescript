@@ -153,16 +153,19 @@ export interface NetworkBulkFeeds {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkFeedsNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkFeedsNetworkEnum = typeof NetworkBulkFeedsNetworkEnum[keyof typeof NetworkBulkFeedsNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkFeedState (same values).
  */
 export const NetworkBulkFeedsStateEnum = {
     Submitted: 'submitted',
@@ -170,10 +173,12 @@ export const NetworkBulkFeedsStateEnum = {
     Deactivated: 'deactivated',
     Failed: 'failed'
 } as const;
+/** @deprecated Use NetworkBulkFeedState (same values). */
 export type NetworkBulkFeedsStateEnum = typeof NetworkBulkFeedsStateEnum[keyof typeof NetworkBulkFeedsStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkFeedType (same values).
  */
 export const NetworkBulkFeedsTypeEnum = {
     Gl: 'GL',
@@ -181,15 +186,18 @@ export const NetworkBulkFeedsTypeEnum = {
     Vbds: 'VBDS',
     Vcf: 'VCF'
 } as const;
+/** @deprecated Use NetworkBulkFeedType (same values). */
 export type NetworkBulkFeedsTypeEnum = typeof NetworkBulkFeedsTypeEnum[keyof typeof NetworkBulkFeedsTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use PanFormat (same values).
  */
 export const NetworkBulkFeedsPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
+/** @deprecated Use PanFormat (same values). */
 export type NetworkBulkFeedsPanFormatEnum = typeof NetworkBulkFeedsPanFormatEnum[keyof typeof NetworkBulkFeedsPanFormatEnum] | (string & {});
 
 

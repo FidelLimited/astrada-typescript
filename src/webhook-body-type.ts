@@ -37,18 +37,23 @@ const LINKLESS_FIELDS: { readonly [type: string]: (body: Record<string, unknown>
  * Event types whose bodies have no link, by the keys the producer always sets on that event, cited
  * below (service-banking 59feb80, apps/banking-api/src/common/services/webhook.service.ts;
  * service-enrichments 428a3e3). A key counts when it is there, whatever its value: a null value is
- * present, as in the Python and Java SDKs. The one exception is the created/deleted guard for bank
- * transactions, which reads `deletedAt` by value in both directions. A key the producer can leave out is never required
- * (banktransaction.created and .deleted drop `bankAccountId` when neither source has one,
- * webhook.service.ts:191-192 and :280-281).
+ * present, as in the Python and Java SDKs. The exceptions are the created/deleted guards: bank
+ * transactions read `deletedAt` by value in both directions, and transaction.match.created reads the
+ * top-level `reason` by value (transaction.match.deleted needs the key, as the Java SDK does).
+ * A key the producer can leave out is never required (banktransaction.created and .deleted drop
+ * `bankAccountId` when neither source has one, webhook.service.ts:191-192 and :280-281).
  * The same rules, key for key, as the Python and Java SDKs.
  *
  * A field the API adds later must not make a body fail the type it is, so absent keys are tested
  * only to tell a created event from its deleted sibling: a banktransaction.created body with a
- * non-null `deletedAt`, or a transaction.match.created body with a top-level `reason` key (null
- * included; a created match has `reasons`), is the deleted event's. The Event Types page's created
- * samples carry neither (test/webhook-samples.test.mjs checks it). If the API ever adds `deletedAt`
- * or a top-level `reason` to a created body, these two rules must change with it.
+ * non-null `deletedAt`, or a transaction.match.created body with a non-null top-level `reason` (a
+ * created match has `reasons`), is the deleted event's. A null `reason` counts as absent, as a null
+ * `deletedAt` does: the producer never puts a `reason` key on a created match and always gives a
+ * deleted one a value (service-banking 9246d134, webhook.service.ts:331 and :351, the callers at
+ * ingestion.service.ts:1897 and transaction-matching.service.ts:641), so only a value tells the two
+ * apart. The Event Types page's created samples carry neither value (test/webhook-samples.test.mjs
+ * checks it). If the API ever adds `deletedAt` or a top-level `reason` with a value to a created
+ * body, these two rules must change with it, or every such delivery is refused.
  */
 const hasKeys = (b: Record<string, unknown>, ...names: string[]) => names.every((n) => n in b);
 /** The few rules that read a value, not a key: present and not null. */
@@ -68,10 +73,12 @@ const BY_FIELDS: ReadonlyArray<[(body: Record<string, unknown>) => boolean, stri
     // webhook.service.ts:190,195 (id, amount; bankAccountId at :191-192 can be left out), and no
     // deletedAt with a value.
     [(b) => hasKeys(b, 'id', 'amount') && !hasValue(b, 'deletedAt'), 'banktransaction.created'],
-    // webhook.service.ts:348-351 (matchId, bankTransactionId, reason: reason is a required argument).
+    // webhook.service.ts:348-351 (matchId, bankTransactionId, reason: reason is a required argument,
+    // always one of two values, :331). Key presence, as in the Java and Python SDKs.
     [(b) => hasKeys(b, 'matchId', 'bankTransactionId', 'reason'), 'transaction.match.deleted'],
-    // webhook.service.ts:427,440 (matchId, matches: always on created, never on deleted), no reason key.
-    [(b) => hasKeys(b, 'matchId', 'matches') && !('reason' in b), 'transaction.match.created'],
+    // webhook.service.ts:427,440 (matchId, matches: always on created, never on deleted), and no
+    // reason with a value (the created payload, :424-452, has no reason key at all).
+    [(b) => hasKeys(b, 'matchId', 'matches') && !hasValue(b, 'reason'), 'transaction.match.created'],
 ];
 
 /**
@@ -127,7 +134,7 @@ export function eventTypesOfBody(body: unknown): readonly string[] | undefined {
  * - A bank, match or enrichment type fits when the body has the fields that type must have, and has
  *   no self link of another resource.
  * - Fields the SDK does not know never make a body fail, except a deleted sibling's non-null
- *   `deletedAt` or top-level `reason` key under a bank-transaction or match created type (see
+ *   `deletedAt` or top-level `reason` under a bank-transaction or match created type (see
  *   BY_FIELDS).
  */
 export function eventTypeMismatch(body: unknown, type: string): string | undefined {

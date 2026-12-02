@@ -222,15 +222,26 @@ test('retries stop after maxRetries and the last error is thrown', async (t) => 
   assert.equal(api.count('GET /subaccounts/s1'), 2);
 });
 
+// A generated POST that does not declare the Idempotency-Key header, made up here: a real create
+// can gain the header in the API definition (api-spec #714 adds it to every public create), and
+// is then retried under its key.
+class UndeclaredPostApi extends sdk.BaseAPI {
+  async createThing() {
+    const headers = { 'Content-Type': 'application/json', Authorization: await this.configuration.accessToken('main-auth', []) };
+    return this.request({ path: '/things', method: 'POST', headers, query: {}, body: { name: 'n' } });
+  }
+}
+
 test('POST and PATCH are not retried', async (t) => {
   const api = await standIn(t, {
-    'POST /subaccounts': () => ({ status: 503, json: { title: 'Service Unavailable', detail: 'busy' } }),
+    'POST /things': () => ({ status: 503, json: { title: 'Service Unavailable', detail: 'busy' } }),
     'PATCH /subaccounts/s1': () => ({ status: 503, json: { title: 'Service Unavailable', detail: 'busy' } }),
   });
+  await assert.rejects(new UndeclaredPostApi(config(api.basePath)).createThing(), sdk.InternalServerError);
   const subaccounts = new sdk.SubaccountsApi(config(api.basePath));
-  await assert.rejects(subaccounts.createSubaccount({ subaccountCreateParams: { name: 'n' } }), sdk.InternalServerError);
   await assert.rejects(subaccounts.updateSubaccount({ subaccountId: 's1', subaccountUpdateParams: { name: 'n' } }), sdk.InternalServerError);
-  assert.equal(api.count('POST /subaccounts'), 1);
+  assert.equal(api.count('POST /things'), 1);
+  assert.equal(api.requests.find((r) => r.key === 'POST /things').headers['idempotency-key'], undefined);
   assert.equal(api.count('PATCH /subaccounts/s1'), 1);
 });
 

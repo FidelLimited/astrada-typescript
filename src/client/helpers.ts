@@ -41,8 +41,20 @@ export function fromMinorUnits(minor: number, currency: string): number {
     return Number((minor / 10 ** d).toFixed(d));
 }
 
+// <generated: Network> Written by scripts/client-gen.mjs from the enum table's Network entry; do not edit.
+/**
+ * A card network in one spelling (lower case, as `card.network` has it): `Network.VISA` is `'visa'`.
+ * The API sends `'visa'` on cards and `'VISA'` on transactions; `networkOf()` turns either into this
+ * spelling. The upper-case values are `NetworkCode` and `TransactionNetwork`.
+ */
+export const Network = {
+    VISA: 'visa',
+    MASTERCARD: 'mastercard',
+    AMEX: 'amex',
+} as const;
 /** A card network in one spelling. The API sends `'visa'` on cards and `'VISA'` on transactions. */
 export type Network = 'visa' | 'mastercard' | 'amex' | (string & {});
+// </generated: Network>
 
 /**
  * The network of a card, transaction or transaction message in one spelling (lower case), so values

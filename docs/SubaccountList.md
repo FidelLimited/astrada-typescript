@@ -35,6 +35,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
         "name": "Subaccount A",
         "createdAt": "2024-05-01T17:08:43.810Z",
         "updatedAt": "2024-05-01T17:08:43.810Z",
+        "merchantEnrichmentEnabled": false,
         "configurations": {
           "VISA": {
             "countries": [
@@ -98,6 +99,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
         "name": "Subaccount B",
         "createdAt": "2024-05-01T17:08:43.810Z",
         "updatedAt": "2024-05-01T17:08:43.810Z",
+        "merchantEnrichmentEnabled": false,
         "configurations": {
           "VISA": {
             "countries": [

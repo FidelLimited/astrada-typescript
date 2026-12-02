@@ -11,7 +11,7 @@ Bank-side provenance, present only on bank-sourced messages (null otherwise). De
 
 Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers.
 
-One of: `plaid`, `mastercard-open-finance`. A value the SDK does not know yet is passed through as a plain string.
+One of: `plaid`, `mastercard-open-finance`. A value the SDK does not know yet is passed through as a plain string. The `TransactionMessageBankDataProvider` constants hold these values.
 
 ### `bankTransactionId`
 

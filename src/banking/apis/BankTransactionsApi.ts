@@ -275,11 +275,13 @@ export class BankTransactionsApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use BankTransactionType (same values).
  */
 export const ListBankTransactionsTransactionTypeEnum = {
     Debit: 'debit',
     Credit: 'credit'
 } as const;
+/** @deprecated Use BankTransactionType (same values). */
 export type ListBankTransactionsTransactionTypeEnum = typeof ListBankTransactionsTransactionTypeEnum[keyof typeof ListBankTransactionsTransactionTypeEnum];
 /**
  * @export
@@ -291,6 +293,7 @@ export const ListBankTransactionsMatchedEnum = {
 export type ListBankTransactionsMatchedEnum = typeof ListBankTransactionsMatchedEnum[keyof typeof ListBankTransactionsMatchedEnum];
 /**
  * @export
+ * @deprecated Use BankTransactionSource (same values).
  */
 export const ListBankTransactionsSourceEnum = {
     Plaid: 'PLAID',
@@ -298,4 +301,5 @@ export const ListBankTransactionsSourceEnum = {
     MastercardUs: 'MASTERCARD_US',
     MastercardEu: 'MASTERCARD_EU'
 } as const;
+/** @deprecated Use BankTransactionSource (same values). */
 export type ListBankTransactionsSourceEnum = typeof ListBankTransactionsSourceEnum[keyof typeof ListBankTransactionsSourceEnum];

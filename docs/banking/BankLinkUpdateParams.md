@@ -9,7 +9,7 @@
 
 The target state for the bank link. Only `completed` is accepted.
 
-One of: `completed`. A value the SDK does not know yet is passed through as a plain string.
+One of: `completed`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkState` constants hold these values.
 
 ### `consent`
 

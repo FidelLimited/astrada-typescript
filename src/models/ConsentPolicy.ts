@@ -46,22 +46,26 @@ export interface ConsentPolicy {
 
 /**
  * @export
+ * @deprecated Use ConsentChannel (same values).
  */
 export const ConsentPolicyAllowedChannelsEnum = {
     SdkUnified: 'sdk-unified',
     SdkLegacy: 'sdk-legacy',
     Api: 'api'
 } as const;
+/** @deprecated Use ConsentChannel (same values). */
 export type ConsentPolicyAllowedChannelsEnum = typeof ConsentPolicyAllowedChannelsEnum[keyof typeof ConsentPolicyAllowedChannelsEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use ConsentPolicyMode (same values).
  */
 export const ConsentPolicyModeEnum = {
     Off: 'off',
     Log: 'log',
     Enforce: 'enforce'
 } as const;
+/** @deprecated Use ConsentPolicyMode (same values). */
 export type ConsentPolicyModeEnum = typeof ConsentPolicyModeEnum[keyof typeof ConsentPolicyModeEnum] | (string & {});
 
 

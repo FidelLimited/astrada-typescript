@@ -12,6 +12,13 @@ import { SCHEMAS } from './schemas.js';
 type Schema = { [key: string]: any };
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+/** An absolute http or https URL with a host and no spaces. */
+const HTTP_URL = /^https?:\/\/[^\s/?#]+(?:[/?#]\S*)?$/i;
+
+/** Whether a string can be a link's href as the API sends one: a path ("/...") or an http(s) URL. */
+function isLinkString(value: string): boolean {
+    return value.startsWith('/') || HTTP_URL.test(value);
+}
 
 /** Throws ResponseValidationError when `value` is not the shape of `schema`. */
 export function validate(value: unknown, schema: unknown, bundle: string, operation?: string): void {
@@ -108,9 +115,10 @@ function check(value: unknown, raw: Schema, bundle: string, path: string, depth:
         // /transaction-messages/{id} answers) is that link's href, as the SDK reads it elsewhere
         // (scripts/bare-links.mjs): not a shape error. The data is returned as sent. This matches the
         // HAL Link schema (`link`: an object whose properties include `href`), the only one with href.
-        // Only a string that looks like a path ("/...") counts: "garbage" or "" is still drift.
+        // Only a string that looks like a link counts, a path ("/...") or an absolute http(s) URL (an
+        // href can be either; src/webhook-body-type.ts reads both): "garbage" or "" is still drift.
         if (typeof value === 'string' && schema.properties && 'href' in schema.properties) {
-            return value.startsWith('/') ? undefined : { path, expected: 'an object (or a link path starting with "/")' };
+            return isLinkString(value) ? undefined : { path, expected: 'an object (or a link: a path starting with "/" or an http(s) URL)' };
         }
         if (typeof value !== 'object' || Array.isArray(value)) return { path, expected: 'an object' };
         const record = value as Record<string, unknown>;

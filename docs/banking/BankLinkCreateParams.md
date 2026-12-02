@@ -33,7 +33,7 @@ First 6 digits captured client-side before an institution pivot (e.g. an America
 Open-banking provider to create the link on. Omitted, the subaccount's configured default applies (system default: `plaid`). A provider outside the subaccount's configured allowlist, or one not enabled on the platform, is rejected with `400`. The provider is fixed at creation: every later operation on the link uses the value it was created with.
 
 
-One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string.
+One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkProvider` constants hold these values.
 
 ### `countryCode`
 
@@ -58,7 +58,7 @@ Who the bank login belongs to. `cardholder`: a page for one person, such as an e
 The link's owner decides which cards its accounts can join: two bank accounts can count as the same card only when their links have the same owner. Cardholder links sent with the same `cardholderKey` share an owner, a cardholder link without a key is its own owner, and every company link has the company as its owner, so a cardholder link never joins a company link's card.
 
 
-One of: `admin`, `cardholder`. A value the SDK does not know yet is passed through as a plain string.
+One of: `admin`, `cardholder`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkPersona` constants hold these values.
 
 ### `cardholderKey`
 

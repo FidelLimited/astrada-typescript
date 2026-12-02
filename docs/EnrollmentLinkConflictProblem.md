@@ -17,7 +17,7 @@ One of: `Conflict`. A value the SDK does not know yet is passed through as a pla
 
 `string`, required
 
-One of: `ENROLLMENT_LINKS_NOT_ENABLED`, `CARD_ENROLLMENT_OFF`. A value the SDK does not know yet is passed through as a plain string.
+One of: `ENROLLMENT_LINKS_NOT_ENABLED`, `CARD_ENROLLMENT_OFF`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkConflictCode` constants hold these values.
 
 ## Example
 

@@ -57,6 +57,7 @@ export interface SubaccountConfigurationAMEX {
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const SubaccountConfigurationAMEXCountriesEnum = {
     Usa: 'USA',
@@ -67,6 +68,7 @@ export const SubaccountConfigurationAMEXCountriesEnum = {
     Aus: 'AUS',
     Nzl: 'NZL'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type SubaccountConfigurationAMEXCountriesEnum = typeof SubaccountConfigurationAMEXCountriesEnum[keyof typeof SubaccountConfigurationAMEXCountriesEnum] | (string & {});
 
 

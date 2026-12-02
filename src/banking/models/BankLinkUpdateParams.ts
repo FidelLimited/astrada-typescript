@@ -44,10 +44,12 @@ export interface BankLinkUpdateParams {
 
 /**
  * @export
+ * @deprecated Use BankLinkState; this field takes only some of its values.
  */
 export const BankLinkUpdateParamsStateEnum = {
     Completed: 'completed'
 } as const;
+/** @deprecated Use BankLinkState; this field takes only some of its values. */
 export type BankLinkUpdateParamsStateEnum = typeof BankLinkUpdateParamsStateEnum[keyof typeof BankLinkUpdateParamsStateEnum] | (string & {});
 
 

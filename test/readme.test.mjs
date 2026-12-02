@@ -1,7 +1,7 @@
 // The README against the code: its self-contained samples that state an outcome run and must give
-// that outcome, and it says nothing about Idempotency-Key while no operation declares the header.
-// The reference text (JSDoc, published with TypeDoc) says the header is not taken yet, and stops
-// saying so once an operation declares it.
+// that outcome, and what it and the reference text (JSDoc, published with TypeDoc) say about
+// Idempotency-Key matches the operations that declare the header (OPERATIONS): nothing in the README
+// and "not taken yet" in the JSDoc while none does, the generated text naming them once some do.
 //
 // A sample runs when it imports nothing but the SDK (no `./astrada.js`, which needs real credentials)
 // and has a `console.log(value); // <expected>` line whose expected text is what `util.inspect`
@@ -15,6 +15,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { LOCATIONS, NOT_YET, README_RULE_DECLARED, README_RULE_NONE, callsTakingKey, readmeSection, rewriteReadme, rewriteSource, takesKeyText } from '../tools/idempotency-docs.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -77,9 +78,31 @@ const __expect = (value, expected) => {
   });
 }
 
-test('the README says nothing about Idempotency-Key while no operation declares the header', () => {
-  const declared = Object.values(OPERATIONS).filter((op) => op.idempotent).map((op) => op.id);
-  if (declared.length > 0) return; // the feature is live: the README may describe it
+// The table the docs are compared against: OPERATIONS, as the client uses it, and the client call
+// that sends each operation (every method of every namespace, called on a stand-in client that
+// answers with the operation's id). This reads the built dist/ (`npm ci` builds it through `prepare`):
+// after editing src/, run `npm run build` first, or these tests check the old build.
+const resources = require('../dist/client/resources.js');
+const callOf = {};
+for (const ns of resources.NAMESPACES) {
+  const stub = { call: (op) => op.id, list: (op) => op.id, listAll: (op) => op.id };
+  const resource = new resources[`${ns[0].toUpperCase()}${ns.slice(1)}Resource`](stub);
+  for (const [method, fn] of Object.entries(resource)) {
+    if (typeof fn === 'function') callOf[fn()] ??= `astrada.${ns}.${method}`;
+  }
+}
+const takesKey = callsTakingKey(Object.values(OPERATIONS), (id) => callOf[id]);
+
+test('the README says nothing about Idempotency-Key while no operation declares the header, and then has the generated section', () => {
+  // The SDK's generation step writes the section with tools/idempotency-docs.mjs, from the same table.
+  assert.equal(rewriteReadme(readme, takesKey), readme, 'README.md does not match the operations that declare Idempotency-Key; regenerate the SDK');
+  if (takesKey.length > 0) {
+    assert.ok(readme.includes(readmeSection(takesKey)), 'README.md has no "Idempotency keys" section for the operations that declare the header');
+    assert.ok(readme.replace(/\s+/g, ' ').includes(README_RULE_DECLARED), 'README.md "Retries and timeouts" must say which creates are retried');
+    for (const call of takesKey) assert.ok(readme.includes(`\`${call}\``), `README.md does not name ${call}`);
+    return;
+  }
+  assert.ok(readme.replace(/\s+/g, ' ').includes(README_RULE_NONE), 'README.md "Retries and timeouts" must say POST and PATCH are never retried');
   const clientDoc = readFileSync(new URL('../docs/client.md', import.meta.url), 'utf8');
   for (const [name, text] of [['README.md', readme], ['docs/client.md', clientDoc]]) {
     const lines = text.split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /idempoten/i.test(l));
@@ -87,22 +110,26 @@ test('the README says nothing about Idempotency-Key while no operation declares 
   }
 });
 
-const NOT_YET = 'No operation takes the Idempotency-Key header yet';
-
-test('the JSDoc about Idempotency-Key says no operation takes it, exactly while none declares it', () => {
-  const declared = Object.values(OPERATIONS).some((op) => op.idempotent);
+test('the JSDoc about Idempotency-Key matches the operations that declare it', () => {
   for (const file of ['src/client/core.ts', 'src/runtime.ts', 'src/errors.ts']) {
     const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    // The generation step writes the blocks with tools/idempotency-docs.mjs from the same table:
+    // rewriting them from OPERATIONS must change nothing.
+    assert.equal(rewriteSource(file, source, takesKey), source, `${file}: the JSDoc about Idempotency-Key does not match the operations that declare it; regenerate the SDK`);
     const docs = source.match(/\/\*\*[\s\S]*?\*\//g) ?? [];
     const about = docs.filter((d) => /Idempotency-Key|idempotency key/.test(d));
     assert.ok(about.length > 0, `${file} has no JSDoc about Idempotency-Key`);
+    assert.equal(about.length, LOCATIONS.filter((l) => l.file === file).length, `${file}: every JSDoc block about Idempotency-Key must be in LOCATIONS (tools/idempotency-docs.mjs)`);
     for (const doc of about) {
       const flat = doc.replace(/\s*\n\s*\*\s?/g, ' ');
-      // The rule: TypeDoc publishes these comments, so while no operation declares the header they
-      // must say so in this exact sentence (the README test above holds the README to the same rule).
-      const why = 'See the comment above this test in test/readme.test.mjs and README "Retries and timeouts".';
-      if (declared) assert.ok(!flat.includes(NOT_YET), `${file}: an operation declares the header now; drop "${NOT_YET}". ${why}\n${doc}`);
-      else assert.ok(flat.includes(NOT_YET), `${file}: every JSDoc block about Idempotency-Key must say "${NOT_YET}" while no operation declares it. ${why}\n${doc}`);
+      // TypeDoc publishes these comments: while no operation declares the header they say it is not
+      // taken yet; once some do, they name them (and never say "not yet").
+      if (takesKey.length > 0) {
+        assert.ok(!flat.includes(NOT_YET), `${file}: an operation declares the header now; drop "${NOT_YET}".\n${doc}`);
+        assert.ok(flat.includes(takesKeyText(takesKey)), `${file}: the block does not name the operations that declare the header.\n${doc}`);
+      } else {
+        assert.ok(flat.includes(NOT_YET), `${file}: every JSDoc block about Idempotency-Key must say "${NOT_YET}" while no operation declares it.\n${doc}`);
+      }
     }
   }
 });

@@ -78,6 +78,7 @@ export interface SimulateTransactionMessageRequest {
 
 /**
  * @export
+ * @deprecated Use SimulationMessageType (same values).
  */
 export const SimulateTransactionMessageRequestTypeEnum = {
     Authorization: 'authorization',
@@ -86,6 +87,7 @@ export const SimulateTransactionMessageRequestTypeEnum = {
     Settlement: 'settlement',
     Refund: 'refund'
 } as const;
+/** @deprecated Use SimulationMessageType (same values). */
 export type SimulateTransactionMessageRequestTypeEnum = typeof SimulateTransactionMessageRequestTypeEnum[keyof typeof SimulateTransactionMessageRequestTypeEnum] | (string & {});
 
 

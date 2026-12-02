@@ -68,10 +68,12 @@ export interface BankLinkConsent {
 
 /**
  * @export
+ * @deprecated Use ConsentChannel; this field takes only some of its values.
  */
 export const BankLinkConsentChannelEnum = {
     SdkUnified: 'sdk-unified'
 } as const;
+/** @deprecated Use ConsentChannel; this field takes only some of its values. */
 export type BankLinkConsentChannelEnum = typeof BankLinkConsentChannelEnum[keyof typeof BankLinkConsentChannelEnum] | (string & {});
 
 

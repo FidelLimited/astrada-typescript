@@ -71,12 +71,14 @@ export interface EnrollmentLinkSession {
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkSessionState (same values).
  */
 export const EnrollmentLinkSessionStateEnum = {
     Open: 'open',
     Completed: 'completed',
     Expired: 'expired'
 } as const;
+/** @deprecated Use EnrollmentLinkSessionState (same values). */
 export type EnrollmentLinkSessionStateEnum = typeof EnrollmentLinkSessionStateEnum[keyof typeof EnrollmentLinkSessionStateEnum] | (string & {});
 
 

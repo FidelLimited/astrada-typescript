@@ -31,6 +31,12 @@ export interface UnprocessableEntity {
      * @memberof UnprocessableEntity
      */
     title: UnprocessableEntityTitleEnum;
+    /**
+     * The HTTP status code of the response, repeated in the body.
+     * @type {number}
+     * @memberof UnprocessableEntity
+     */
+    status?: number;
 }
 
 
@@ -64,6 +70,7 @@ export function UnprocessableEntityFromJSONTyped(json: any, ignoreDiscriminator:
         
         'detail': json['detail'],
         'title': json['title'],
+        'status': json['status'] == null ? undefined : json['status'],
     };
 }
 
@@ -80,6 +87,7 @@ export function UnprocessableEntityToJSONTyped(value?: UnprocessableEntity | nul
         
         'detail': value['detail'],
         'title': value['title'],
+        'status': value['status'],
     };
 }
 

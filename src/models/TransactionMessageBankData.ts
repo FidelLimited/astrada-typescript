@@ -50,11 +50,13 @@ export interface TransactionMessageBankData {
 
 /**
  * @export
+ * @deprecated Use TransactionMessageBankDataProvider (same values).
  */
 export const TransactionMessageBankDataProviderEnum = {
     Plaid: 'plaid',
     MastercardOpenFinance: 'mastercard-open-finance'
 } as const;
+/** @deprecated Use TransactionMessageBankDataProvider (same values). */
 export type TransactionMessageBankDataProviderEnum = typeof TransactionMessageBankDataProviderEnum[keyof typeof TransactionMessageBankDataProviderEnum] | (string & {});
 
 

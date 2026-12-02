@@ -39,7 +39,7 @@ The subaccount of the open kickoff, the same as the request's.
 
 The network of the open kickoff, the same as the request's.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `state`
 
@@ -50,7 +50,7 @@ feed has been registered against it yet. `feed-created`: a feed was registered a
 it and that feed is live.
 
 
-One of: `requested`, `feed-created`. A value the SDK does not know yet is passed through as a plain string.
+One of: `requested`, `feed-created`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkEnrollmentState` constants hold these values.
 
 ### `networkBulkFeedId`
 

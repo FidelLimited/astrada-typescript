@@ -35,7 +35,7 @@ Current state of the bank link.
 - `expired`: The link has expired without being completed.
 
 
-One of: `pending`, `completed`, `expired`. A value the SDK does not know yet is passed through as a plain string.
+One of: `pending`, `completed`, `expired`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkState` constants hold these values.
 
 ### `provider`
 
@@ -44,7 +44,7 @@ One of: `pending`, `completed`, `expired`. A value the SDK does not know yet is 
 Open-banking provider this link was created on. Fixed at creation: every later operation on the link uses this value. Links created before provider selection existed are `plaid`.
 
 
-One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string.
+One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkProvider` constants hold these values.
 
 ### `hostedLink`
 

@@ -50,7 +50,7 @@ The identifiers of cards linked to this bank account for transaction matching, a
 Why this credit account has no card. Present ONLY while the account is still cardless; once any card links, the field disappears, so it can never contradict `cardIds`. See the identically-named field on the bank link response for the full meaning of each value.
 
 
-One of: `bulk_card_owns_mask`, `mask_ambiguous_accounts`, `mask_ambiguous_cards`, `card_linked_elsewhere`, `card_not_attachable`, `no_institution_id`, `mask_matches_no_plausible_card`. A value the SDK does not know yet is passed through as a plain string.
+One of: `bulk_card_owns_mask`, `mask_ambiguous_accounts`, `mask_ambiguous_cards`, `card_linked_elsewhere`, `card_not_attachable`, `no_institution_id`, `mask_matches_no_plausible_card`. A value the SDK does not know yet is passed through as a plain string. The `BankAccountNoLinkReason` constants hold these values.
 
 ### `cards`
 
@@ -89,7 +89,7 @@ The last 4 digits of the account number. For `credit` accounts this is the card 
 
 The normalized type of bank account. (Correction: the service has always returned normalized values; the previous `depository`/`credit` enum understated live behavior. Codegen consumers should regenerate.)
 
-One of: `checking`, `savings`, `prepaid`, `credit`, `loan`, `investment`, `other`. A value the SDK does not know yet is passed through as a plain string.
+One of: `checking`, `savings`, `prepaid`, `credit`, `loan`, `investment`, `other`. A value the SDK does not know yet is passed through as a plain string. The `BankAccountType` constants hold these values.
 
 ### `subtype`
 
@@ -113,7 +113,7 @@ Current state of the bank account.
 - `disconnected`: The account has been disconnected from the provider.
 
 
-One of: `active`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string.
+One of: `active`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string. The `BankAccountState` constants hold these values.
 
 ### `subscriptionState`
 
@@ -122,7 +122,7 @@ One of: `active`, `auth_required`, `disconnected`. A value the SDK does not know
 The health of the underlying aggregator connection backing this account. The account `state` above can read `active` while the connection has errored or needs re-auth, so this field can read "active but dead". Null if no subscription is linked.
 
 
-One of: `active`, `error`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string.
+One of: `active`, `error`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string. The `BankSubscriptionState` constants hold these values.
 
 ### `lastSyncedAt`
 

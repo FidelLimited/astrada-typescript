@@ -69,7 +69,7 @@ A credit account can legitimately finish linking with no card, and this says whi
 The scheduled mask sweep and a manual `PATCH cardIds` both remain available; the field describes the state at completion, not a permanent verdict.
 
 
-One of: `bulk_card_owns_mask`, `mask_ambiguous_accounts`, `mask_ambiguous_cards`, `card_linked_elsewhere`, `card_not_attachable`, `no_institution_id`, `mask_matches_no_plausible_card`. A value the SDK does not know yet is passed through as a plain string.
+One of: `bulk_card_owns_mask`, `mask_ambiguous_accounts`, `mask_ambiguous_cards`, `card_linked_elsewhere`, `card_not_attachable`, `no_institution_id`, `mask_matches_no_plausible_card`. A value the SDK does not know yet is passed through as a plain string. The `BankAccountNoLinkReason` constants hold these values.
 
 [Back to top](#) · [Back to README](../../README.md)
 

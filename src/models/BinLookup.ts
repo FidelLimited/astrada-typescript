@@ -147,6 +147,7 @@ export interface BinLookup {
 
 /**
  * @export
+ * @deprecated Use CardType (same values).
  */
 export const BinLookupTypeEnum = {
     Commercial: 'COMMERCIAL',
@@ -154,20 +155,24 @@ export const BinLookupTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
+/** @deprecated Use CardType (same values). */
 export type BinLookupTypeEnum = typeof BinLookupTypeEnum[keyof typeof BinLookupTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType (same values).
  */
 export const BinLookupFundingTypeEnum = {
     Credit: 'CREDIT',
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
+/** @deprecated Use FundingType (same values). */
 export type BinLookupFundingTypeEnum = typeof BinLookupFundingTypeEnum[keyof typeof BinLookupFundingTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardCategory (same values).
  */
 export const BinLookupCardCategoryEnum = {
     Consumer: 'CONSUMER',
@@ -180,10 +185,12 @@ export const BinLookupCardCategoryEnum = {
     Specialty: 'SPECIALTY',
     Unknown: 'UNKNOWN'
 } as const;
+/** @deprecated Use CardCategory (same values). */
 export type BinLookupCardCategoryEnum = typeof BinLookupCardCategoryEnum[keyof typeof BinLookupCardCategoryEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardFundingType (same values).
  */
 export const BinLookupCardFundingTypeEnum = {
     Credit: 'CREDIT',
@@ -193,10 +200,12 @@ export const BinLookupCardFundingTypeEnum = {
     Gift: 'GIFT',
     Unknown: 'UNKNOWN'
 } as const;
+/** @deprecated Use CardFundingType (same values). */
 export type BinLookupCardFundingTypeEnum = typeof BinLookupCardFundingTypeEnum[keyof typeof BinLookupCardFundingTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use IssuerRegion (same values).
  */
 export const BinLookupIssuerRegionEnum = {
     Na: 'NA',
@@ -206,6 +215,7 @@ export const BinLookupIssuerRegionEnum = {
     Mea: 'MEA',
     Unknown: 'UNKNOWN'
 } as const;
+/** @deprecated Use IssuerRegion (same values). */
 export type BinLookupIssuerRegionEnum = typeof BinLookupIssuerRegionEnum[keyof typeof BinLookupIssuerRegionEnum] | (string & {});
 
 

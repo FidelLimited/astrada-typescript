@@ -336,6 +336,7 @@ export class EnrollmentLinksApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkState (same values).
  */
 export const ListEnrollmentLinksStateEnum = {
     Active: 'active',
@@ -343,4 +344,5 @@ export const ListEnrollmentLinksStateEnum = {
     Revoked: 'revoked',
     Expired: 'expired'
 } as const;
+/** @deprecated Use EnrollmentLinkState (same values). */
 export type ListEnrollmentLinksStateEnum = typeof ListEnrollmentLinksStateEnum[keyof typeof ListEnrollmentLinksStateEnum];

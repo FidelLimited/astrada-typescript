@@ -54,10 +54,12 @@ export interface BankFeedCard {
 
 /**
  * @export
+ * @deprecated Use EnrollmentType; this field takes only some of its values.
  */
 export const BankFeedCardEnrollmentTypeEnum = {
     BankFeed: 'bank-feed'
 } as const;
+/** @deprecated Use EnrollmentType; this field takes only some of its values. */
 export type BankFeedCardEnrollmentTypeEnum = typeof BankFeedCardEnrollmentTypeEnum[keyof typeof BankFeedCardEnrollmentTypeEnum] | (string & {});
 
 

@@ -12,7 +12,7 @@ The account filtering actually applied to this link, after resolution against th
 
 Account types selectable in the hosted session.
 
-One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string.
+One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkAccountType` constants hold these values.
 
 ### `linkCustomizationName`
 

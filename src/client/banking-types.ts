@@ -709,7 +709,7 @@ export interface BankAccountCardsUpdateBackfill {
 
 export interface BankAccountCardsUpdate {
     /**
-     * The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account's subaccount; a card being added from another subaccount answers `422` and nothing is saved. Cards already linked are not checked again.
+     * The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account's subaccount; a card being added from another subaccount answers `422` and nothing is saved. Cards already linked are not checked again. At most 100 ids.
      */
     cardIds: Array<string>;
     backfill?: BankAccountCardsUpdateBackfill;
@@ -973,9 +973,7 @@ export interface BankTransaction {
      */
     date: DateOnly;
     /**
-     * The transaction amount.
-     *
-     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     * The transaction amount, always positive (`transactionType` gives the direction). A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      */
     amount: number;
     /**
@@ -1120,9 +1118,7 @@ export interface TransactionMatchCardTransaction {
      */
     date?: string;
     /**
-     * The transaction amount.
-     *
-     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     * The transaction amount. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      */
     amount?: number;
     /**
@@ -1144,9 +1140,7 @@ export interface TransactionMatchBankTransaction {
      */
     date?: string;
     /**
-     * The transaction amount.
-     *
-     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     * The transaction amount. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      */
     amount?: number;
     /**

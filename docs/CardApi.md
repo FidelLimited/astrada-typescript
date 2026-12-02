@@ -240,7 +240,9 @@ console.log(result);
 ### Parameters
 
 
-- **country** (`'USA' | 'CAN' | 'AUS' | 'NZL' | 'PRT' | 'BEL' | 'SGP'`, optional): The card country of issuance following ISO 3166 alpha-3 One of: `USA`, `CAN`, `AUS`, `NZL`, `PRT`, `BEL`, `SGP`.
+- **country** (`'USA' | 'CAN' | 'AUS' | 'NZL' | 'PRT' | 'BEL' | 'SGP'`, optional): Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for
+example `USA` or `DNK`). The match is exact, and a code no card has returns an empty page.
+ One of: `USA`, `CAN`, `AUS`, `NZL`, `PRT`, `BEL`, `SGP`.
 - **expiryMonth** (`number`, optional): The card expiration month
 - **expiryYear** (`number`, optional): The card expiration year
 - **subaccountId** (`string`, optional)

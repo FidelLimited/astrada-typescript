@@ -60,11 +60,13 @@ export interface NetworkBulkEnrollmentOpen {
 
 /**
  * @export
+ * @deprecated Use NetworkBulkEnrollmentState; this field takes only some of its values.
  */
 export const NetworkBulkEnrollmentOpenStateEnum = {
     Requested: 'requested',
     FeedCreated: 'feed-created'
 } as const;
+/** @deprecated Use NetworkBulkEnrollmentState; this field takes only some of its values. */
 export type NetworkBulkEnrollmentOpenStateEnum = typeof NetworkBulkEnrollmentOpenStateEnum[keyof typeof NetworkBulkEnrollmentOpenStateEnum] | (string & {});
 
 

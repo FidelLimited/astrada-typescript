@@ -187,7 +187,7 @@ console.log(result);
 - **bankAccountId** (`string`, optional): Filter to subscriptions whose card materialized from this bank account (bank-derived subscriptions).
 - **cardId** (`string`, optional)
 - **bankTransactionId** (`string`, optional): Filter by bank transaction identifier
-- **cardTransactionId** (`string`, optional): Filter by card transaction identifier
+- **cardTransactionId** (`string`, optional): Filter by the matched card transaction message's id, the `cardTransactionId` of a match. It is the `id` carried by `transactionmessage.created` and appears in `_embedded.messages[].id` on a transaction; it is not the transaction's own `id`.
 - **minConfidence** (`'HIGH' | 'MEDIUM' | 'LOW'`, optional): Filter transaction matches by minimum confidence level. Defaults to `MEDIUM`, which returns HIGH and MEDIUM matches. One of: `HIGH`, `MEDIUM`, `LOW`.
 - **startDate** (`string`, optional): Filter results from this date (inclusive), in YYYY-MM-DD format
 - **endDate** (`string`, optional): Filter results up to this date (inclusive), in YYYY-MM-DD format

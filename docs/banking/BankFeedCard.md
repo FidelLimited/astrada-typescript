@@ -35,7 +35,7 @@ The card network when the institution implies it (e.g. `amex`); null until a PAN
 
 Always `bank-feed`; the enrollment transport this card was materialized through.
 
-One of: `bank-feed`. A value the SDK does not know yet is passed through as a plain string.
+One of: `bank-feed`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentType` constants hold these values.
 
 [Back to top](#) · [Back to README](../../README.md)
 

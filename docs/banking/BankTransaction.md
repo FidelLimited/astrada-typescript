@@ -54,7 +54,7 @@ The date the transaction was posted, in YYYY-MM-DD format.
 
 `number`, required
 
-The transaction amount.
+The transaction amount, always positive (`transactionType` gives the direction). A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
 
 ### `currency`
 
@@ -89,7 +89,7 @@ The type of transaction.
 - `credit`: Money received (inflow).
 
 
-One of: `debit`, `credit`. A value the SDK does not know yet is passed through as a plain string.
+One of: `debit`, `credit`. A value the SDK does not know yet is passed through as a plain string. The `BankTransactionType` constants hold these values.
 
 ### `source`
 
@@ -102,7 +102,7 @@ The source of this transaction.
 - `MASTERCARD_EU`: Synced from a connected financial institution via Mastercard Open Finance Europe. Sandbox only.
 
 
-One of: `PLAID`, `UPLOAD`, `MASTERCARD_US`, `MASTERCARD_EU`. A value the SDK does not know yet is passed through as a plain string.
+One of: `PLAID`, `UPLOAD`, `MASTERCARD_US`, `MASTERCARD_EU`. A value the SDK does not know yet is passed through as a plain string. The `BankTransactionSource` constants hold these values.
 
 ### `status`
 
@@ -116,7 +116,7 @@ The lifecycle stage of the bank movement, derived from its match pointer and set
 - `superseded`: A previously bank-only movement was retracted or corrected.
 
 
-One of: `posted`, `matched`, `settled`, `early_cleared`, `superseded`. A value the SDK does not know yet is passed through as a plain string.
+One of: `posted`, `matched`, `settled`, `early_cleared`, `superseded`. A value the SDK does not know yet is passed through as a plain string. The `BankTransactionStatus` constants hold these values.
 
 ### `settlement`
 

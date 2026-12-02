@@ -16,19 +16,19 @@
 import * as runtime from '../runtime.js';
 import type {
   EnrollmentMethodsParams,
+  EnrollmentMethodsProblem,
   EnrollmentMethodsResult,
   Problem,
-  ValidationProblem,
 } from '../models/index.js';
 import {
     EnrollmentMethodsParamsFromJSON,
     EnrollmentMethodsParamsToJSON,
+    EnrollmentMethodsProblemFromJSON,
+    EnrollmentMethodsProblemToJSON,
     EnrollmentMethodsResultFromJSON,
     EnrollmentMethodsResultToJSON,
     ProblemFromJSON,
     ProblemToJSON,
-    ValidationProblemFromJSON,
-    ValidationProblemToJSON,
 } from '../models/index.js';
 
 export interface GetEnrollmentMethodsRequest {

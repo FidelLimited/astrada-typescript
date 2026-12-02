@@ -84,7 +84,7 @@ export interface BankTransaction {
      */
     date: string;
     /**
-     * The transaction amount.
+     * The transaction amount, always positive (`transactionType` gives the direction). A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof BankTransaction
      */
@@ -162,15 +162,18 @@ export interface BankTransaction {
 
 /**
  * @export
+ * @deprecated Use BankTransactionType (same values).
  */
 export const BankTransactionTransactionTypeEnum = {
     Debit: 'debit',
     Credit: 'credit'
 } as const;
+/** @deprecated Use BankTransactionType (same values). */
 export type BankTransactionTransactionTypeEnum = typeof BankTransactionTransactionTypeEnum[keyof typeof BankTransactionTransactionTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankTransactionSource (same values).
  */
 export const BankTransactionSourceEnum = {
     Plaid: 'PLAID',
@@ -178,10 +181,12 @@ export const BankTransactionSourceEnum = {
     MastercardUs: 'MASTERCARD_US',
     MastercardEu: 'MASTERCARD_EU'
 } as const;
+/** @deprecated Use BankTransactionSource (same values). */
 export type BankTransactionSourceEnum = typeof BankTransactionSourceEnum[keyof typeof BankTransactionSourceEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankTransactionStatus (same values).
  */
 export const BankTransactionStatusEnum = {
     Posted: 'posted',
@@ -190,6 +195,7 @@ export const BankTransactionStatusEnum = {
     EarlyCleared: 'early_cleared',
     Superseded: 'superseded'
 } as const;
+/** @deprecated Use BankTransactionStatus (same values). */
 export type BankTransactionStatusEnum = typeof BankTransactionStatusEnum[keyof typeof BankTransactionStatusEnum] | (string & {});
 
 

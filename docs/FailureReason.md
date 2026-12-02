@@ -18,7 +18,7 @@ Stable, provider-agnostic failure category an integrator can branch on without
 enumerating raw issuer codes.
 
 
-One of: `authentication_declined`, `authentication_canceled`, `cvc_check_failed`, `card_declined`, `contact_issuer`, `card_blocked`, `too_many_attempts`, `not_supported`, `temporary_issue`, `processing_error`. A value the SDK does not know yet is passed through as a plain string.
+One of: `authentication_declined`, `authentication_canceled`, `cvc_check_failed`, `card_declined`, `contact_issuer`, `card_blocked`, `too_many_attempts`, `not_supported`, `temporary_issue`, `processing_error`. A value the SDK does not know yet is passed through as a plain string. The `FailureReasonCategory` constants hold these values.
 
 ### `description`
 

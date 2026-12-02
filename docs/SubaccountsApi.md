@@ -85,6 +85,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "name": "Subaccount A",
   "createdAt": "2024-05-01T17:08:43.810Z",
   "updatedAt": "2024-05-01T17:08:43.810Z",
+  "merchantEnrichmentEnabled": false,
   "configurations": {
     "VISA": {
       "countries": [
@@ -250,6 +251,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "name": "Subaccount A",
   "createdAt": "2024-05-01T17:08:43.810Z",
   "updatedAt": "2024-05-01T17:08:43.810Z",
+  "merchantEnrichmentEnabled": false,
   "configurations": {
     "VISA": {
       "countries": [
@@ -426,6 +428,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
         "name": "Subaccount A",
         "createdAt": "2024-05-01T17:08:43.810Z",
         "updatedAt": "2024-05-01T17:08:43.810Z",
+        "merchantEnrichmentEnabled": false,
         "configurations": {
           "VISA": {
             "countries": [
@@ -489,6 +492,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
         "name": "Subaccount B",
         "createdAt": "2024-05-01T17:08:43.810Z",
         "updatedAt": "2024-05-01T17:08:43.810Z",
+        "merchantEnrichmentEnabled": false,
         "configurations": {
           "VISA": {
             "countries": [
@@ -629,6 +633,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "name": "Subaccount A",
   "createdAt": "2024-05-01T17:08:43.810Z",
   "updatedAt": "2024-05-01T17:08:43.810Z",
+  "merchantEnrichmentEnabled": false,
   "configurations": {
     "VISA": {
       "countries": [

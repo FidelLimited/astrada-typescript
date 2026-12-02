@@ -98,21 +98,25 @@ export interface SimulateTransactionRequest {
 
 /**
  * @export
+ * @deprecated Use SimulationTransactionType (same values).
  */
 export const SimulateTransactionRequestTypeEnum = {
     Authorization: 'authorization',
     Settlement: 'settlement'
 } as const;
+/** @deprecated Use SimulationTransactionType (same values). */
 export type SimulateTransactionRequestTypeEnum = typeof SimulateTransactionRequestTypeEnum[keyof typeof SimulateTransactionRequestTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const SimulateTransactionRequestNetworkEnum = {
     Visa: 'VISA',
     Mastercard: 'MASTERCARD',
     Amex: 'AMEX'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type SimulateTransactionRequestNetworkEnum = typeof SimulateTransactionRequestNetworkEnum[keyof typeof SimulateTransactionRequestNetworkEnum] | (string & {});
 
 

@@ -33,7 +33,7 @@ is registered yet. `feed-created`: its feed is registered and live. Present only
 `open` is `true`.
 
 
-One of: `requested`, `feed-created`. A value the SDK does not know yet is passed through as a plain string.
+One of: `requested`, `feed-created`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkEnrollmentState` constants hold these values.
 
 ### `requestedAt`
 

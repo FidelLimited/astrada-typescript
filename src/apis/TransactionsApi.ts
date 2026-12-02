@@ -190,27 +190,33 @@ export class TransactionsApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use TransactionExpand (same values).
  */
 export const GetTransactionExpandEnum = {
     CardSubscription: 'cardSubscription',
     Card: 'card',
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use TransactionExpand (same values). */
 export type GetTransactionExpandEnum = typeof GetTransactionExpandEnum[keyof typeof GetTransactionExpandEnum];
 /**
  * @export
+ * @deprecated Use SortOrder (same values).
  */
 export const ListTransactionsOrderEnum = {
     Asc: 'asc',
     Desc: 'desc'
 } as const;
+/** @deprecated Use SortOrder (same values). */
 export type ListTransactionsOrderEnum = typeof ListTransactionsOrderEnum[keyof typeof ListTransactionsOrderEnum];
 /**
  * @export
+ * @deprecated Use TransactionExpand (same values).
  */
 export const ListTransactionsExpandEnum = {
     CardSubscription: 'cardSubscription',
     Card: 'card',
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use TransactionExpand (same values). */
 export type ListTransactionsExpandEnum = typeof ListTransactionsExpandEnum[keyof typeof ListTransactionsExpandEnum];

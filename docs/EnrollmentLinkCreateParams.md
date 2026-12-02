@@ -15,7 +15,7 @@ The subaccount that cards enrolled through the link join. It must be one of your
 
 `cardholder` for a personal link, `team` for a team link.
 
-One of: `cardholder`, `team`. A value the SDK does not know yet is passed through as a plain string.
+One of: `cardholder`, `team`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkKind` constants hold these values.
 
 ### `customerReferenceId`
 

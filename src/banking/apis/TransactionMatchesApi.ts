@@ -193,10 +193,12 @@ export class TransactionMatchesApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use TransactionMatchConfidence (same values).
  */
 export const ListTransactionMatchesMinConfidenceEnum = {
     High: 'HIGH',
     Medium: 'MEDIUM',
     Low: 'LOW'
 } as const;
+/** @deprecated Use TransactionMatchConfidence (same values). */
 export type ListTransactionMatchesMinConfidenceEnum = typeof ListTransactionMatchesMinConfidenceEnum[keyof typeof ListTransactionMatchesMinConfidenceEnum];

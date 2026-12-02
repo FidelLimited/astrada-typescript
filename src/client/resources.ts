@@ -1433,7 +1433,8 @@ export class CardVerificationsResource extends Resource {
 /** The query parameters of ListCards. */
 export interface ListCardsParams {
     /**
-     * The card country of issuance following ISO 3166 alpha-3
+     * Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for
+     * example `USA` or `DNK`). The match is exact, and a code no card has returns an empty page.
      */
     country?: "USA" | "CAN" | "AUS" | "NZL" | "PRT" | "BEL" | "SGP" | (string & {});
     /**
@@ -2732,7 +2733,7 @@ export interface ListTransactionMatchesParams {
      */
     bankTransactionId?: string;
     /**
-     * Filter by card transaction identifier
+     * Filter by the matched card transaction message's id, the `cardTransactionId` of a match. It is the `id` carried by `transactionmessage.created` and appears in `_embedded.messages[].id` on a transaction; it is not the transaction's own `id`.
      */
     cardTransactionId?: string;
     /**
@@ -2955,9 +2956,19 @@ export class SandboxResource extends Resource {
      * Accepted` with their ids. The transactions arrive asynchronously through
      * the `transaction.created` and `transaction.updated` webhooks.
      *
-     * The call does not look the card up first: well-formed ids return `202`
-     * even when they do not name an enrolled card of your account. If no
-     * transaction appears, check that `cardId` is enrolled in `subaccountId`.
+     * The call uses `cards:read`, if your access token has it, to read the
+     * card. When the request has no `network`, the scenario then runs on the
+     * card's own network, so message times look the way production sends
+     * them for that network. The response says which network was used in
+     * `network`, and where it came from in `networkSource`.
+     *
+     * A card that is read but belongs to another subaccount than
+     * `subaccountId` is refused with `422`, and nothing is published. When
+     * the card cannot be read (the token lacks `cards:read`, the card is not
+     * found, or the read fails), the call still returns `202` and runs on
+     * the scenario's own default network, with `networkSource` set to
+     * `scenarioDefault`. If no transaction appears, check that `cardId` is
+     * enrolled in `subaccountId`.
      */
     readonly simulateTransactionScenario = (body: S.SimulateTransactionScenarioRequest, options?: RequestOptions): Promise<S.SimulateTransactionScenarioAccepted> =>
         this.client.call(OPERATIONS.SimulateTransactionScenario!, [], body, options) as Promise<S.SimulateTransactionScenarioAccepted>;

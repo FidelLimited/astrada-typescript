@@ -38,12 +38,14 @@ export interface BankLinkFilters {
 
 /**
  * @export
+ * @deprecated Use BankLinkAccountType (same values).
  */
 export const BankLinkFiltersAccountTypesEnum = {
     Checking: 'checking',
     Savings: 'savings',
     Credit: 'credit'
 } as const;
+/** @deprecated Use BankLinkAccountType (same values). */
 export type BankLinkFiltersAccountTypesEnum = typeof BankLinkFiltersAccountTypesEnum[keyof typeof BankLinkFiltersAccountTypesEnum] | (string & {});
 
 

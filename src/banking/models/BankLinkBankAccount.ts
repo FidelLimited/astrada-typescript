@@ -96,6 +96,7 @@ export interface BankLinkBankAccount {
 
 /**
  * @export
+ * @deprecated Use BankAccountNoLinkReason (same values).
  */
 export const BankLinkBankAccountNoLinkReasonEnum = {
     BulkCardOwnsMask: 'bulk_card_owns_mask',
@@ -106,6 +107,7 @@ export const BankLinkBankAccountNoLinkReasonEnum = {
     NoInstitutionId: 'no_institution_id',
     MaskMatchesNoPlausibleCard: 'mask_matches_no_plausible_card'
 } as const;
+/** @deprecated Use BankAccountNoLinkReason (same values). */
 export type BankLinkBankAccountNoLinkReasonEnum = typeof BankLinkBankAccountNoLinkReasonEnum[keyof typeof BankLinkBankAccountNoLinkReasonEnum] | (string & {});
 
 

@@ -23,7 +23,7 @@ The country of the issuing bank following ISO 3166-1 alpha-3, for example `USA`.
 
 The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS). Omitted when the reference data does not classify the BIN.
 
-One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`. A value the SDK does not know yet is passed through as a plain string.
+One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`. A value the SDK does not know yet is passed through as a plain string. The `CardType` constants hold these values.
 
 ### `fundingType`
 
@@ -31,7 +31,7 @@ One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`. A value the SDK
 
 The card funding type (e.g., prepaid, debit, credit). Omitted when the reference data does not classify the BIN.
 
-One of: `CREDIT`, `DEBIT`, `PREPAID`. A value the SDK does not know yet is passed through as a plain string.
+One of: `CREDIT`, `DEBIT`, `PREPAID`. A value the SDK does not know yet is passed through as a plain string. The `FundingType` constants hold these values.
 
 ### `cardCategory`
 
@@ -39,7 +39,7 @@ One of: `CREDIT`, `DEBIT`, `PREPAID`. A value the SDK does not know yet is passe
 
 The card's classification, with the values of `cardCategory` on `GET /bin-lookup`. More specific than `type`, and set for many BINs where `type` is omitted. `UNKNOWN` means the card data does not classify the BIN. Omitted when there is no value. For Mastercard it is present only when the response falls back to stored card data.
 
-One of: `CONSUMER`, `BUSINESS`, `CORPORATE`, `FLEET`, `PURCHASING`, `GIFT`, `PREPAID`, `SPECIALTY`, `UNKNOWN`. A value the SDK does not know yet is passed through as a plain string.
+One of: `CONSUMER`, `BUSINESS`, `CORPORATE`, `FLEET`, `PURCHASING`, `GIFT`, `PREPAID`, `SPECIALTY`, `UNKNOWN`. A value the SDK does not know yet is passed through as a plain string. The `CardCategory` constants hold these values.
 
 [Back to top](#) · [Back to README](../README.md)
 

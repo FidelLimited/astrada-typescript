@@ -15,7 +15,7 @@
 
 `Array<string>`, optional
 
-One of: `cardsubscription.created`, `cardsubscription.updated`, `cardholder.updated`, `transaction.created`, `transaction.updated`, `transactionmessage.created`, `networkbulkfeed.statechanged`, `enrichment.merchant.created`, `banklink.completed`, `bankaccount.state_changed`, `banktransaction.created`, `banktransaction.deleted`, `transaction.match.created`, `transaction.match.deleted`. A value the SDK does not know yet is passed through as a plain string.
+One of: `cardsubscription.created`, `cardsubscription.updated`, `cardholder.updated`, `transaction.created`, `transaction.updated`, `transactionmessage.created`, `networkbulkfeed.statechanged`, `enrichment.merchant.created`, `banklink.completed`, `bankaccount.state_changed`, `banktransaction.created`, `banktransaction.deleted`, `transaction.match.created`, `transaction.match.deleted`. A value the SDK does not know yet is passed through as a plain string. The `EventType` constants hold these values.
 
 ### `enabled`
 

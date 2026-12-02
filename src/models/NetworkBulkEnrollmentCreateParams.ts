@@ -146,16 +146,19 @@ export interface NetworkBulkEnrollmentCreateParams {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkEnrollmentCreateParamsNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkEnrollmentCreateParamsNetworkEnum = typeof NetworkBulkEnrollmentCreateParamsNetworkEnum[keyof typeof NetworkBulkEnrollmentCreateParamsNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardCountBand (same values).
  */
 export const NetworkBulkEnrollmentCreateParamsCardCountBandEnum = {
     BAND_1_50: '1-50',
@@ -165,15 +168,18 @@ export const NetworkBulkEnrollmentCreateParamsCardCountBandEnum = {
     BAND_5001_25000: '5001-25000',
     BAND_25000_PLUS: '25000+'
 } as const;
+/** @deprecated Use CardCountBand (same values). */
 export type NetworkBulkEnrollmentCreateParamsCardCountBandEnum = typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCreateParamsCardCountBandEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkEnrollmentOutreach (same values).
  */
 export const NetworkBulkEnrollmentCreateParamsOutreachEnum = {
     Astrada: 'astrada',
     Self: 'self'
 } as const;
+/** @deprecated Use NetworkBulkEnrollmentOutreach (same values). */
 export type NetworkBulkEnrollmentCreateParamsOutreachEnum = typeof NetworkBulkEnrollmentCreateParamsOutreachEnum[keyof typeof NetworkBulkEnrollmentCreateParamsOutreachEnum] | (string & {});
 
 

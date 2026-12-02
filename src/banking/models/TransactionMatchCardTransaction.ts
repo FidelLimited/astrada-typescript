@@ -32,7 +32,7 @@ export interface TransactionMatchCardTransaction {
      */
     date?: string;
     /**
-     * The transaction amount.
+     * The transaction amount. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
      * @type {number}
      * @memberof TransactionMatchCardTransaction
      */

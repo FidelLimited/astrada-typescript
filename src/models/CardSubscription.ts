@@ -155,6 +155,7 @@ export interface CardSubscription {
 
 /**
  * @export
+ * @deprecated Use CardSubscriptionState (same values).
  */
 export const CardSubscriptionStateEnum = {
     Creating: 'creating',
@@ -166,16 +167,19 @@ export const CardSubscriptionStateEnum = {
     ReqSca: 'reqSCA',
     FailedToCreate: 'failed-to-create'
 } as const;
+/** @deprecated Use CardSubscriptionState (same values). */
 export type CardSubscriptionStateEnum = typeof CardSubscriptionStateEnum[keyof typeof CardSubscriptionStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use EnrollmentType (same values).
  */
 export const CardSubscriptionEnrollmentTypeEnum = {
     CardholderSingle: 'cardholder-single',
     NetworkBulk: 'network-bulk',
     BankFeed: 'bank-feed'
 } as const;
+/** @deprecated Use EnrollmentType (same values). */
 export type CardSubscriptionEnrollmentTypeEnum = typeof CardSubscriptionEnrollmentTypeEnum[keyof typeof CardSubscriptionEnrollmentTypeEnum] | (string & {});
 
 

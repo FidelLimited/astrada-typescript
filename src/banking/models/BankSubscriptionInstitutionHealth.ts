@@ -68,12 +68,14 @@ export interface BankSubscriptionInstitutionHealth {
 
 /**
  * @export
+ * @deprecated Use InstitutionRefreshInterval (same values).
  */
 export const BankSubscriptionInstitutionHealthRefreshIntervalEnum = {
     Normal: 'NORMAL',
     Delayed: 'DELAYED',
     Stopped: 'STOPPED'
 } as const;
+/** @deprecated Use InstitutionRefreshInterval (same values). */
 export type BankSubscriptionInstitutionHealthRefreshIntervalEnum = typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum[keyof typeof BankSubscriptionInstitutionHealthRefreshIntervalEnum] | (string & {});
 
 

@@ -54,6 +54,7 @@ export interface WebhookCreateParams {
 
 /**
  * @export
+ * @deprecated Use EventType (same values).
  */
 export const WebhookCreateParamsEventTypesEnum = {
     CardsubscriptionCreated: 'cardsubscription.created',
@@ -71,6 +72,7 @@ export const WebhookCreateParamsEventTypesEnum = {
     TransactionMatchCreated: 'transaction.match.created',
     TransactionMatchDeleted: 'transaction.match.deleted'
 } as const;
+/** @deprecated Use EventType (same values). */
 export type WebhookCreateParamsEventTypesEnum = typeof WebhookCreateParamsEventTypesEnum[keyof typeof WebhookCreateParamsEventTypesEnum] | (string & {});
 
 

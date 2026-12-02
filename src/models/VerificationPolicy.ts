@@ -73,6 +73,7 @@ export interface VerificationPolicy {
 
 /**
  * @export
+ * @deprecated Use VerificationPolicyStripeValidationLevel (same values).
  */
 export const VerificationPolicyStripeValidationLevelEnum = {
     Highest: 'HIGHEST',
@@ -80,6 +81,7 @@ export const VerificationPolicyStripeValidationLevelEnum = {
     Medium: 'MEDIUM',
     Low: 'LOW'
 } as const;
+/** @deprecated Use VerificationPolicyStripeValidationLevel (same values). */
 export type VerificationPolicyStripeValidationLevelEnum = typeof VerificationPolicyStripeValidationLevelEnum[keyof typeof VerificationPolicyStripeValidationLevelEnum] | (string & {});
 
 

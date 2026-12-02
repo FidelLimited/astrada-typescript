@@ -12,7 +12,7 @@ The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk
 
 Always `sdk-unified`.
 
-One of: `sdk-unified`. A value the SDK does not know yet is passed through as a plain string.
+One of: `sdk-unified`. A value the SDK does not know yet is passed through as a plain string. The `ConsentChannel` constants hold these values.
 
 ### `textVersionId`
 

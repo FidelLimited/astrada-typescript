@@ -258,14 +258,17 @@ export class CardSubscriptionApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use CardSubscriptionExpand (same values).
  */
 export const GetCardSubscriptionExpandEnum = {
     Card: 'card',
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use CardSubscriptionExpand (same values). */
 export type GetCardSubscriptionExpandEnum = typeof GetCardSubscriptionExpandEnum[keyof typeof GetCardSubscriptionExpandEnum];
 /**
  * @export
+ * @deprecated Use CardSubscriptionState; this field takes only some of its values.
  */
 export const ListCardSubscriptionsStateEnum = {
     Pending: 'pending',
@@ -275,12 +278,15 @@ export const ListCardSubscriptionsStateEnum = {
     ReqSca: 'reqSCA',
     FailedToCreate: 'failed-to-create'
 } as const;
+/** @deprecated Use CardSubscriptionState; this field takes only some of its values. */
 export type ListCardSubscriptionsStateEnum = typeof ListCardSubscriptionsStateEnum[keyof typeof ListCardSubscriptionsStateEnum];
 /**
  * @export
+ * @deprecated Use CardSubscriptionExpand (same values).
  */
 export const ListCardSubscriptionsExpandEnum = {
     Card: 'card',
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use CardSubscriptionExpand (same values). */
 export type ListCardSubscriptionsExpandEnum = typeof ListCardSubscriptionsExpandEnum[keyof typeof ListCardSubscriptionsExpandEnum];

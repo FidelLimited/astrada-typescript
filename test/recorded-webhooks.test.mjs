@@ -132,12 +132,16 @@ test('strict mode reads the real GET /transaction-messages/{id} answer, whose _l
   assert.deepEqual(message, recording.body);
 });
 
-test('strict mode takes a bare link only when it is a path; "garbage" or "" is still drift', () => {
+test('strict mode takes a bare link when it is a path or an http(s) URL; "garbage" or "" is still drift', () => {
   const { validate } = require('../dist/client/validate.js');
   const linkSchema = { $ref: '#/components/schemas/transaction-message-links' };
-  assert.doesNotThrow(() => validate({ self: '/transaction-messages/x' }, linkSchema, 'main'));
-  for (const bad of ['garbage', '', 'https-less']) {
-    assert.throws(() => validate({ self: bad }, linkSchema, 'main'), /\$\.self is not an object \(or a link path starting with "\/"\)/, bad);
+  // An href can be relative or absolute (src/webhook-body-type.ts compares only the path), so a bare
+  // string link can be either too.
+  for (const good of ['/transaction-messages/x', 'https://api.astrada.co/transaction-messages/x', 'http://localhost:8080/transaction-messages/x?a=1', 'HTTPS://API.ASTRADA.CO/x']) {
+    assert.doesNotThrow(() => validate({ self: good }, linkSchema, 'main'), good);
+  }
+  for (const bad of ['garbage', '', 'https-less', 'https://', 'https:///x', 'ftp://host/x', 'https://host/a b', 'mailto:a@b.c']) {
+    assert.throws(() => validate({ self: bad }, linkSchema, 'main'), /\$\.self is not an object \(or a link: a path starting with "\/" or an http\(s\) URL\)/, bad);
   }
 });
 
@@ -163,6 +167,19 @@ test('webhookSchema fails loudly when the transaction-message schema or its requ
   assert.throws(() => webhookSchema('transactionmessage.created', { 'transaction-message': { type: 'object' } }), /required list is missing/);
   // Other events keep the resource schema.
   assert.deepEqual(webhookSchema('transaction.created', {}), { $ref: '#/components/schemas/transaction' });
+});
+
+test('a strict client checks its webhook schema when it is made, not at the first delivery', (t) => {
+  const { SCHEMAS } = require('../dist/client/schemas.js');
+  const saved = SCHEMAS.main['transaction-message'];
+  t.after(() => { SCHEMAS.main['transaction-message'] = saved; });
+  delete SCHEMAS.main['transaction-message'];
+  const options = { environment: 'sandbox', accessToken: 't', webhookSecret: 'whsec_' + Buffer.from('x'.repeat(32)).toString('base64') };
+  assert.throws(() => new sdk.Astrada({ ...options, strict: true }), /webhookSchema: the transaction-message schema or its required list is missing/);
+  // Strict mode is the only reader, so a client without it is made as before.
+  assert.doesNotThrow(() => new sdk.Astrada(options));
+  SCHEMAS.main['transaction-message'] = saved;
+  assert.doesNotThrow(() => new sdk.Astrada({ ...options, strict: true }));
 });
 
 test('enrichment.merchant.created needs a merchant value; a bank transaction body does not pass as one', () => {

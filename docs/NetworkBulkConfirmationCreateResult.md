@@ -27,7 +27,7 @@ The subaccount of the open request, the same as the request's.
 
 The network of the open request, the same as the request's.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `bin`
 
@@ -41,7 +41,7 @@ The first 8 digits of the card, exactly as submitted.
 
 The bulk likelihood grade the client saw for this BIN, as sent on the create request. `unchecked` when the request had no grade because it could not be determined.
 
-One of: `proven`, `high`, `medium`, `low`, `none`, `unchecked`. A value the SDK does not know yet is passed through as a plain string.
+One of: `proven`, `high`, `medium`, `low`, `none`, `unchecked`. A value the SDK does not know yet is passed through as a plain string. The `BulkLikelihood` constants hold these values.
 
 ### `binInfo`
 

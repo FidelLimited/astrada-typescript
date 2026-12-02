@@ -136,27 +136,33 @@ export interface NetworkBulkFeedCreateAmex {
 
 /**
  * @export
+ * @deprecated Use PanFormat (same values).
  */
 export const NetworkBulkFeedCreateAmexPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
+/** @deprecated Use PanFormat (same values). */
 export type NetworkBulkFeedCreateAmexPanFormatEnum = typeof NetworkBulkFeedCreateAmexPanFormatEnum[keyof typeof NetworkBulkFeedCreateAmexPanFormatEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkCode; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateAmexNetworkEnum = {
     Amex: 'AMEX'
 } as const;
+/** @deprecated Use NetworkCode; this field takes only some of its values. */
 export type NetworkBulkFeedCreateAmexNetworkEnum = typeof NetworkBulkFeedCreateAmexNetworkEnum[keyof typeof NetworkBulkFeedCreateAmexNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkFeedType; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateAmexTypeEnum = {
     Gl: 'GL'
 } as const;
+/** @deprecated Use NetworkBulkFeedType; this field takes only some of its values. */
 export type NetworkBulkFeedCreateAmexTypeEnum = typeof NetworkBulkFeedCreateAmexTypeEnum[keyof typeof NetworkBulkFeedCreateAmexTypeEnum] | (string & {});
 
 

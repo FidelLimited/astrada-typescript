@@ -103,6 +103,11 @@ export class WebhooksResource extends GeneratedWebhooks {
 
     constructor(client: ClientCore, private readonly settings: { secret?: string; strict?: boolean }) {
         super(client);
+        // A strict client checks its webhook schemas now, so an SDK build without them fails at
+        // `new Astrada({ strict: true })` rather than at the first transaction message delivery. Cheap:
+        // one lookup in the generated SCHEMAS. Not at import time, which would break every client,
+        // strict or not, for a schema only strict mode reads.
+        if (settings.strict) webhookSchema('transactionmessage.created');
     }
 
     /**

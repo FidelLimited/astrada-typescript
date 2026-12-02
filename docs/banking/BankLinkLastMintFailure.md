@@ -18,7 +18,7 @@ When the failed completion attempt happened, in UTC, following ISO 8601 format.
 
 Whether the underlying failure is expected to clear on retry.
 
-One of: `permanent`, `transient`. A value the SDK does not know yet is passed through as a plain string.
+One of: `permanent`, `transient`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkMintFailureKind` constants hold these values.
 
 ### `failedAccountCount`
 

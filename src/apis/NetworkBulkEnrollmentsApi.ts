@@ -281,10 +281,12 @@ export class NetworkBulkEnrollmentsApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const GetOpenNetworkBulkEnrollmentNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type GetOpenNetworkBulkEnrollmentNetworkEnum = typeof GetOpenNetworkBulkEnrollmentNetworkEnum[keyof typeof GetOpenNetworkBulkEnrollmentNetworkEnum];

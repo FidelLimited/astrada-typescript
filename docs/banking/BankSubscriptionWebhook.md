@@ -21,7 +21,7 @@ The current status of the webhook configuration.
 - `none`: No webhook URL has been configured.
 
 
-One of: `pending`, `confirmed`, `none`. A value the SDK does not know yet is passed through as a plain string.
+One of: `pending`, `confirmed`, `none`. A value the SDK does not know yet is passed through as a plain string. The `BankSubscriptionWebhookStatus` constants hold these values.
 
 [Back to top](#) · [Back to README](../../README.md)
 

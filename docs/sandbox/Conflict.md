@@ -13,6 +13,12 @@
 
 One of: `Conflict`. A value the SDK does not know yet is passed through as a plain string.
 
+### `status`
+
+`number`, optional
+
+The HTTP status code of the response, repeated in the body.
+
 ### `currentValue`
 
 `string`, optional

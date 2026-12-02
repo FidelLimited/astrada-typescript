@@ -73,7 +73,7 @@ account's `bankEnrollment` applies to every subaccount.
 An `amex-visa` set on the account applies to every subaccount too, with or without the lock: subaccount reads return `amex-visa` whatever the subaccount stores. Stored subaccount values are kept.
 
 
-One of: `off`, `amex-only`, `amex-visa`, `on`. A value the SDK does not know yet is passed through as a plain string.
+One of: `off`, `amex-only`, `amex-visa`, `on`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentPolicyBankEnrollment` constants hold these values.
 
 ### `bankEnrollmentLocked`
 
@@ -96,7 +96,7 @@ form). Supersedes the deprecated `bulkEnrollmentEnabled` boolean; when both are
 set, the SDK prefers this field. Resolution: live per-field override-fallback.
 
 
-One of: `off`, `suggested`, `forced`. A value the SDK does not know yet is passed through as a plain string.
+One of: `off`, `suggested`, `forced`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentPolicyBulkEnrollment` constants hold these values.
 
 [Back to top](#) · [Back to README](../README.md)
 

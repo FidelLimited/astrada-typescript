@@ -36,18 +36,22 @@ export interface CreateSubaccountConfigurationsVISASingleEnrollment {
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsVISASingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsVISASingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsVISASingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISASingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsVISASingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsVISASingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsVISASingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsVISASingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

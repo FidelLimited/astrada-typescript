@@ -41,11 +41,13 @@ export interface BankLinkSyncParams {
 
 /**
  * @export
+ * @deprecated Use EventType; this field takes only some of its values.
  */
 export const BankLinkSyncParamsWebhooksEnum = {
     BanktransactionCreated: 'banktransaction.created',
     TransactionMatchCreated: 'transaction.match.created'
 } as const;
+/** @deprecated Use EventType; this field takes only some of its values. */
 export type BankLinkSyncParamsWebhooksEnum = typeof BankLinkSyncParamsWebhooksEnum[keyof typeof BankLinkSyncParamsWebhooksEnum] | (string & {});
 
 

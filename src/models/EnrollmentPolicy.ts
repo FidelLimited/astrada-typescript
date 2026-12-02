@@ -142,6 +142,7 @@ export interface EnrollmentPolicy {
 
 /**
  * @export
+ * @deprecated Use EnrollmentPolicyBankEnrollment (same values).
  */
 export const EnrollmentPolicyBankEnrollmentEnum = {
     Off: 'off',
@@ -149,16 +150,19 @@ export const EnrollmentPolicyBankEnrollmentEnum = {
     AmexVisa: 'amex-visa',
     On: 'on'
 } as const;
+/** @deprecated Use EnrollmentPolicyBankEnrollment (same values). */
 export type EnrollmentPolicyBankEnrollmentEnum = typeof EnrollmentPolicyBankEnrollmentEnum[keyof typeof EnrollmentPolicyBankEnrollmentEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use EnrollmentPolicyBulkEnrollment (same values).
  */
 export const EnrollmentPolicyBulkEnrollmentEnum = {
     Off: 'off',
     Suggested: 'suggested',
     Forced: 'forced'
 } as const;
+/** @deprecated Use EnrollmentPolicyBulkEnrollment (same values). */
 export type EnrollmentPolicyBulkEnrollmentEnum = typeof EnrollmentPolicyBulkEnrollmentEnum[keyof typeof EnrollmentPolicyBulkEnrollmentEnum] | (string & {});
 
 

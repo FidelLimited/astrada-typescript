@@ -102,30 +102,36 @@ export interface BankLinkingPolicy {
 
 /**
  * @export
+ * @deprecated Use BankLinkAccountType (same values).
  */
 export const BankLinkingPolicyAccountTypesEnum = {
     Checking: 'checking',
     Savings: 'savings',
     Credit: 'credit'
 } as const;
+/** @deprecated Use BankLinkAccountType (same values). */
 export type BankLinkingPolicyAccountTypesEnum = typeof BankLinkingPolicyAccountTypesEnum[keyof typeof BankLinkingPolicyAccountTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankLinkProvider (same values).
  */
 export const BankLinkingPolicyProvidersEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
+/** @deprecated Use BankLinkProvider (same values). */
 export type BankLinkingPolicyProvidersEnum = typeof BankLinkingPolicyProvidersEnum[keyof typeof BankLinkingPolicyProvidersEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankLinkProvider (same values).
  */
 export const BankLinkingPolicyDefaultProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
+/** @deprecated Use BankLinkProvider (same values). */
 export type BankLinkingPolicyDefaultProviderEnum = typeof BankLinkingPolicyDefaultProviderEnum[keyof typeof BankLinkingPolicyDefaultProviderEnum] | (string & {});
 
 

@@ -178,6 +178,7 @@ export interface Transaction {
 
 /**
  * @export
+ * @deprecated Use TransactionStatus (same values).
  */
 export const TransactionStatusEnum = {
     Pending: 'PENDING',
@@ -185,10 +186,12 @@ export const TransactionStatusEnum = {
     Declined: 'DECLINED',
     Settled: 'SETTLED'
 } as const;
+/** @deprecated Use TransactionStatus (same values). */
 export type TransactionStatusEnum = typeof TransactionStatusEnum[keyof typeof TransactionStatusEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use TransactionType (same values).
  */
 export const TransactionTransactionTypeEnum = {
     Debit01: 'DEBIT_01',
@@ -202,6 +205,7 @@ export const TransactionTransactionTypeEnum = {
     Admin01: 'ADMIN_01',
     Admin02: 'ADMIN_02'
 } as const;
+/** @deprecated Use TransactionType (same values). */
 export type TransactionTransactionTypeEnum = typeof TransactionTransactionTypeEnum[keyof typeof TransactionTransactionTypeEnum] | (string & {});
 
 
