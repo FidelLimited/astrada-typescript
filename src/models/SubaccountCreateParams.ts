@@ -39,6 +39,15 @@ export interface SubaccountCreateParams {
      * @memberof SubaccountCreateParams
      */
     configurations: CreateSubaccountConfigurations;
+    /**
+     * Turn merchant enrichment on or off for this subaccount. Turning it on works only when
+     * Astrada has turned it on for your account (on request); otherwise the request is refused.
+     * Turning it off always works. Leave it out to take the account's value.
+     * 
+     * @type {boolean}
+     * @memberof SubaccountCreateParams
+     */
+    merchantEnrichmentEnabled?: boolean;
 }
 
 /**
@@ -62,6 +71,7 @@ export function SubaccountCreateParamsFromJSONTyped(json: any, ignoreDiscriminat
         
         'name': json['name'],
         'configurations': CreateSubaccountConfigurationsFromJSON(json['configurations']),
+        'merchantEnrichmentEnabled': json['merchantEnrichmentEnabled'] == null ? undefined : json['merchantEnrichmentEnabled'],
     };
 }
 
@@ -78,6 +88,7 @@ export function SubaccountCreateParamsToJSONTyped(value?: SubaccountCreateParams
         
         'name': value['name'],
         'configurations': CreateSubaccountConfigurationsToJSON(value['configurations']),
+        'merchantEnrichmentEnabled': value['merchantEnrichmentEnabled'],
     };
 }
 

@@ -29,7 +29,7 @@ The share that failed because of the provider, from 0 to 1.
 
 Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).
 
-One of: `NORMAL`, `DELAYED`, `STOPPED`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `NORMAL`, `DELAYED`, `STOPPED`. A value the SDK does not know yet is passed through as a plain string. The `InstitutionRefreshInterval` constants hold these values.
 
 ### `incidents`
 

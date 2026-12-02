@@ -41,7 +41,7 @@ The subaccount of the open request, the same as the request's.
 
 The network of the open request, the same as the request's.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `state`
 

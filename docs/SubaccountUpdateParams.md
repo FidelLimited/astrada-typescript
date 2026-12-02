@@ -27,6 +27,15 @@ LOW is internal-only and is rejected on this endpoint.
 
 [CustomerEnrollmentPolicy](CustomerEnrollmentPolicy.md), optional
 
+### `merchantEnrichmentEnabled`
+
+`boolean`, optional
+
+Turn merchant enrichment on or off for this subaccount. Turning it on works only when
+Astrada has turned it on for your account (on request); otherwise the request is refused.
+Turning it off always works. Leave it out to keep the current value.
+
+
 [Back to top](#) · [Back to README](../README.md)
 
 

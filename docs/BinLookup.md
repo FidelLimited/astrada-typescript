@@ -24,7 +24,7 @@ The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is
 
 The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS )
 
-One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`. A value the SDK does not know yet is passed through as a plain string. The `CardType` constants hold these values.
 
 ### `fundingType`
 
@@ -32,7 +32,7 @@ One of: `COMMERCIAL`, `CORPORATE`, `CONSUMER`, `SMALL_BUSINESS`, ``. A value the
 
 The card funding type (e.g., prepaid, debit, credit)
 
-One of: `CREDIT`, `DEBIT`, `PREPAID`. A value the SDK does not know yet is passed through as a plain string.
+One of: `CREDIT`, `DEBIT`, `PREPAID`. A value the SDK does not know yet is passed through as a plain string. The `FundingType` constants hold these values.
 
 ### `cardCategory`
 
@@ -45,7 +45,7 @@ More specific than `type`: it separates `FLEET`, `PURCHASING` and `GIFT` cards t
 it as "not determined", not as "consumer".
 
 
-One of: `CONSUMER`, `BUSINESS`, `CORPORATE`, `FLEET`, `PURCHASING`, `GIFT`, `PREPAID`, `SPECIALTY`, `UNKNOWN`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `CONSUMER`, `BUSINESS`, `CORPORATE`, `FLEET`, `PURCHASING`, `GIFT`, `PREPAID`, `SPECIALTY`, `UNKNOWN`. A value the SDK does not know yet is passed through as a plain string. The `CardCategory` constants hold these values.
 
 ### `cardFundingType`
 
@@ -57,7 +57,7 @@ and `GIFT` cards (which `fundingType` reports as `PREPAID` or `DEBIT`). `UNKNOWN
 the reference data does not classify the BIN.
 
 
-One of: `CREDIT`, `CHARGE`, `DEBIT`, `PREPAID`, `GIFT`, `UNKNOWN`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `CREDIT`, `CHARGE`, `DEBIT`, `PREPAID`, `GIFT`, `UNKNOWN`. A value the SDK does not know yet is passed through as a plain string. The `CardFundingType` constants hold these values.
 
 ### `issuerName`
 
@@ -112,7 +112,7 @@ to a region; treat it as "not determined". It always matches the returned
 `issuerCountry`.
 
 
-One of: `NA`, `LATAM`, `EU`, `APAC`, `MEA`, `UNKNOWN`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `NA`, `LATAM`, `EU`, `APAC`, `MEA`, `UNKNOWN`. A value the SDK does not know yet is passed through as a plain string. The `IssuerRegion` constants hold these values.
 
 ### `warnings`
 

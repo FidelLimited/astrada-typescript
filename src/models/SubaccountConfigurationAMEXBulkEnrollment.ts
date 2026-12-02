@@ -42,6 +42,7 @@ export interface SubaccountConfigurationAMEXBulkEnrollment {
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const SubaccountConfigurationAMEXBulkEnrollmentCountriesEnum = {
     Usa: 'USA',
@@ -52,22 +53,27 @@ export const SubaccountConfigurationAMEXBulkEnrollmentCountriesEnum = {
     Aus: 'AUS',
     Nzl: 'NZL'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type SubaccountConfigurationAMEXBulkEnrollmentCountriesEnum = typeof SubaccountConfigurationAMEXBulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationAMEXBulkEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const SubaccountConfigurationAMEXBulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type SubaccountConfigurationAMEXBulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationAMEXBulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationAMEXBulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const SubaccountConfigurationAMEXBulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type SubaccountConfigurationAMEXBulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationAMEXBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationAMEXBulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

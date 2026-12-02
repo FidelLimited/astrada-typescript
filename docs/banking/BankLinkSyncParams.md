@@ -9,7 +9,7 @@
 
 The events this sync sends. Default (field left out) is both. An empty array sends neither; transactions are still stored and matched. Names outside this list are ignored, not refused.
 
-One of: `banktransaction.created`, `transaction.match.created`. A value the SDK does not know yet is passed through as a plain string.
+One of: `banktransaction.created`, `transaction.match.created`. A value the SDK does not know yet is passed through as a plain string. The `EventType` constants hold these values.
 
 ### `force`
 

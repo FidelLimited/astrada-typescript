@@ -203,7 +203,8 @@ export interface Card {
      */
     network?: "visa" | "mastercard" | "amex" | (string & {}) | null;
     /**
-     * The country of issuance for this card following ISO 3166 alpha-3.
+     * The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can
+     * appear, so read this as an open string and accept codes your integration does not know.
      */
     country: "USA" | "CAN" | "GBR" | "SWE" | "ITA" | "AUS" | "NZL" | "PRT" | "BEL" | "SGP" | (string & {});
     /**
@@ -386,6 +387,10 @@ export interface Conflict {
     detail: string;
     title?: "Conflict" | (string & {});
     /**
+     * The HTTP status code of the response, repeated in the body.
+     */
+    status?: number;
+    /**
      * Current value for the property causing the conflict
      */
     currentValue?: string;
@@ -398,6 +403,10 @@ export interface Conflict {
 export interface UnprocessableEntity {
     detail: string;
     title: "Unprocessable Entity" | (string & {});
+    /**
+     * The HTTP status code of the response, repeated in the body.
+     */
+    status?: number;
 }
 
 export interface CardVerificationLinks {
@@ -632,7 +641,7 @@ export interface CardholderUpdateParams {
 
 export interface EnrollmentMethodsParams {
     /**
-     * The card's Bank Identification Number (BIN), consisting of the first 6 to 11 digits of the card number. Providing more digits yields more precise results: for example, two cards that share the same 6-digit BIN may support different enrollment methods. Send as many digits as you have, up to 11. For Mastercard, 8 digits or fewer can match several card ranges; when those ranges disagree, `bulkLikelihood` is capped at `medium` (a `proven` BIN keeps `proven`), and at `medium` a Mastercard card is not offered `network-bulk`.
+     * The card's Bank Identification Number (BIN), consisting of the first 6 to 11 digits of the card number. Providing more digits yields more precise results: for example, two cards that share the same 6-digit BIN may support different enrollment methods. Send as many digits as you have, up to 11. For Mastercard, 8 digits or fewer can match several card ranges; when those ranges disagree, `bulkLikelihood` is capped at `medium` (a `proven` BIN keeps `proven`), and at `medium` a Mastercard card is not offered `network-bulk`. No card number starts with `0`, so a `bin` that starts with `0` gets `400`.
      */
     bin: string;
     /**
@@ -701,6 +710,20 @@ export interface EnrollmentMethodsResult {
      */
     unavailable?: Array<"bulkLikelihood" | (string & {})>;
 }
+
+export interface FineGrainedError {
+    detail: string;
+    title: string;
+    type: string;
+    errorCode: string;
+}
+
+/**
+ * A `400 Bad Request` body from `POST /enrollment-methods`: a validation problem, or a problem with
+ * `errorCode` `card_subscription.card_network_not_supported` when the BIN's card network is not
+ * supported.
+ */
+export type EnrollmentMethodsProblem = ValidationProblem | FineGrainedError;
 
 export interface EnrollmentLinkCreatedBy {
     /**
@@ -2232,6 +2255,13 @@ export interface Subaccount {
      */
     enforceIssuerCountry?: boolean;
     /**
+     * Whether merchant enrichment is on for this subaccount. Off by default. Astrada turns it
+     * on for an account on request; a subaccount created after that starts with the account's
+     * value. A subaccount can't have it on while its account has it off. Sent on every
+     * subaccount read, including the list; set it through the create and update requests.
+     */
+    merchantEnrichmentEnabled?: boolean;
+    /**
      * Platform-level enrollment rules resolved from the network configuration at read time.
      * Applied before the subaccount's own block lists and not configurable per account or
      * subaccount. Keyed by network (`VISA`, `MASTERCARD`, `AMEX`); a network with no rules is
@@ -2500,6 +2530,12 @@ export interface SubaccountUpdateParams {
      */
     verificationPolicy?: VerificationPolicy;
     enrollmentPolicy?: CustomerEnrollmentPolicy;
+    /**
+     * Turn merchant enrichment on or off for this subaccount. Turning it on works only when
+     * Astrada has turned it on for your account (on request); otherwise the request is refused.
+     * Turning it off always works. Leave it out to keep the current value.
+     */
+    merchantEnrichmentEnabled?: boolean;
 }
 
 export type SubaccountUpdateResult = Subaccount & {
@@ -2548,6 +2584,12 @@ export interface SubaccountCreateParams {
      */
     name: string;
     configurations: CreateSubaccountConfigurations;
+    /**
+     * Turn merchant enrichment on or off for this subaccount. Turning it on works only when
+     * Astrada has turned it on for your account (on request); otherwise the request is refused.
+     * Turning it off always works. Leave it out to take the account's value.
+     */
+    merchantEnrichmentEnabled?: boolean;
 }
 
 export interface TransactionLinks {
@@ -2794,9 +2836,7 @@ export interface TransactionMessage {
      */
     traceId?: string | null;
     /**
-     * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive amount in the message's `cardholderBillingCurrency`. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
-     *
-     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
      */
     discountAmount?: number | null;
     bankData?: TransactionMessageBankData;

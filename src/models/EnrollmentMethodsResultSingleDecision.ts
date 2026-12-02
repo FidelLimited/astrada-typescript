@@ -36,6 +36,7 @@ export interface EnrollmentMethodsResultSingleDecision {
 
 /**
  * @export
+ * @deprecated Use EnrollmentMethodsResultSingleDecisionReason (same values).
  */
 export const EnrollmentMethodsResultSingleDecisionReasonEnum = {
     BankEnrollmentRequired: 'bank-enrollment-required',
@@ -45,6 +46,7 @@ export const EnrollmentMethodsResultSingleDecisionReasonEnum = {
     NetworkRule: 'network-rule',
     Coverage: 'coverage'
 } as const;
+/** @deprecated Use EnrollmentMethodsResultSingleDecisionReason (same values). */
 export type EnrollmentMethodsResultSingleDecisionReasonEnum = typeof EnrollmentMethodsResultSingleDecisionReasonEnum[keyof typeof EnrollmentMethodsResultSingleDecisionReasonEnum] | (string & {});
 
 

@@ -9,7 +9,7 @@
 
 List of contracted regional areas for American Express
 
-One of: `USA`, `CAN`, `GBR`, `ITA`, `SWE`, `AUS`, `NZL`. A value the SDK does not know yet is passed through as a plain string.
+`SubaccountConfigurationAMEXCountriesEnum` is deprecated: The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
 
 ### `single-enrollment`
 

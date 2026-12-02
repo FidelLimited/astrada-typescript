@@ -133,11 +133,13 @@ export interface NetworkBulkFeedCreateCommon {
 
 /**
  * @export
+ * @deprecated Use PanFormat (same values).
  */
 export const NetworkBulkFeedCreateCommonPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
+/** @deprecated Use PanFormat (same values). */
 export type NetworkBulkFeedCreateCommonPanFormatEnum = typeof NetworkBulkFeedCreateCommonPanFormatEnum[keyof typeof NetworkBulkFeedCreateCommonPanFormatEnum] | (string & {});
 
 

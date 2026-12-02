@@ -27,7 +27,7 @@ The link's identifier.
   `maxUses`.
 
 
-One of: `cardholder`, `team`. A value the SDK does not know yet is passed through as a plain string.
+One of: `cardholder`, `team`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkKind` constants hold these values.
 
 ### `subaccountId`
 
@@ -55,7 +55,7 @@ One of: `card`. A value the SDK does not know yet is passed through as a plain s
 - `expired`: an active link past `expiresAt`.
 
 
-One of: `active`, `used`, `revoked`, `expired`. A value the SDK does not know yet is passed through as a plain string.
+One of: `active`, `used`, `revoked`, `expired`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkState` constants hold these values.
 
 ### `expiresAt`
 

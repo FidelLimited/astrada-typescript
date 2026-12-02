@@ -30,7 +30,7 @@ Resolution: the subaccount value is operative at request time; the account-level
 inheritance source applied when a subaccount is created, not a live fallback.
 
 
-One of: `HIGHEST`, `HIGH`, `MEDIUM`, `LOW`. A value the SDK does not know yet is passed through as a plain string.
+One of: `HIGHEST`, `HIGH`, `MEDIUM`, `LOW`. A value the SDK does not know yet is passed through as a plain string. The `VerificationPolicyStripeValidationLevel` constants hold these values.
 
 ### `sandbox`
 

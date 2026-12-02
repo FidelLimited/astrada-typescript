@@ -7,7 +7,9 @@
  *   transaction.created, transaction.updated  Transaction (GET /transactions/{id}), plus the
  *                                         `_embedded.messages` the webhook carries
  * Every other event type has `data` as the parsed JSON object. The list of event types is the
- * generated `WebhookCreateParamsEventTypesEnum`, so it follows the spec on each regeneration.
+ * generated `WebhookCreateParamsEventTypesEnum`, so it follows the spec on each regeneration; the
+ * named `EventType` (src/client/enums.ts, from api-spec's enum table) has the same values, and
+ * test/enums.test.mjs checks that the two agree.
  */
 import { verifyWebhook, WebhookEventTypeMismatchError, WebhookPayloadError, WebhookVerificationError, type WebhookHeaders, type VerifyWebhookOptions } from './webhooks.js';
 import {
@@ -64,8 +66,12 @@ function transactionWithMessages(json: unknown): TransactionWebhookData {
     return transaction;
 }
 
-/** Every event type a webhook can subscribe to. */
+/**
+ * Every event type a webhook can subscribe to.
+ * @deprecated Use EventType (same values, UPPER_SNAKE_CASE keys: `EventType.TRANSACTION_CREATED`).
+ */
 export const WebhookEventType = WebhookCreateParamsEventTypesEnum;
+/** @deprecated Use EventType (same values). */
 export type WebhookEventType = WebhookCreateParamsEventTypesEnum;
 
 /** The `data` type of each event type that has a model. */

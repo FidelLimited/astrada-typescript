@@ -129,12 +129,14 @@ export interface TransactionMatch {
 
 /**
  * @export
+ * @deprecated Use TransactionMatchConfidence (same values).
  */
 export const TransactionMatchConfidenceEnum = {
     High: 'HIGH',
     Medium: 'MEDIUM',
     Low: 'LOW'
 } as const;
+/** @deprecated Use TransactionMatchConfidence (same values). */
 export type TransactionMatchConfidenceEnum = typeof TransactionMatchConfidenceEnum[keyof typeof TransactionMatchConfidenceEnum] | (string & {});
 
 

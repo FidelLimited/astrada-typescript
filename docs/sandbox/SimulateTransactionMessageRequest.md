@@ -31,7 +31,7 @@ currency; whether it is required depends on the type:
   Defaults to the settled amount; required when nothing has been settled.
 
 
-One of: `authorization`, `adjustment`, `reversal`, `settlement`, `refund`. A value the SDK does not know yet is passed through as a plain string.
+One of: `authorization`, `adjustment`, `reversal`, `settlement`, `refund`. A value the SDK does not know yet is passed through as a plain string. The `SimulationMessageType` constants hold these values.
 
 ### `amount`
 

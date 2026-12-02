@@ -58,9 +58,17 @@ export interface SimulateTransactionScenarioRequest {
      */
     currency?: string;
     /**
-     * Optional card network override, so one scenario can be run
-     * against any network. When omitted, the scenario's own default
-     * network is used.
+     * Optional card network to run the scenario on. When omitted, the
+     * card's own network is used, read from the card with your access
+     * token. The scenario's own default network is used instead when the
+     * card's network cannot be read: the token lacks `cards:read`, the
+     * card is not found, the read fails, or its network is not one of
+     * these values.
+     * 
+     * The network shapes message times the way production does for that
+     * network. Visa times are in UTC and end in `Z`. Mastercard times are
+     * the merchant's local time with no time zone. Settlement messages on
+     * both networks carry their date at `23:59:59`.
      * 
      * @type {string}
      * @memberof SimulateTransactionScenarioRequest
@@ -83,6 +91,7 @@ export interface SimulateTransactionScenarioRequest {
 
 /**
  * @export
+ * @deprecated Use SimulationScenario (same values).
  */
 export const SimulateTransactionScenarioRequestScenarioEnum = {
     SimplePurchase: 'simple_purchase',
@@ -107,20 +116,24 @@ export const SimulateTransactionScenarioRequestScenarioEnum = {
     UberTurkeyFxReversal: 'uber_turkey_fx_reversal',
     UberIndiaFxClearing: 'uber_india_fx_clearing'
 } as const;
+/** @deprecated Use SimulationScenario (same values). */
 export type SimulateTransactionScenarioRequestScenarioEnum = typeof SimulateTransactionScenarioRequestScenarioEnum[keyof typeof SimulateTransactionScenarioRequestScenarioEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const SimulateTransactionScenarioRequestNetworkEnum = {
     Visa: 'VISA',
     Mastercard: 'MASTERCARD',
     Amex: 'AMEX'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type SimulateTransactionScenarioRequestNetworkEnum = typeof SimulateTransactionScenarioRequestNetworkEnum[keyof typeof SimulateTransactionScenarioRequestNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use SimulationSource (same values).
  */
 export const SimulateTransactionScenarioRequestSourceEnum = {
     Amexgl: 'amexgl',
@@ -131,6 +144,7 @@ export const SimulateTransactionScenarioRequestSourceEnum = {
     Vcf: 'vcf',
     Vop: 'vop'
 } as const;
+/** @deprecated Use SimulationSource (same values). */
 export type SimulateTransactionScenarioRequestSourceEnum = typeof SimulateTransactionScenarioRequestSourceEnum[keyof typeof SimulateTransactionScenarioRequestSourceEnum] | (string & {});
 
 

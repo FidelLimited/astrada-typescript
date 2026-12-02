@@ -291,13 +291,16 @@ export class CardApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use CardExpand (same values).
  */
 export const GetCardExpandEnum = {
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use CardExpand (same values). */
 export type GetCardExpandEnum = typeof GetCardExpandEnum[keyof typeof GetCardExpandEnum];
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const ListCardsCountryEnum = {
     Usa: 'USA',
@@ -308,11 +311,14 @@ export const ListCardsCountryEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type ListCardsCountryEnum = typeof ListCardsCountryEnum[keyof typeof ListCardsCountryEnum];
 /**
  * @export
+ * @deprecated Use CardExpand (same values).
  */
 export const ListCardsExpandEnum = {
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use CardExpand (same values). */
 export type ListCardsExpandEnum = typeof ListCardsExpandEnum[keyof typeof ListCardsExpandEnum];

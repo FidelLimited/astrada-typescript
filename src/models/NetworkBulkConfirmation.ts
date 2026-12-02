@@ -131,16 +131,19 @@ export interface NetworkBulkConfirmation {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkConfirmationNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkConfirmationNetworkEnum = typeof NetworkBulkConfirmationNetworkEnum[keyof typeof NetworkBulkConfirmationNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BulkLikelihood (same values).
  */
 export const NetworkBulkConfirmationGradeEnum = {
     Proven: 'proven',
@@ -150,6 +153,7 @@ export const NetworkBulkConfirmationGradeEnum = {
     None: 'none',
     Unchecked: 'unchecked'
 } as const;
+/** @deprecated Use BulkLikelihood (same values). */
 export type NetworkBulkConfirmationGradeEnum = typeof NetworkBulkConfirmationGradeEnum[keyof typeof NetworkBulkConfirmationGradeEnum] | (string & {});
 
 /**

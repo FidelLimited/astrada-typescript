@@ -36,6 +36,7 @@ export interface NetworkBlockedCardRule {
 
 /**
  * @export
+ * @deprecated Use CardType (same values).
  */
 export const NetworkBlockedCardRuleCardTypeEnum = {
     Commercial: 'COMMERCIAL',
@@ -43,16 +44,19 @@ export const NetworkBlockedCardRuleCardTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
+/** @deprecated Use CardType (same values). */
 export type NetworkBlockedCardRuleCardTypeEnum = typeof NetworkBlockedCardRuleCardTypeEnum[keyof typeof NetworkBlockedCardRuleCardTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType (same values).
  */
 export const NetworkBlockedCardRuleFundingTypesEnum = {
     Credit: 'CREDIT',
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
+/** @deprecated Use FundingType (same values). */
 export type NetworkBlockedCardRuleFundingTypesEnum = typeof NetworkBlockedCardRuleFundingTypesEnum[keyof typeof NetworkBlockedCardRuleFundingTypesEnum] | (string & {});
 
 

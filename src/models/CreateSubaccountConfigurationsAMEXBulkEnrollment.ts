@@ -36,18 +36,22 @@ export interface CreateSubaccountConfigurationsAMEXBulkEnrollment {
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXBulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

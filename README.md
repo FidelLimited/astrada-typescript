@@ -83,12 +83,13 @@ lists every method.
 Path parameters come first, then the query parameters or the body as one plain object, then per-call options:
 
 ```ts
+import { EventType } from '@astrada.co/ts-astrada-sdk';
 import { astrada } from './astrada.js';
 
 const subscription = await astrada.cardSubscriptions.get('3c9d2f1a-8b7e-4c6d-9a5f-0e1b2c3d4e5f', { expand: ['card'] });
 const webhook = await astrada.webhooks.create({
   url: 'https://example.com/astrada/webhooks',
-  eventTypes: ['transaction.created', 'transaction.updated'],
+  eventTypes: [EventType.TRANSACTION_CREATED, EventType.TRANSACTION_UPDATED],
   subaccountId: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',
 });
 console.log(subscription.state, webhook.id);
@@ -246,12 +247,18 @@ The client returns the JSON the API sent, unchanged, typed from the API definiti
 - Enums are open: a value newer than this SDK (a new transaction status, a new card network) arrives as sent,
   and the types say so (`'PENDING' | 'SETTLED' | ... | (string & {})`), so handle the values you do not know.
   Country fields take any ISO 3166 code.
+- Every set of enum values is a const object of the same name, exported from the package root:
+  `MessageType.AUTH_REQU` is `'AUTH_REQU'`, `EventType.TRANSACTION_CREATED` is `'transaction.created'`. The
+  values are the API's strings, so a constant goes where a string is expected and a field compares equal to it.
+  The older per-field names (`TransactionMessageMessageTypeEnum`, `WebhookEventType`) still work and are
+  deprecated.
 - Fields the API added after this SDK was built are kept on the object, and keys keep their spelling
   (`single-enrollment`).
 - Amounts on transactions and transaction messages are decimal numbers in the currency's major units
   (`12.34` is 12.34 USD). The sandbox simulations take whole minor units (`4500` is 45.00). `toMinorUnits` and
   `fromMinorUnits` convert, with each currency's decimals (`JPY` has none, `KWD` three).
-- A card says `network: 'visa'`, a transaction `network: 'VISA'`. `networkOf` gives one spelling for both.
+- A card says `network: 'visa'`, a transaction `network: 'VISA'`. `networkOf` gives one spelling for both, the
+  values of `Network` (`networkOf(transaction.network) === Network.VISA`).
 - Links are `{ href }` objects, except that `GET /transaction-messages/{id}` sends `_links.self` as a bare path
   string (`"/transaction-messages/..."`); it is returned as sent, so read the path from either form.
 
@@ -259,7 +266,7 @@ The client returns the JSON the API sent, unchanged, typed from the API definiti
 `ResponseValidationError` when one is not the shape it gives: a missing required field, `null` where the
 definition does not allow it, an empty string in a required date-time, a number where it says object. `path`
 names the field (`$.dateTime`) and `raw` holds the whole answer. Extra fields, new enum values and a link sent as
-a bare path string never throw.
+a bare path or http(s) URL never throw.
 
 Without `strict`, an answer is never emptied or changed, and never throws: what does not match is there as sent,
 an empty date-time included (`""`).
@@ -295,12 +302,12 @@ host. A custom `basePath`, such as a mock server, passes only when you mark it w
 the production host never passes.
 
 ```ts
-import { toMinorUnits } from '@astrada.co/ts-astrada-sdk';
+import { SimulationTransactionType, toMinorUnits } from '@astrada.co/ts-astrada-sdk';
 import { astrada } from './astrada.js';
 
 const { messageId } = await astrada.sandbox.simulateTransaction({
   cardId: '24c4f90d-ab3b-4f6e-8a1d-d251a4fcf34c',
-  type: 'authorization',
+  type: SimulationTransactionType.AUTHORIZATION,
   amount: toMinorUnits(45, 'USD'), // minor units: 4500 is 45.00
   currency: 'USD',
   merchant: { name: 'Corner Coffee', mcc: '5814', city: 'Austin', country: 'USA' },
@@ -333,13 +340,13 @@ Enrollment](https://docs.astrada.co/docs/sandbox-bulk-enrollment).
 The feed's body is a union on `network`: set `network` and the type shows that network's fields.
 
 ```ts
-import { ConflictError } from '@astrada.co/ts-astrada-sdk';
+import { ConflictError, NetworkCode } from '@astrada.co/ts-astrada-sdk';
 import { astrada } from './astrada.js';
 
 const networkReference = '1_123_45_6789'; // a Visa RPIC
 try {
   await astrada.networkBulkFeeds.create({
-    network: 'VISA',
+    network: NetworkCode.VISA,
     type: 'VCF',
     networkReference,
     subaccountId: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',
@@ -447,6 +454,7 @@ import { appendFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage } from 'node:http';
 import {
   Astrada,
+  EventType,
   WebhookEventTypeMismatchError,
   WebhookPayloadError,
   WebhookVerificationError,
@@ -461,11 +469,11 @@ const astrada = new Astrada({
 });
 
 astrada.webhooks
-  .on('transaction.created', async (event) => {
+  .on(EventType.TRANSACTION_CREATED, async (event) => {
     // Keep handlers short: record or queue the event, then return; do slow work afterwards.
     console.log('new transaction', event.data.id, event.data.status, event.data.transactionHoldAmount);
   })
-  .on('transactionmessage.created', async (event) => {
+  .on(EventType.TRANSACTION_MESSAGE_CREATED, async (event) => {
     console.log('message', event.data.id, event.data.messageType);
   })
   .on('*', async (event) => {
@@ -553,8 +561,8 @@ header, so the SDK checks the header against the signed body:
   link that has `id`, `messageType` and a `cardId` key; one whose `_links.self` points elsewhere is refused.
 - Fields the SDK does not know never fail the check, with two exceptions that stop a deleted delivery passing as
   its created sibling and back: `banktransaction.created` refuses a body with a non-null `deletedAt` and
-  `banktransaction.deleted` needs one, and `transaction.match.created` refuses a body with a top-level `reason`
-  key, even `null` (a created match has `reasons`).
+  `banktransaction.deleted` needs one, and `transaction.match.created` refuses a body with a non-null top-level
+  `reason` (a created match has `reasons`; a `null` one counts as absent).
 - A type newer than the SDK passes whatever its body.
 
 Either refusal throws `WebhookEventTypeMismatchError`, handled as described above.
@@ -580,12 +588,12 @@ are on the [Event Types](https://docs.astrada.co/reference/event-types) page.
 handler's real signature check passes in a test. Use a test secret, never your live one.
 
 ```ts
-import { Astrada, signTestWebhook, WebhookEventTypeMismatchError } from '@astrada.co/ts-astrada-sdk';
+import { Astrada, EventType, signTestWebhook, WebhookEventTypeMismatchError } from '@astrada.co/ts-astrada-sdk';
 
 const secret = 'whsec_' + Buffer.from('standin webhook secret, 32 bytes').toString('base64'); // a made-up test secret
 const astrada = new Astrada({ environment: 'sandbox', accessToken: 'test-token', webhookSecret: secret });
 const seen: string[] = [];
-astrada.webhooks.on('transaction.created', (event) => {
+astrada.webhooks.on(EventType.TRANSACTION_CREATED, (event) => {
   seen.push(event.data.id);
 });
 
@@ -595,13 +603,13 @@ const body = JSON.stringify({
   id: '7d3e9f1a-2b4c-4d6e-8f0a-1b2c3d4e5f6a',
   status: 'PENDING', /* ... */
 });
-const headers = signTestWebhook(secret, body, { type: 'transaction.created' });
+const headers = signTestWebhook(secret, body, { type: EventType.TRANSACTION_CREATED });
 await astrada.webhooks.handle(body, headers);
 console.log(seen); // [ '7d3e9f1a-2b4c-4d6e-8f0a-1b2c3d4e5f6a' ]
 
 // The same body under another type: refused with the mismatch error. Your endpoint keeps the body,
 // the headers and the message, then answers 2xx (see Receive webhooks).
-const replayed = signTestWebhook(secret, body, { type: 'transactionmessage.created' });
+const replayed = signTestWebhook(secret, body, { type: EventType.TRANSACTION_MESSAGE_CREATED });
 const refused = await astrada.webhooks.handle(body, replayed).catch((error: unknown) => error);
 console.log(refused instanceof WebhookEventTypeMismatchError); // true
 ```
@@ -630,12 +638,13 @@ its card, card subscription and cardholder without more calls.
 - Each expanded resource needs its own read scope (`cards:read`, `card-subscriptions:read`, `cardholder:read`).
 
 ```ts
+import { CardSubscriptionState } from '@astrada.co/ts-astrada-sdk';
 import { astrada } from './astrada.js';
 
 const subaccountId = '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b';
 
 // Filters: the subaccount's active card subscriptions, and its US cards that expire in 2027.
-const active = await astrada.cardSubscriptions.list({ subaccountId, state: 'active', limit: 50 });
+const active = await astrada.cardSubscriptions.list({ subaccountId, state: CardSubscriptionState.ACTIVE, limit: 50 });
 const expiring = await astrada.cards.list({ subaccountId, country: 'USA', expiryYear: 2027 });
 console.log(active.items.length, expiring.items.length);
 
@@ -1157,12 +1166,14 @@ Models:
 - [EnrollmentLinkSessionOutcome](docs/EnrollmentLinkSessionOutcome.md)
 - [EnrollmentLinkSubaccountNotFoundProblem](docs/EnrollmentLinkSubaccountNotFoundProblem.md)
 - [EnrollmentMethodsParams](docs/EnrollmentMethodsParams.md)
+- [EnrollmentMethodsProblem](docs/EnrollmentMethodsProblem.md)
 - [EnrollmentMethodsResult](docs/EnrollmentMethodsResult.md)
 - [EnrollmentMethodsResultBinInfo](docs/EnrollmentMethodsResultBinInfo.md)
 - [EnrollmentMethodsResultSingleDecision](docs/EnrollmentMethodsResultSingleDecision.md)
 - [EnrollmentPolicy](docs/EnrollmentPolicy.md)
 - [FailureReason](docs/FailureReason.md)
 - [FailureReasonAcsReferences](docs/FailureReasonAcsReferences.md)
+- [FineGrainedError](docs/FineGrainedError.md)
 - [Link](docs/Link.md)
 - [MastercardCountriesOrWildcard](docs/MastercardCountriesOrWildcard.md)
 - [NetworkBlockedCardRule](docs/NetworkBlockedCardRule.md)

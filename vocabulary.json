@@ -61,5 +61,785 @@
   "correlationIdOption": "correlationId",
   "requestIdHeader": "x-amzn-requestid",
   "errorTextEnd": "Request id: <requestId> (correlation id <correlationId>)",
-  "webhookEventTypeMismatch": "WebhookEventTypeMismatchError"
+  "webhookEventTypeMismatch": "WebhookEventTypeMismatchError",
+  "enums": {
+    "BankAccountNoLinkReason": {
+      "BULK_CARD_OWNS_MASK": "bulk_card_owns_mask",
+      "MASK_AMBIGUOUS_ACCOUNTS": "mask_ambiguous_accounts",
+      "MASK_AMBIGUOUS_CARDS": "mask_ambiguous_cards",
+      "CARD_LINKED_ELSEWHERE": "card_linked_elsewhere",
+      "CARD_NOT_ATTACHABLE": "card_not_attachable",
+      "NO_INSTITUTION_ID": "no_institution_id",
+      "MASK_MATCHES_NO_PLAUSIBLE_CARD": "mask_matches_no_plausible_card"
+    },
+    "BankAccountState": {
+      "ACTIVE": "active",
+      "AUTH_REQUIRED": "auth_required",
+      "DISCONNECTED": "disconnected"
+    },
+    "BankAccountType": {
+      "CHECKING": "checking",
+      "SAVINGS": "savings",
+      "PREPAID": "prepaid",
+      "CREDIT": "credit",
+      "LOAN": "loan",
+      "INVESTMENT": "investment",
+      "OTHER": "other"
+    },
+    "BankLinkAccountType": {
+      "CHECKING": "checking",
+      "SAVINGS": "savings",
+      "CREDIT": "credit"
+    },
+    "BankLinkMintFailureKind": {
+      "PERMANENT": "permanent",
+      "TRANSIENT": "transient"
+    },
+    "BankLinkPersona": {
+      "ADMIN": "admin",
+      "CARDHOLDER": "cardholder"
+    },
+    "BankLinkProvider": {
+      "PLAID": "plaid",
+      "MASTERCARD": "mastercard"
+    },
+    "BankLinkState": {
+      "PENDING": "pending",
+      "COMPLETED": "completed",
+      "EXPIRED": "expired"
+    },
+    "BankSubscriptionProvider": {
+      "PLAID": "PLAID",
+      "MASTERCARD_US": "MASTERCARD_US",
+      "MASTERCARD_EU": "MASTERCARD_EU"
+    },
+    "BankSubscriptionState": {
+      "ACTIVE": "active",
+      "ERROR": "error",
+      "AUTH_REQUIRED": "auth_required",
+      "DISCONNECTED": "disconnected"
+    },
+    "BankSubscriptionWebhookStatus": {
+      "PENDING": "pending",
+      "CONFIRMED": "confirmed",
+      "NONE": "none"
+    },
+    "BankTransactionEmissionType": {
+      "EARLY_CLEARING": "early_clearing",
+      "BANK_ONLY": "bank_only"
+    },
+    "BankTransactionSettlementState": {
+      "SETTLED": "settled",
+      "EARLY_CLEARED": "early_cleared",
+      "SUPERSEDED": "superseded"
+    },
+    "BankTransactionSource": {
+      "PLAID": "PLAID",
+      "UPLOAD": "UPLOAD",
+      "MASTERCARD_US": "MASTERCARD_US",
+      "MASTERCARD_EU": "MASTERCARD_EU"
+    },
+    "BankTransactionStatus": {
+      "POSTED": "posted",
+      "MATCHED": "matched",
+      "SETTLED": "settled",
+      "EARLY_CLEARED": "early_cleared",
+      "SUPERSEDED": "superseded"
+    },
+    "BankTransactionType": {
+      "DEBIT": "debit",
+      "CREDIT": "credit"
+    },
+    "BulkLikelihood": {
+      "PROVEN": "proven",
+      "HIGH": "high",
+      "MEDIUM": "medium",
+      "LOW": "low",
+      "NONE": "none",
+      "UNCHECKED": "unchecked"
+    },
+    "CardCategory": {
+      "CONSUMER": "CONSUMER",
+      "BUSINESS": "BUSINESS",
+      "CORPORATE": "CORPORATE",
+      "FLEET": "FLEET",
+      "PURCHASING": "PURCHASING",
+      "GIFT": "GIFT",
+      "PREPAID": "PREPAID",
+      "SPECIALTY": "SPECIALTY",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "CardCountBand": {
+      "BAND_1_50": "1-50",
+      "BAND_51_250": "51-250",
+      "BAND_251_1000": "251-1000",
+      "BAND_1001_5000": "1001-5000",
+      "BAND_5001_25000": "5001-25000",
+      "BAND_25000_PLUS": "25000+"
+    },
+    "CardExpand": {
+      "CARDHOLDER": "cardholder"
+    },
+    "CardFundingType": {
+      "CREDIT": "CREDIT",
+      "CHARGE": "CHARGE",
+      "DEBIT": "DEBIT",
+      "PREPAID": "PREPAID",
+      "GIFT": "GIFT",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "CardSubscriptionDeactivationReason": {
+      "CARD_LOST": "card_lost",
+      "CARD_STOLEN": "card_stolen",
+      "CARD_REPLACED": "card_replaced",
+      "CARD_CLOSED": "card_closed",
+      "CARDHOLDER_OFFBOARDED": "cardholder_offboarded",
+      "ORGANIZATION_OFFBOARDED": "organization_offboarded",
+      "SUSPECTED_FRAUD": "suspected_fraud",
+      "DUPLICATE_ENROLLMENT": "duplicate_enrollment",
+      "NO_LONGER_NEEDED": "no_longer_needed",
+      "OTHER": "other"
+    },
+    "CardSubscriptionExpand": {
+      "CARD": "card",
+      "CARDHOLDER": "cardholder"
+    },
+    "CardSubscriptionState": {
+      "CREATING": "creating",
+      "PENDING": "pending",
+      "ACTIVE": "active",
+      "DEACTIVATING": "deactivating",
+      "DEACTIVATED": "deactivated",
+      "EXPIRED": "expired",
+      "REQ_SCA": "reqSCA",
+      "FAILED_TO_CREATE": "failed-to-create"
+    },
+    "CardType": {
+      "COMMERCIAL": "COMMERCIAL",
+      "CORPORATE": "CORPORATE",
+      "CONSUMER": "CONSUMER",
+      "SMALL_BUSINESS": "SMALL_BUSINESS"
+    },
+    "CardVerificationAuthenticationFlow": {
+      "CHALLENGE": "challenge",
+      "FRICTIONLESS": "frictionless"
+    },
+    "CardVerificationState": {
+      "COMPLETED": "completed",
+      "FAILED": "failed",
+      "IN_PROGRESS": "in-progress"
+    },
+    "CardVerificationStepId": {
+      "FINGERPRINT": "fingerprint",
+      "CHALLENGE": "challenge",
+      "STRIPE_3DS": "stripe-3ds",
+      "STRIPE_HOLDS_PENDING": "stripe-holds-pending",
+      "STRIPE_AMOUNT_CONFIRM": "stripe-amount-confirm"
+    },
+    "CardVerificationType": {
+      "THREE_DS": "3DS",
+      "AUTOMATIC_BYPASS": "AUTOMATIC_BYPASS",
+      "MANUAL_BYPASS": "MANUAL_BYPASS",
+      "TEST_CARD_BYPASS": "TEST_CARD_BYPASS"
+    },
+    "ConsentChannel": {
+      "SDK_UNIFIED": "sdk-unified",
+      "SDK_LEGACY": "sdk-legacy",
+      "API": "api"
+    },
+    "ConsentPolicyMode": {
+      "OFF": "off",
+      "LOG": "log",
+      "ENFORCE": "enforce"
+    },
+    "Country": {
+      "USA": "USA",
+      "CAN": "CAN",
+      "IRL": "IRL",
+      "DEU": "DEU",
+      "CZE": "CZE",
+      "SWE": "SWE",
+      "NLD": "NLD",
+      "LTU": "LTU",
+      "GBR": "GBR",
+      "SVN": "SVN",
+      "LUX": "LUX",
+      "POL": "POL",
+      "SVK": "SVK",
+      "HUN": "HUN",
+      "ITA": "ITA",
+      "ROU": "ROU",
+      "FIN": "FIN",
+      "DNK": "DNK",
+      "MLT": "MLT",
+      "LVA": "LVA",
+      "GRC": "GRC",
+      "AUT": "AUT",
+      "HRV": "HRV",
+      "CHE": "CHE",
+      "NOR": "NOR",
+      "ISL": "ISL",
+      "FRA": "FRA",
+      "ESP": "ESP",
+      "ISR": "ISR",
+      "SMR": "SMR",
+      "VAT": "VAT",
+      "AND": "AND",
+      "GIB": "GIB",
+      "AUS": "AUS",
+      "NZL": "NZL",
+      "PRT": "PRT",
+      "BEL": "BEL",
+      "SGP": "SGP"
+    },
+    "EnrollmentLinkConflictCode": {
+      "ENROLLMENT_LINKS_NOT_ENABLED": "ENROLLMENT_LINKS_NOT_ENABLED",
+      "CARD_ENROLLMENT_OFF": "CARD_ENROLLMENT_OFF"
+    },
+    "EnrollmentLinkCreatedVia": {
+      "API": "api",
+      "SDK": "sdk",
+      "STAFF": "staff"
+    },
+    "EnrollmentLinkKind": {
+      "CARDHOLDER": "cardholder",
+      "TEAM": "team"
+    },
+    "EnrollmentLinkSessionState": {
+      "OPEN": "open",
+      "COMPLETED": "completed",
+      "EXPIRED": "expired"
+    },
+    "EnrollmentLinkState": {
+      "ACTIVE": "active",
+      "USED": "used",
+      "REVOKED": "revoked",
+      "EXPIRED": "expired"
+    },
+    "EnrollmentMethodsResultSingleDecisionReason": {
+      "BANK_ENROLLMENT_REQUIRED": "bank-enrollment-required",
+      "CARD_TYPE": "card-type",
+      "FUNDING_TYPE": "funding-type",
+      "ISSUER_COUNTRY": "issuer-country",
+      "NETWORK_RULE": "network-rule",
+      "COVERAGE": "coverage"
+    },
+    "EnrollmentPolicyBankEnrollment": {
+      "OFF": "off",
+      "AMEX_ONLY": "amex-only",
+      "AMEX_VISA": "amex-visa",
+      "ON": "on"
+    },
+    "EnrollmentPolicyBulkEnrollment": {
+      "OFF": "off",
+      "SUGGESTED": "suggested",
+      "FORCED": "forced"
+    },
+    "EnrollmentType": {
+      "CARDHOLDER_SINGLE": "cardholder-single",
+      "NETWORK_BULK": "network-bulk",
+      "BANK_FEED": "bank-feed"
+    },
+    "EventType": {
+      "CARD_SUBSCRIPTION_CREATED": "cardsubscription.created",
+      "CARD_SUBSCRIPTION_UPDATED": "cardsubscription.updated",
+      "CARDHOLDER_UPDATED": "cardholder.updated",
+      "TRANSACTION_CREATED": "transaction.created",
+      "TRANSACTION_UPDATED": "transaction.updated",
+      "TRANSACTION_MESSAGE_CREATED": "transactionmessage.created",
+      "NETWORK_BULK_FEED_STATE_CHANGED": "networkbulkfeed.statechanged",
+      "ENRICHMENT_MERCHANT_CREATED": "enrichment.merchant.created",
+      "BANK_LINK_COMPLETED": "banklink.completed",
+      "BANK_ACCOUNT_STATE_CHANGED": "bankaccount.state_changed",
+      "BANK_TRANSACTION_CREATED": "banktransaction.created",
+      "BANK_TRANSACTION_DELETED": "banktransaction.deleted",
+      "TRANSACTION_MATCH_CREATED": "transaction.match.created",
+      "TRANSACTION_MATCH_DELETED": "transaction.match.deleted"
+    },
+    "FailureReasonCategory": {
+      "AUTHENTICATION_DECLINED": "authentication_declined",
+      "AUTHENTICATION_CANCELED": "authentication_canceled",
+      "CVC_CHECK_FAILED": "cvc_check_failed",
+      "CARD_DECLINED": "card_declined",
+      "CONTACT_ISSUER": "contact_issuer",
+      "CARD_BLOCKED": "card_blocked",
+      "TOO_MANY_ATTEMPTS": "too_many_attempts",
+      "NOT_SUPPORTED": "not_supported",
+      "TEMPORARY_ISSUE": "temporary_issue",
+      "PROCESSING_ERROR": "processing_error"
+    },
+    "FundingType": {
+      "CREDIT": "CREDIT",
+      "DEBIT": "DEBIT",
+      "PREPAID": "PREPAID"
+    },
+    "InstitutionRefreshInterval": {
+      "NORMAL": "NORMAL",
+      "DELAYED": "DELAYED",
+      "STOPPED": "STOPPED"
+    },
+    "IssuerRegion": {
+      "NA": "NA",
+      "LATAM": "LATAM",
+      "EU": "EU",
+      "APAC": "APAC",
+      "MEA": "MEA",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "MessageType": {
+      "AUTH_ADVC": "AUTH_ADVC",
+      "AUTH_REQU": "AUTH_REQU",
+      "FINL_ADVC": "FINL_ADVC",
+      "CBCK_ADVC": "CBCK_ADVC",
+      "FINL_REQU": "FINL_REQU"
+    },
+    "Network": {
+      "VISA": "visa",
+      "MASTERCARD": "mastercard",
+      "AMEX": "amex"
+    },
+    "NetworkBulkEnrollmentOutreach": {
+      "ASTRADA": "astrada",
+      "SELF": "self"
+    },
+    "NetworkBulkEnrollmentState": {
+      "REQUESTED": "requested",
+      "FEED_CREATED": "feed-created",
+      "CANCELLED": "cancelled"
+    },
+    "NetworkBulkFeedState": {
+      "SUBMITTED": "submitted",
+      "ACTIVE": "active",
+      "DEACTIVATED": "deactivated",
+      "FAILED": "failed"
+    },
+    "NetworkBulkFeedType": {
+      "GL": "GL",
+      "SMARTDATA": "SMARTDATA",
+      "VBDS": "VBDS",
+      "VCF": "VCF"
+    },
+    "NetworkCode": {
+      "VISA": "VISA",
+      "MASTERCARD": "MASTERCARD",
+      "AMEX": "AMEX"
+    },
+    "PanFormat": {
+      "ENCRYPTED": "encrypted",
+      "TOKENIZED": "tokenized"
+    },
+    "SimulationMessageType": {
+      "AUTHORIZATION": "authorization",
+      "ADJUSTMENT": "adjustment",
+      "REVERSAL": "reversal",
+      "SETTLEMENT": "settlement",
+      "REFUND": "refund"
+    },
+    "SimulationNetworkSource": {
+      "REQUEST": "request",
+      "CARD": "card",
+      "SCENARIO_DEFAULT": "scenarioDefault"
+    },
+    "SimulationScenario": {
+      "SIMPLE_PURCHASE": "simple_purchase",
+      "SPLIT_SHIPMENT": "split_shipment",
+      "TIP_ADJUSTMENT": "tip_adjustment",
+      "EXPIRED_AUTH": "expired_auth",
+      "REFUND": "refund",
+      "HOTEL_PREAUTH": "hotel_preauth",
+      "CAR_RENTAL": "car_rental",
+      "GAS_PUMP": "gas_pump",
+      "PARTIAL_CLEARING": "partial_clearing",
+      "RECURRING_SUBSCRIPTION": "recurring_subscription",
+      "FX_CONVERSION": "fx_conversion",
+      "AMEX_AUTH_BASELINE": "amex_auth_baseline",
+      "AMEX_AUTH_ADJUSTMENT": "amex_auth_adjustment",
+      "AMEX_AUTH_REVERSAL": "amex_auth_reversal",
+      "UBER_CANADA_REVERSAL": "uber_canada_reversal",
+      "UBER_NETHERLANDS_POSITIVE_ADVICE": "uber_netherlands_positive_advice",
+      "UBER_TURKEY_DUAL_AUTH": "uber_turkey_dual_auth",
+      "UBER_BRAZIL_CANCELLED": "uber_brazil_cancelled",
+      "UBER_KOREA_SETTLE_AT_AUTH": "uber_korea_settle_at_auth",
+      "UBER_TURKEY_FX_REVERSAL": "uber_turkey_fx_reversal",
+      "UBER_INDIA_FX_CLEARING": "uber_india_fx_clearing"
+    },
+    "SimulationSource": {
+      "AMEXGL": "amexgl",
+      "AMEXRTA": "amexrta",
+      "SMARTDATA": "smartdata",
+      "TNS": "tns",
+      "VBDS": "vbds",
+      "VCF": "vcf",
+      "VOP": "vop"
+    },
+    "SimulationTransactionType": {
+      "AUTHORIZATION": "authorization",
+      "SETTLEMENT": "settlement"
+    },
+    "SortOrder": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "TransactionExpand": {
+      "CARD_SUBSCRIPTION": "cardSubscription",
+      "CARD": "card",
+      "CARDHOLDER": "cardholder"
+    },
+    "TransactionMatchConfidence": {
+      "HIGH": "HIGH",
+      "MEDIUM": "MEDIUM",
+      "LOW": "LOW"
+    },
+    "TransactionMatchReasonType": {
+      "AMOUNT": "Amount",
+      "DATE": "Date",
+      "MERCHANT": "Merchant",
+      "REFERENCE_ID": "ReferenceId",
+      "PRE_AUTH": "PreAuth"
+    },
+    "TransactionMessageBankDataProvider": {
+      "PLAID": "plaid",
+      "MASTERCARD_OPEN_FINANCE": "mastercard-open-finance"
+    },
+    "TransactionMessageResult": {
+      "APPROVED": "APPROVED",
+      "DECLINED": "DECLINED"
+    },
+    "TransactionNetwork": {
+      "VISA": "VISA",
+      "MASTERCARD": "MASTERCARD",
+      "AMEX": "AMEX",
+      "OPEN_BANKING": "OPEN_BANKING"
+    },
+    "TransactionStatus": {
+      "PENDING": "PENDING",
+      "VOIDED": "VOIDED",
+      "DECLINED": "DECLINED",
+      "SETTLED": "SETTLED"
+    },
+    "TransactionType": {
+      "DEBIT_01": "DEBIT_01",
+      "DEBIT_02": "DEBIT_02",
+      "DEBIT_19": "DEBIT_19",
+      "CREDIT_01": "CREDIT_01",
+      "CREDIT_02": "CREDIT_02",
+      "CREDIT_08": "CREDIT_08",
+      "INQUIRY_01": "INQUIRY_01",
+      "TRANSFER_01": "TRANSFER_01",
+      "ADMIN_01": "ADMIN_01",
+      "ADMIN_02": "ADMIN_02"
+    },
+    "VerificationPolicyStripeValidationLevel": {
+      "HIGHEST": "HIGHEST",
+      "HIGH": "HIGH",
+      "MEDIUM": "MEDIUM",
+      "LOW": "LOW"
+    }
+  },
+  "enumCompat": [
+    {
+      "bundle": "public",
+      "pointer": "#/components/parameters/country/schema",
+      "schema": null,
+      "parameter": "country",
+      "property": null,
+      "values": [
+        "USA",
+        "CAN",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/card/properties/country",
+      "schema": "card",
+      "parameter": null,
+      "property": "country",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "SWE",
+        "ITA",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE",
+        "AUS",
+        "NZL"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE",
+        "AUS",
+        "NZL"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "AUT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL",
+        "SGP"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "PRT",
+        "AUT",
+        "GRC",
+        "MLT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "PRT",
+        "AUT",
+        "GRC",
+        "MLT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL",
+        "SGP"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-VISA-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "AUT",
+        "FRA",
+        "ESP",
+        "NOR",
+        "CHE",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-VISA-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "LTU",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "LVA",
+        "GRC",
+        "AUT",
+        "HRV",
+        "CHE",
+        "NOR",
+        "ISL",
+        "FRA",
+        "ESP",
+        "ISR",
+        "SMR",
+        "VAT",
+        "AND",
+        "GIB",
+        "PRT",
+        "BEL"
+      ]
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA/properties/countries/items",
+      "schema": "subaccount-configuration-VISA",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "LTU",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "LVA",
+        "GRC",
+        "AUT",
+        "HRV",
+        "CHE",
+        "NOR",
+        "ISL",
+        "FRA",
+        "ESP",
+        "ISR",
+        "SMR",
+        "VAT",
+        "AND",
+        "GIB",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ]
+    }
+  ]
 }

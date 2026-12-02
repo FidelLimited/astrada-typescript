@@ -118,16 +118,19 @@ export interface NetworkBulkConfirmationCreateParams {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkConfirmationCreateParamsNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkConfirmationCreateParamsNetworkEnum = typeof NetworkBulkConfirmationCreateParamsNetworkEnum[keyof typeof NetworkBulkConfirmationCreateParamsNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BulkLikelihood (same values).
  */
 export const NetworkBulkConfirmationCreateParamsGradeEnum = {
     Proven: 'proven',
@@ -137,6 +140,7 @@ export const NetworkBulkConfirmationCreateParamsGradeEnum = {
     None: 'none',
     Unchecked: 'unchecked'
 } as const;
+/** @deprecated Use BulkLikelihood (same values). */
 export type NetworkBulkConfirmationCreateParamsGradeEnum = typeof NetworkBulkConfirmationCreateParamsGradeEnum[keyof typeof NetworkBulkConfirmationCreateParamsGradeEnum] | (string & {});
 
 

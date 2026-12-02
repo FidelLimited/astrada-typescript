@@ -43,11 +43,13 @@ export interface BankLinkLastMintFailure {
 
 /**
  * @export
+ * @deprecated Use BankLinkMintFailureKind (same values).
  */
 export const BankLinkLastMintFailureKindEnum = {
     Permanent: 'permanent',
     Transient: 'transient'
 } as const;
+/** @deprecated Use BankLinkMintFailureKind (same values). */
 export type BankLinkLastMintFailureKindEnum = typeof BankLinkLastMintFailureKindEnum[keyof typeof BankLinkLastMintFailureKindEnum] | (string & {});
 
 

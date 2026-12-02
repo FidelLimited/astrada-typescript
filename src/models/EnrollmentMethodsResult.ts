@@ -75,15 +75,18 @@ export interface EnrollmentMethodsResult {
 
 /**
  * @export
+ * @deprecated Use EnrollmentType; this field takes only some of its values.
  */
 export const EnrollmentMethodsResultAvailableEnrollmentMethodsEnum = {
     NetworkBulk: 'network-bulk',
     CardholderSingle: 'cardholder-single'
 } as const;
+/** @deprecated Use EnrollmentType; this field takes only some of its values. */
 export type EnrollmentMethodsResultAvailableEnrollmentMethodsEnum = typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum[keyof typeof EnrollmentMethodsResultAvailableEnrollmentMethodsEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BulkLikelihood; this field takes only some of its values.
  */
 export const EnrollmentMethodsResultBulkLikelihoodEnum = {
     Proven: 'proven',
@@ -92,6 +95,7 @@ export const EnrollmentMethodsResultBulkLikelihoodEnum = {
     Low: 'low',
     None: 'none'
 } as const;
+/** @deprecated Use BulkLikelihood; this field takes only some of its values. */
 export type EnrollmentMethodsResultBulkLikelihoodEnum = typeof EnrollmentMethodsResultBulkLikelihoodEnum[keyof typeof EnrollmentMethodsResultBulkLikelihoodEnum] | (string & {});
 
 /**

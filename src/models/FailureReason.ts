@@ -96,6 +96,7 @@ export interface FailureReason {
 
 /**
  * @export
+ * @deprecated Use FailureReasonCategory (same values).
  */
 export const FailureReasonCategoryEnum = {
     AuthenticationDeclined: 'authentication_declined',
@@ -109,6 +110,7 @@ export const FailureReasonCategoryEnum = {
     TemporaryIssue: 'temporary_issue',
     ProcessingError: 'processing_error'
 } as const;
+/** @deprecated Use FailureReasonCategory (same values). */
 export type FailureReasonCategoryEnum = typeof FailureReasonCategoryEnum[keyof typeof FailureReasonCategoryEnum] | (string & {});
 
 

@@ -384,10 +384,12 @@ export class BankLinksApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use BankLinkState (same values).
  */
 export const ListBankLinksStateEnum = {
     Pending: 'pending',
     Completed: 'completed',
     Expired: 'expired'
 } as const;
+/** @deprecated Use BankLinkState (same values). */
 export type ListBankLinksStateEnum = typeof ListBankLinksStateEnum[keyof typeof ListBankLinksStateEnum];

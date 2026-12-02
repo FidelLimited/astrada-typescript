@@ -15,7 +15,7 @@ List of bank transaction identifiers to emit webhooks for. Must contain at least
 
 The types of webhook events to emit. Leave it out and only `banktransaction.created` is sent.
 
-One of: `banktransaction.created`, `transaction.match.created`. A value the SDK does not know yet is passed through as a plain string.
+One of: `banktransaction.created`, `transaction.match.created`. A value the SDK does not know yet is passed through as a plain string. The `EventType` constants hold these values.
 
 ### `forceRematch`
 

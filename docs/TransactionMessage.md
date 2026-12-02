@@ -39,7 +39,7 @@ The American Express trace identifier for this transaction message. Populated on
 
 `number`, optional, can be `null`
 
-The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive amount in the message's `cardholderBillingCurrency`. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
+The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
 
 ### `bankData`
 
@@ -102,7 +102,7 @@ For the date of the purchase itself, use the transaction's `transactionOccurrenc
 
 The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)
 
-One of: `AUTH_ADVC`, `AUTH_REQU`, `FINL_ADVC`, `CBCK_ADVC`, `FINL_REQU`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AUTH_ADVC`, `AUTH_REQU`, `FINL_ADVC`, `CBCK_ADVC`, `FINL_REQU`. A value the SDK does not know yet is passed through as a plain string. The `MessageType` constants hold these values.
 
 ### `network`
 
@@ -110,7 +110,7 @@ One of: `AUTH_ADVC`, `AUTH_REQU`, `FINL_ADVC`, `CBCK_ADVC`, `FINL_REQU`. A value
 
 The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
 
-One of: `VISA`, `MASTERCARD`, `AMEX`, `OPEN_BANKING`. A value the SDK does not know yet is passed through as a plain string.
+One of: `VISA`, `MASTERCARD`, `AMEX`, `OPEN_BANKING`. A value the SDK does not know yet is passed through as a plain string. The `TransactionNetwork` constants hold these values.
 
 ### `subaccountId`
 
@@ -124,7 +124,7 @@ The unique identifier of the subaccount related to this entity.
 
 The issuer's decision on whether the transaction message is authorized.
 
-One of: `APPROVED`, `DECLINED`. A value the SDK does not know yet is passed through as a plain string.
+One of: `APPROVED`, `DECLINED`. A value the SDK does not know yet is passed through as a plain string. The `TransactionMessageResult` constants hold these values.
 
 ### `transactionAmount`
 
@@ -150,7 +150,7 @@ Identification of the Transaction that has to be unique for a time period.
 
 Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)
 
-One of: `DEBIT_01`, `DEBIT_02`, `DEBIT_19`, `CREDIT_01`, `CREDIT_02`, `CREDIT_08`, `INQUIRY_01`, `TRANSFER_01`, `ADMIN_01`, `ADMIN_02`. A value the SDK does not know yet is passed through as a plain string.
+One of: `DEBIT_01`, `DEBIT_02`, `DEBIT_19`, `CREDIT_01`, `CREDIT_02`, `CREDIT_08`, `INQUIRY_01`, `TRANSFER_01`, `ADMIN_01`, `ADMIN_02`. A value the SDK does not know yet is passed through as a plain string. The `TransactionType` constants hold these values.
 
 ### `transmissionDateTime`
 

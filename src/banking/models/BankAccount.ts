@@ -197,6 +197,7 @@ export interface BankAccount {
 
 /**
  * @export
+ * @deprecated Use BankAccountNoLinkReason (same values).
  */
 export const BankAccountNoLinkReasonEnum = {
     BulkCardOwnsMask: 'bulk_card_owns_mask',
@@ -207,10 +208,12 @@ export const BankAccountNoLinkReasonEnum = {
     NoInstitutionId: 'no_institution_id',
     MaskMatchesNoPlausibleCard: 'mask_matches_no_plausible_card'
 } as const;
+/** @deprecated Use BankAccountNoLinkReason (same values). */
 export type BankAccountNoLinkReasonEnum = typeof BankAccountNoLinkReasonEnum[keyof typeof BankAccountNoLinkReasonEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankAccountType (same values).
  */
 export const BankAccountTypeEnum = {
     Checking: 'checking',
@@ -221,20 +224,24 @@ export const BankAccountTypeEnum = {
     Investment: 'investment',
     Other: 'other'
 } as const;
+/** @deprecated Use BankAccountType (same values). */
 export type BankAccountTypeEnum = typeof BankAccountTypeEnum[keyof typeof BankAccountTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankAccountState (same values).
  */
 export const BankAccountStateEnum = {
     Active: 'active',
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankAccountState (same values). */
 export type BankAccountStateEnum = typeof BankAccountStateEnum[keyof typeof BankAccountStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankSubscriptionState (same values).
  */
 export const BankAccountSubscriptionStateEnum = {
     Active: 'active',
@@ -242,6 +249,7 @@ export const BankAccountSubscriptionStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankSubscriptionState (same values). */
 export type BankAccountSubscriptionStateEnum = typeof BankAccountSubscriptionStateEnum[keyof typeof BankAccountSubscriptionStateEnum] | (string & {});
 
 

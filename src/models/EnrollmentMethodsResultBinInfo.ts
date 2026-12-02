@@ -54,6 +54,7 @@ export interface EnrollmentMethodsResultBinInfo {
 
 /**
  * @export
+ * @deprecated Use CardType (same values).
  */
 export const EnrollmentMethodsResultBinInfoTypeEnum = {
     Commercial: 'COMMERCIAL',
@@ -61,20 +62,24 @@ export const EnrollmentMethodsResultBinInfoTypeEnum = {
     Consumer: 'CONSUMER',
     SmallBusiness: 'SMALL_BUSINESS'
 } as const;
+/** @deprecated Use CardType (same values). */
 export type EnrollmentMethodsResultBinInfoTypeEnum = typeof EnrollmentMethodsResultBinInfoTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType (same values).
  */
 export const EnrollmentMethodsResultBinInfoFundingTypeEnum = {
     Credit: 'CREDIT',
     Debit: 'DEBIT',
     Prepaid: 'PREPAID'
 } as const;
+/** @deprecated Use FundingType (same values). */
 export type EnrollmentMethodsResultBinInfoFundingTypeEnum = typeof EnrollmentMethodsResultBinInfoFundingTypeEnum[keyof typeof EnrollmentMethodsResultBinInfoFundingTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardCategory (same values).
  */
 export const EnrollmentMethodsResultBinInfoCardCategoryEnum = {
     Consumer: 'CONSUMER',
@@ -87,6 +92,7 @@ export const EnrollmentMethodsResultBinInfoCardCategoryEnum = {
     Specialty: 'SPECIALTY',
     Unknown: 'UNKNOWN'
 } as const;
+/** @deprecated Use CardCategory (same values). */
 export type EnrollmentMethodsResultBinInfoCardCategoryEnum = typeof EnrollmentMethodsResultBinInfoCardCategoryEnum[keyof typeof EnrollmentMethodsResultBinInfoCardCategoryEnum] | (string & {});
 
 

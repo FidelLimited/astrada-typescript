@@ -11,7 +11,7 @@ One scoring factor of a match and what it added to the score. `cardValue` and `b
 
 The matching factor type.
 
-One of: `Amount`, `Date`, `Merchant`, `ReferenceId`, `PreAuth`. A value the SDK does not know yet is passed through as a plain string.
+One of: `Amount`, `Date`, `Merchant`, `ReferenceId`, `PreAuth`. A value the SDK does not know yet is passed through as a plain string. The `TransactionMatchReasonType` constants hold these values.
 
 ### `score`
 

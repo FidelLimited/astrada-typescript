@@ -295,17 +295,11 @@ test('scenario: 503 then 200 retries a GET', async () => {
   assert.equal(api().length, 2);
 });
 
-test('scenario: a create without an Idempotency-Key in its definition is never retried', async () => {
-  const { astrada, api } = client(() => json({ title: 'Unavailable' }, 503));
-  const error = await astrada.webhooks.create({ url: 'https://example.com', eventTypes: ['transaction.created'], subaccountId: ID }).catch((e) => e);
-  assert.ok(error instanceof sdk.ServerError);
-  assert.equal(api().length, 1);
-  assert.equal(api()[0].headers['Idempotency-Key'], undefined);
-});
-
-// Idempotent creates: an operation that declares the Idempotency-Key header (none does yet in the
-// API definition, so a copy of CreateWebhook marked idempotent stands in for one).
+// Creates that declare the Idempotency-Key header and creates that do not. Both are copies of
+// CreateWebhook made up here, so these tests do not depend on which real creates declare the
+// header in the API definition (api-spec #714 adds it to every public create).
 const IDEMPOTENT_CREATE = { ...OPERATIONS.CreateWebhook, id: 'CreateWebhookIdempotent', idempotent: true };
+const UNDECLARED_CREATE = { ...OPERATIONS.CreateWebhook, id: 'CreateWebhookUndeclared', idempotent: undefined };
 const WEBHOOK = { url: 'https://example.com', eventTypes: ['transaction.created'], subaccountId: ID };
 
 function core(answer) {
@@ -314,6 +308,14 @@ function core(answer) {
   const configuration = new sdk.Configuration({ environment: 'sandbox', accessToken: 't', fetchApi, retryDelayMs: 1 });
   return { core: new ClientCore(configuration), calls };
 }
+
+test('scenario: a create without an Idempotency-Key in its definition is never retried', async () => {
+  const { core: c, calls } = core(() => json({ title: 'Unavailable' }, 503));
+  const error = await c.call(UNDECLARED_CREATE, [], WEBHOOK).catch((e) => e);
+  assert.ok(error instanceof sdk.ServerError);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].headers['Idempotency-Key'], undefined);
+});
 
 test('idempotency: a generated key is sent, and kept on the retry after a 503', async () => {
   const { core: c, calls } = core((n) => (n === 1 ? json({ title: 'Unavailable' }, 503) : json({ id: ID }, 201)));
@@ -520,16 +522,57 @@ test('webhooks: a deleted bank transaction or match sent again under its created
   assert.equal(astrada.webhooks.verify(...sign(matchCreated, 'transaction.match.created')).type, 'transaction.match.created');
   assert.throws(() => astrada.webhooks.verify(...sign(bankCreated, 'banktransaction.deleted')), sdk.WebhookEventTypeMismatchError);
   assert.throws(() => astrada.webhooks.verify(...sign(matchCreated, 'transaction.match.deleted')), sdk.WebhookEventTypeMismatchError);
-  // reason counts by key presence (the same in the three SDKs): null is refused under the created type.
-  assert.throws(() => astrada.webhooks.verify(...sign({ ...matchCreated, reason: null }, 'transaction.match.created')), sdk.WebhookEventTypeMismatchError);
-  // deletedAt counts only with a value.
+  // deletedAt and reason count only with a value (the same in the three SDKs): a null one is absent.
   assert.equal(astrada.webhooks.verify(...sign({ ...bankCreated, deletedAt: null }, 'banktransaction.created')).type, 'banktransaction.created');
+  assert.equal(astrada.webhooks.verify(...sign({ ...matchCreated, reason: null }, 'transaction.match.created')).type, 'transaction.match.created');
 });
 
-test('webhooks: transaction.match.deleted needs matchId, bankTransactionId and reason (the docs sample has all three)', () => {
+// The producer (service-banking 9246d134, webhook.service.ts) never puts a top-level reason on a
+// created match (:424-452) and always gives a deleted one a value (:331, :351), so on the created type
+// a null reason says nothing and counts as absent. The deleted type keeps key presence (matchId,
+// bankTransactionId, reason). The same rule in the three SDKs.
+test('webhooks: a null top-level reason counts as absent on transaction.match.created; .deleted needs the key', () => {
   const { astrada } = client(() => json({}), { webhookSecret: SECRET });
-  const samples = JSON.parse(readFileSync(new URL('./webhook-samples.json', import.meta.url), 'utf8'));
-  const documented = samples.find((x) => x.event === 'transaction.match.deleted' && !x.abridged).body;
+  const verify = (body, type) => astrada.webhooks.verify(JSON.stringify(body), testing.signTestWebhook(SECRET, JSON.stringify(body), { type }));
+  const refused = (body, type) => assert.throws(() => verify(body, type), sdk.WebhookEventTypeMismatchError, `${JSON.stringify(body)} under ${type}`);
+  const created = { matchId: 'm1', confidence: 'HIGH', score: 0.88, reasons: [], matches: [{ id: 'b1' }] };
+  const deleted = { matchId: 'm1', bankTransactionId: 'b1', cardTransactionId: 'c1', reason: 'bank_transaction_retired' };
+  assert.equal(verify({ ...created, reason: null }, 'transaction.match.created').type, 'transaction.match.created');
+  refused({ ...created, reason: 'rematch_superseded' }, 'transaction.match.created');
+  // A deleted match needs the reason key, whatever its value.
+  assert.equal(verify({ ...deleted, reason: null }, 'transaction.match.deleted').type, 'transaction.match.deleted');
+  const { reason: _r, ...noReason } = deleted;
+  refused(noReason, 'transaction.match.deleted');
+  // matchId, confidence and "reason": null fit neither rule: no matches (always on a created match,
+  // :440) and no bankTransactionId (always on a deleted one, :349). The producer cannot send it, so
+  // it is refused under both types (kept and answered 2xx, as for any mismatch).
+  const neither = { matchId: 'm1', confidence: 'HIGH', reason: null };
+  refused(neither, 'transaction.match.created');
+  refused(neither, 'transaction.match.deleted');
+  const { eventTypesOfBody } = require('../dist/webhook-body-type.js');
+  assert.equal(eventTypesOfBody(neither), undefined);
+  assert.deepEqual(eventTypesOfBody({ ...created, reason: null }), ['transaction.match.created']);
+  // matchId, matches, bankTransactionId and "reason": null fit both rules: the deleted keys are all
+  // there and the created rule reads the null reason as absent. The producer cannot send it (a
+  // created match has no bankTransactionId or reason key, a deleted one no matches and always a
+  // reason value), so it passes under either header; eventTypesOfBody names the deleted type, the
+  // first rule in BY_FIELDS that fits. Pinned so a change to either rule shows here.
+  const both = { ...created, bankTransactionId: 'b1', reason: null };
+  assert.deepEqual(eventTypesOfBody(both), ['transaction.match.deleted']);
+  assert.equal(verify(both, 'transaction.match.created').type, 'transaction.match.created');
+  assert.equal(verify(both, 'transaction.match.deleted').type, 'transaction.match.deleted');
+});
+
+test('webhooks: transaction.match.deleted needs matchId, bankTransactionId and reason (the producer sends all three)', () => {
+  const { astrada } = client(() => json({}), { webhookSecret: SECRET });
+  // The docs no longer describe this event (it is still sent); the body the Event Types page showed
+  // until api-spec #713, the producer's shape (webhook.service.ts:348-351).
+  const documented = {
+    matchId: 'b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e',
+    bankTransactionId: '7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c',
+    cardTransactionId: '9c8b7a6d-5e4f-3c2b-1a0d-9e8f7c6b5a4d',
+    reason: 'rematch_superseded',
+  };
   const verify = (body) => astrada.webhooks.verify(JSON.stringify(body), testing.signTestWebhook(SECRET, JSON.stringify(body), { type: 'transaction.match.deleted' }));
   assert.equal(verify(documented).type, 'transaction.match.deleted');
   for (const field of ['matchId', 'bankTransactionId', 'reason']) {
@@ -639,11 +682,10 @@ test('ids: errors without an answer, and strict-mode errors, carry the ids too',
 // Review Bot on #167 (2026-12-01)
 
 test('idempotency: a key on an operation that does not declare the header throws instead of being dropped', async () => {
-  const { astrada, api } = client(() => json({ id: ID }, 201));
-  const body = { url: 'https://example.com', eventTypes: ['transaction.created'], subaccountId: ID };
-  await assert.rejects(astrada.webhooks.create(body, { idempotencyKey: 'order-1' }), /CreateWebhook does not take an Idempotency-Key/);
-  await assert.rejects(astrada.webhooks.create(body, { headers: { 'idempotency-key': 'order-1' } }), RangeError);
-  assert.equal(api().length, 0);
+  const { core: c, calls } = core(() => json({ id: ID }, 201));
+  await assert.rejects(c.call(UNDECLARED_CREATE, [], WEBHOOK, { idempotencyKey: 'order-1' }), /CreateWebhookUndeclared does not take an Idempotency-Key/);
+  await assert.rejects(c.call(UNDECLARED_CREATE, [], WEBHOOK, { headers: { 'idempotency-key': 'order-1' } }), RangeError);
+  assert.equal(calls.length, 0);
 });
 
 test('idempotency: one Idempotency-Key header whatever the casing; idempotencyKey wins over a header', async () => {
@@ -706,9 +748,11 @@ test('webhooks: a body with eventType (api-spec #715) is dispatched on it; a hea
 
 test('ids: errors raised before sending carry no request or correlation id', async () => {
   const { astrada, api } = client(() => json({ id: ID }, 201));
-  const body = { url: 'https://example.com', eventTypes: ['transaction.created'], subaccountId: ID };
-  const key = await astrada.webhooks.create(body, { idempotencyKey: 'order-1' }).catch((e) => e);
+  const { core: c, calls } = core(() => json({ id: ID }, 201));
+  const key = await c.call(UNDECLARED_CREATE, [], WEBHOOK, { idempotencyKey: 'order-1' }).catch((e) => e);
   assert.ok(key instanceof RangeError);
+  assert.equal(key.correlationId, undefined);
+  assert.equal(calls.length, 0);
   assert.doesNotMatch(key.message, /Request id|correlation id/);
   const required = await astrada.subaccounts.get('').catch((e) => e);
   assert.ok(required instanceof sdk.RequiredError);
@@ -750,11 +794,10 @@ test('webhooks: the shape check never refuses an extra field, reads an absolute 
 });
 
 test('idempotency: an empty Idempotency-Key header counts as not given', async () => {
-  const { astrada, api } = client(() => json({ id: ID }, 201));
-  const body = { url: 'https://example.com', eventTypes: ['transaction.created'], subaccountId: ID };
-  await astrada.webhooks.create(body, { headers: { 'Idempotency-Key': '' } });
-  assert.equal(api().length, 1);
-  assert.equal(Object.keys(api()[0].headers).some((name) => name.toLowerCase() === 'idempotency-key'), false);
+  const { core: c, calls } = core(() => json({ id: ID }, 201));
+  await c.call(UNDECLARED_CREATE, [], WEBHOOK, { headers: { 'Idempotency-Key': '' } });
+  assert.equal(calls.length, 1);
+  assert.equal(Object.keys(calls[0].headers).some((name) => name.toLowerCase() === 'idempotency-key'), false);
 });
 
 // The shape rules follow what the producer always sets (src/webhook-body-type.ts cites each line),

@@ -136,27 +136,33 @@ export interface NetworkBulkFeedCreateMastercard {
 
 /**
  * @export
+ * @deprecated Use PanFormat (same values).
  */
 export const NetworkBulkFeedCreateMastercardPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
+/** @deprecated Use PanFormat (same values). */
 export type NetworkBulkFeedCreateMastercardPanFormatEnum = typeof NetworkBulkFeedCreateMastercardPanFormatEnum[keyof typeof NetworkBulkFeedCreateMastercardPanFormatEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkCode; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateMastercardNetworkEnum = {
     Mastercard: 'MASTERCARD'
 } as const;
+/** @deprecated Use NetworkCode; this field takes only some of its values. */
 export type NetworkBulkFeedCreateMastercardNetworkEnum = typeof NetworkBulkFeedCreateMastercardNetworkEnum[keyof typeof NetworkBulkFeedCreateMastercardNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkFeedType; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateMastercardTypeEnum = {
     Smartdata: 'SMARTDATA'
 } as const;
+/** @deprecated Use NetworkBulkFeedType; this field takes only some of its values. */
 export type NetworkBulkFeedCreateMastercardTypeEnum = typeof NetworkBulkFeedCreateMastercardTypeEnum[keyof typeof NetworkBulkFeedCreateMastercardTypeEnum] | (string & {});
 
 

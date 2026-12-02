@@ -32,6 +32,12 @@ export interface Conflict {
      */
     title?: ConflictTitleEnum;
     /**
+     * The HTTP status code of the response, repeated in the body.
+     * @type {number}
+     * @memberof Conflict
+     */
+    status?: number;
+    /**
      * Current value for the property causing the conflict
      * @type {string}
      * @memberof Conflict
@@ -75,6 +81,7 @@ export function ConflictFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         
         'detail': json['detail'],
         'title': json['title'] == null ? undefined : json['title'],
+        'status': json['status'] == null ? undefined : json['status'],
         'currentValue': json['currentValue'] == null ? undefined : json['currentValue'],
         'requestedValue': json['requestedValue'] == null ? undefined : json['requestedValue'],
     };
@@ -93,6 +100,7 @@ export function ConflictToJSONTyped(value?: Conflict | null, ignoreDiscriminator
         
         'detail': value['detail'],
         'title': value['title'],
+        'status': value['status'],
         'currentValue': value['currentValue'],
         'requestedValue': value['requestedValue'],
     };

@@ -42,6 +42,7 @@ export interface SubaccountConfigurationVISASingleEnrollment {
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const SubaccountConfigurationVISASingleEnrollmentCountriesEnum = {
     Usa: 'USA',
@@ -80,22 +81,27 @@ export const SubaccountConfigurationVISASingleEnrollmentCountriesEnum = {
     Prt: 'PRT',
     Bel: 'BEL'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type SubaccountConfigurationVISASingleEnrollmentCountriesEnum = typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationVISASingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

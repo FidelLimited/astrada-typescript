@@ -143,6 +143,7 @@ export interface CardVerification {
 
 /**
  * @export
+ * @deprecated Use CardVerificationType (same values).
  */
 export const CardVerificationTypeEnum = {
     THREE_DS: '3DS',
@@ -150,10 +151,12 @@ export const CardVerificationTypeEnum = {
     MANUAL_BYPASS: 'MANUAL_BYPASS',
     TEST_CARD_BYPASS: 'TEST_CARD_BYPASS'
 } as const;
+/** @deprecated Use CardVerificationType (same values). */
 export type CardVerificationTypeEnum = typeof CardVerificationTypeEnum[keyof typeof CardVerificationTypeEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardVerificationStepId (same values).
  */
 export const CardVerificationCurrentStepIdEnum = {
     Fingerprint: 'fingerprint',
@@ -162,25 +165,30 @@ export const CardVerificationCurrentStepIdEnum = {
     StripeHoldsPending: 'stripe-holds-pending',
     StripeAmountConfirm: 'stripe-amount-confirm'
 } as const;
+/** @deprecated Use CardVerificationStepId (same values). */
 export type CardVerificationCurrentStepIdEnum = typeof CardVerificationCurrentStepIdEnum[keyof typeof CardVerificationCurrentStepIdEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardVerificationState (same values).
  */
 export const CardVerificationStateEnum = {
     Completed: 'completed',
     Failed: 'failed',
     InProgress: 'in-progress'
 } as const;
+/** @deprecated Use CardVerificationState (same values). */
 export type CardVerificationStateEnum = typeof CardVerificationStateEnum[keyof typeof CardVerificationStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardVerificationAuthenticationFlow (same values).
  */
 export const CardVerificationAuthenticationFlowEnum = {
     Challenge: 'challenge',
     Frictionless: 'frictionless'
 } as const;
+/** @deprecated Use CardVerificationAuthenticationFlow (same values). */
 export type CardVerificationAuthenticationFlowEnum = typeof CardVerificationAuthenticationFlowEnum[keyof typeof CardVerificationAuthenticationFlowEnum] | (string & {});
 
 

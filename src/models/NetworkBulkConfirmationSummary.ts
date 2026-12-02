@@ -72,12 +72,14 @@ export interface NetworkBulkConfirmationSummary {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkConfirmationSummaryNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkConfirmationSummaryNetworkEnum = typeof NetworkBulkConfirmationSummaryNetworkEnum[keyof typeof NetworkBulkConfirmationSummaryNetworkEnum] | (string & {});
 
 /**

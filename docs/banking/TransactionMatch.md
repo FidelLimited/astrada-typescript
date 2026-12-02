@@ -47,7 +47,7 @@ The confidence level of the match.
 - `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.
 
 
-One of: `HIGH`, `MEDIUM`, `LOW`. A value the SDK does not know yet is passed through as a plain string.
+One of: `HIGH`, `MEDIUM`, `LOW`. A value the SDK does not know yet is passed through as a plain string. The `TransactionMatchConfidence` constants hold these values.
 
 ### `score`
 

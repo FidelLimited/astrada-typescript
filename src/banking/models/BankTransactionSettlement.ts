@@ -48,21 +48,25 @@ export interface BankTransactionSettlement {
 
 /**
  * @export
+ * @deprecated Use BankTransactionSettlementState (same values).
  */
 export const BankTransactionSettlementStateEnum = {
     Settled: 'settled',
     EarlyCleared: 'early_cleared',
     Superseded: 'superseded'
 } as const;
+/** @deprecated Use BankTransactionSettlementState (same values). */
 export type BankTransactionSettlementStateEnum = typeof BankTransactionSettlementStateEnum[keyof typeof BankTransactionSettlementStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankTransactionEmissionType (same values).
  */
 export const BankTransactionSettlementEmissionTypeEnum = {
     EarlyClearing: 'early_clearing',
     BankOnly: 'bank_only'
 } as const;
+/** @deprecated Use BankTransactionEmissionType (same values). */
 export type BankTransactionSettlementEmissionTypeEnum = typeof BankTransactionSettlementEmissionTypeEnum[keyof typeof BankTransactionSettlementEmissionTypeEnum] | (string & {});
 
 

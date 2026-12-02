@@ -561,6 +561,7 @@ export const operations: ReadonlyArray<MockOperation> = [
             "name": "Subaccount A",
             "createdAt": "2024-05-01T17:08:43.810Z",
             "updatedAt": "2024-05-01T17:08:43.810Z",
+            "merchantEnrichmentEnabled": false,
             "configurations": {
               "VISA": {
                 "countries": [
@@ -624,6 +625,7 @@ export const operations: ReadonlyArray<MockOperation> = [
             "name": "Subaccount B",
             "createdAt": "2024-05-01T17:08:43.810Z",
             "updatedAt": "2024-05-01T17:08:43.810Z",
+            "merchantEnrichmentEnabled": false,
             "configurations": {
               "VISA": {
                 "countries": [
@@ -693,6 +695,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "name": "Subaccount A",
       "createdAt": "2024-05-01T17:08:43.810Z",
       "updatedAt": "2024-05-01T17:08:43.810Z",
+      "merchantEnrichmentEnabled": false,
       "configurations": {
         "VISA": {
           "countries": [
@@ -1199,7 +1202,9 @@ export const operations: ReadonlyArray<MockOperation> = [
             "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
           ]
         }
-      ]
+      ],
+      "network": "MASTERCARD",
+      "networkSource": "card"
     }
   },
   {
@@ -1577,6 +1582,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "name": "Subaccount A",
       "createdAt": "2024-05-01T17:08:43.810Z",
       "updatedAt": "2024-05-01T17:08:43.810Z",
+      "merchantEnrichmentEnabled": false,
       "configurations": {
         "VISA": {
           "countries": [
@@ -1686,6 +1692,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "name": "Subaccount A",
       "createdAt": "2024-05-01T17:08:43.810Z",
       "updatedAt": "2024-05-01T17:08:43.810Z",
+      "merchantEnrichmentEnabled": false,
       "configurations": {
         "VISA": {
           "countries": [

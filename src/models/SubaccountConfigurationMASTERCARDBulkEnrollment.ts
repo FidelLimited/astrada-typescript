@@ -42,6 +42,7 @@ export interface SubaccountConfigurationMASTERCARDBulkEnrollment {
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = {
     Usa: 'USA',
@@ -66,22 +67,27 @@ export const SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = {
     Nzl: 'NZL',
     Sgp: 'SGP'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentCountriesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof SubaccountConfigurationMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

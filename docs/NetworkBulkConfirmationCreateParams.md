@@ -26,7 +26,7 @@ The subaccount the card program belongs to. Must belong to the calling account; 
 
 The network of the card program.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `bin`
 
@@ -40,7 +40,7 @@ Exactly the first 8 digits of the card number. Never send the full card number.
 
 The bulk likelihood grade your client saw for this BIN, as returned in `bulkLikelihood` by `POST /enrollment-methods`. Send it whenever that response had one. Leave it out (or send `unchecked`) only when the response had no `bulkLikelihood` because it could not be determined; the request is then stored as `unchecked`.
 
-One of: `proven`, `high`, `medium`, `low`, `none`, `unchecked`. A value the SDK does not know yet is passed through as a plain string.
+One of: `proven`, `high`, `medium`, `low`, `none`, `unchecked`. A value the SDK does not know yet is passed through as a plain string. The `BulkLikelihood` constants hold these values.
 
 ### `binInfo`
 

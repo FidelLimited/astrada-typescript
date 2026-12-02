@@ -35,7 +35,7 @@ let the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BY
 is a published test card (`TEST_CARD_BYPASS`).
 
 
-One of: `3DS`, `AUTOMATIC_BYPASS`, `MANUAL_BYPASS`, `TEST_CARD_BYPASS`. A value the SDK does not know yet is passed through as a plain string.
+One of: `3DS`, `AUTOMATIC_BYPASS`, `MANUAL_BYPASS`, `TEST_CARD_BYPASS`. A value the SDK does not know yet is passed through as a plain string. The `CardVerificationType` constants hold these values.
 
 ### `currentStepId`
 
@@ -59,7 +59,7 @@ then advances to `stripe-amount-confirm` (the cardholder reads the two
 amounts back via `/steps/amount-confirm`).
 
 
-One of: `fingerprint`, `challenge`, `stripe-3ds`, `stripe-holds-pending`, `stripe-amount-confirm`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `fingerprint`, `challenge`, `stripe-3ds`, `stripe-holds-pending`, `stripe-amount-confirm`. A value the SDK does not know yet is passed through as a plain string. The `CardVerificationStepId` constants hold these values.
 
 ### `state`
 
@@ -67,7 +67,7 @@ One of: `fingerprint`, `challenge`, `stripe-3ds`, `stripe-holds-pending`, `strip
 
 Current Verification state
 
-One of: `completed`, `failed`, `in-progress`. A value the SDK does not know yet is passed through as a plain string.
+One of: `completed`, `failed`, `in-progress`. A value the SDK does not know yet is passed through as a plain string. The `CardVerificationState` constants hold these values.
 
 ### `clientSecret`
 
@@ -90,7 +90,7 @@ The 3DS authentication flow attested by the issuer, surfaced at the terminal sta
 without interaction; `null` = 3DS was not engaged (e.g. a low-risk automatic skip).
 
 
-One of: `challenge`, `frictionless`, ``. A value the SDK does not know yet is passed through as a plain string.
+One of: `challenge`, `frictionless`. A value the SDK does not know yet is passed through as a plain string. The `CardVerificationAuthenticationFlow` constants hold these values.
 
 ### `failureReason`
 

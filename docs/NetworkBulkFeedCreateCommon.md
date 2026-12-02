@@ -113,7 +113,7 @@ environment, or for any non-GL feed type, are rejected with
 a 400. When omitted, the feed defaults to `encrypted`.
 
 
-One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string.
+One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string. The `PanFormat` constants hold these values.
 
 [Back to top](#) · [Back to README](../README.md)
 

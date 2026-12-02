@@ -176,16 +176,19 @@ export interface NetworkBulkEnrollment {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkEnrollmentNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkEnrollmentNetworkEnum = typeof NetworkBulkEnrollmentNetworkEnum[keyof typeof NetworkBulkEnrollmentNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use CardCountBand (same values).
  */
 export const NetworkBulkEnrollmentCardCountBandEnum = {
     BAND_1_50: '1-50',
@@ -195,25 +198,30 @@ export const NetworkBulkEnrollmentCardCountBandEnum = {
     BAND_5001_25000: '5001-25000',
     BAND_25000_PLUS: '25000+'
 } as const;
+/** @deprecated Use CardCountBand (same values). */
 export type NetworkBulkEnrollmentCardCountBandEnum = typeof NetworkBulkEnrollmentCardCountBandEnum[keyof typeof NetworkBulkEnrollmentCardCountBandEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkEnrollmentOutreach (same values).
  */
 export const NetworkBulkEnrollmentOutreachEnum = {
     Astrada: 'astrada',
     Self: 'self'
 } as const;
+/** @deprecated Use NetworkBulkEnrollmentOutreach (same values). */
 export type NetworkBulkEnrollmentOutreachEnum = typeof NetworkBulkEnrollmentOutreachEnum[keyof typeof NetworkBulkEnrollmentOutreachEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkEnrollmentState (same values).
  */
 export const NetworkBulkEnrollmentStateEnum = {
     Requested: 'requested',
     FeedCreated: 'feed-created',
     Cancelled: 'cancelled'
 } as const;
+/** @deprecated Use NetworkBulkEnrollmentState (same values). */
 export type NetworkBulkEnrollmentStateEnum = typeof NetworkBulkEnrollmentStateEnum[keyof typeof NetworkBulkEnrollmentStateEnum] | (string & {});
 
 

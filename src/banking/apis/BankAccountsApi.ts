@@ -574,10 +574,12 @@ export class BankAccountsApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use BankAccountState (same values).
  */
 export const ListBankAccountsStateEnum = {
     Active: 'active',
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankAccountState (same values). */
 export type ListBankAccountsStateEnum = typeof ListBankAccountsStateEnum[keyof typeof ListBankAccountsStateEnum];

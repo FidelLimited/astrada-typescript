@@ -25,7 +25,7 @@ The unique identifier of the subaccount related to this entity.
 
 The network where the feed belongs.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `networkReference`
 
@@ -49,7 +49,7 @@ The state of the network bulk feed entity.
 > **Note**: The `failed` state is currently only applicable to VISA bulk feeds.
 
 
-One of: `submitted`, `active`, `deactivated`, `failed`. A value the SDK does not know yet is passed through as a plain string.
+One of: `submitted`, `active`, `deactivated`, `failed`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkFeedState` constants hold these values.
 
 ### `type`
 
@@ -65,7 +65,7 @@ The `networkbulkfeed.statechanged` webhook for that transition carries
 the resolved value.
 
 
-One of: `GL`, `SMARTDATA`, `VBDS`, `VCF`. A value the SDK does not know yet is passed through as a plain string.
+One of: `GL`, `SMARTDATA`, `VBDS`, `VCF`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkFeedType` constants hold these values.
 
 ### `panFormat`
 
@@ -83,7 +83,7 @@ tokenized feed (see `panFormat` on `POST /network-bulk-feeds`). It is
 always returned on the feed representation.
 
 
-One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string.
+One of: `encrypted`, `tokenized`. A value the SDK does not know yet is passed through as a plain string. The `PanFormat` constants hold these values.
 
 ### `errorReason`
 

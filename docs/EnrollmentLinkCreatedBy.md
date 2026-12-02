@@ -13,7 +13,7 @@
   "Invite your team" ending.
 
 
-One of: `api`, `sdk`, `staff`. A value the SDK does not know yet is passed through as a plain string.
+One of: `api`, `sdk`, `staff`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkCreatedVia` constants hold these values.
 
 ### `clientId`
 

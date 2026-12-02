@@ -72,7 +72,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **200** | Successful operation |
-| **400** | The request failed validation, for example a `bin` that is not 6 to 11 digits or a `subaccountId` that is not a UUID. A `subaccountId` that is not one of your account\'s subaccounts also gets `400`, with the detail `Given subaccount is not valid`. |
+| **400** | The request failed validation, for example a `bin` that is not 6 to 11 digits, a `bin` that starts with `0`, or a `subaccountId` that is not a UUID. A `subaccountId` that is not one of your account\'s subaccounts also gets `400`, with the detail `Given subaccount is not valid`. A `bin` whose card network is not Visa, Mastercard or American Express gets `400` with `errorCode` `card_subscription.card_network_not_supported`, with or without `subaccountId`. |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
 | **413** | Content Too Large |

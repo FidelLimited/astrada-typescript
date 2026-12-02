@@ -102,7 +102,9 @@ export interface Card {
      */
     network?: CardNetworkEnum | null;
     /**
-     * The country of issuance for this card following ISO 3166 alpha-3.
+     * The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can
+     * appear, so read this as an open string and accept codes your integration does not know.
+     * 
      * @type {string}
      * @memberof Card
      */
@@ -124,16 +126,19 @@ export interface Card {
 
 /**
  * @export
+ * @deprecated Use Network (same values).
  */
 export const CardNetworkEnum = {
     Visa: 'visa',
     Mastercard: 'mastercard',
     Amex: 'amex'
 } as const;
+/** @deprecated Use Network (same values). */
 export type CardNetworkEnum = typeof CardNetworkEnum[keyof typeof CardNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const CardCountryEnum = {
     Usa: 'USA',
@@ -147,6 +152,7 @@ export const CardCountryEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type CardCountryEnum = typeof CardCountryEnum[keyof typeof CardCountryEnum] | (string & {});
 
 

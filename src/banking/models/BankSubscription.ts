@@ -144,16 +144,19 @@ export interface BankSubscription {
 
 /**
  * @export
+ * @deprecated Use BankSubscriptionProvider (same values).
  */
 export const BankSubscriptionProviderEnum = {
     Plaid: 'PLAID',
     MastercardUs: 'MASTERCARD_US',
     MastercardEu: 'MASTERCARD_EU'
 } as const;
+/** @deprecated Use BankSubscriptionProvider (same values). */
 export type BankSubscriptionProviderEnum = typeof BankSubscriptionProviderEnum[keyof typeof BankSubscriptionProviderEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankSubscriptionState (same values).
  */
 export const BankSubscriptionStateEnum = {
     Active: 'active',
@@ -161,6 +164,7 @@ export const BankSubscriptionStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankSubscriptionState (same values). */
 export type BankSubscriptionStateEnum = typeof BankSubscriptionStateEnum[keyof typeof BankSubscriptionStateEnum] | (string & {});
 
 

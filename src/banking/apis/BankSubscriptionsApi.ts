@@ -224,6 +224,7 @@ export class BankSubscriptionsApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use BankSubscriptionState (same values).
  */
 export const ListBankSubscriptionsStateEnum = {
     Active: 'active',
@@ -231,4 +232,5 @@ export const ListBankSubscriptionsStateEnum = {
     AuthRequired: 'auth_required',
     Disconnected: 'disconnected'
 } as const;
+/** @deprecated Use BankSubscriptionState (same values). */
 export type ListBankSubscriptionsStateEnum = typeof ListBankSubscriptionsStateEnum[keyof typeof ListBankSubscriptionsStateEnum];

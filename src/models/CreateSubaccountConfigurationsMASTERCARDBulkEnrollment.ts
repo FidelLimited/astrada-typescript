@@ -36,18 +36,22 @@ export interface CreateSubaccountConfigurationsMASTERCARDBulkEnrollment {
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsMASTERCARDBulkEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

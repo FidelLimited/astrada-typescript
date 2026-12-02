@@ -9,7 +9,7 @@
 
 List of contracted regional areas for Mastercard
 
-One of: `USA`, `CAN`, `GBR`, `IRL`, `SWE`, `DEU`, `NLD`, `DNK`, `ITA`, `POL`, `FIN`, `BEL`, `ESP`, `FRA`, `PRT`, `AUT`, `GRC`, `MLT`, `NOR`, `CHE`, `ISR`, `AUS`, `NZL`, `SGP`. A value the SDK does not know yet is passed through as a plain string.
+`SubaccountConfigurationMASTERCARDCountriesEnum` is deprecated: The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
 
 ### `single-enrollment`
 

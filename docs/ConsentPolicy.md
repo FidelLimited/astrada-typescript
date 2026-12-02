@@ -19,7 +19,7 @@ a new or existing account starts in: [When consent is required](https://docs.ast
 
 The channels a consent may come from. A consent from any other channel fails with `consent_channel_not_allowed`.
 
-One of: `sdk-unified`, `sdk-legacy`, `api`. A value the SDK does not know yet is passed through as a plain string.
+One of: `sdk-unified`, `sdk-legacy`, `api`. A value the SDK does not know yet is passed through as a plain string. The `ConsentChannel` constants hold these values.
 
 ### `mode`
 
@@ -29,7 +29,7 @@ One of: `sdk-unified`, `sdk-legacy`, `api`. A value the SDK does not know yet is
 failing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).
 
 
-One of: `off`, `log`, `enforce`. A value the SDK does not know yet is passed through as a plain string.
+One of: `off`, `log`, `enforce`. A value the SDK does not know yet is passed through as a plain string. The `ConsentPolicyMode` constants hold these values.
 
 ## Example
 

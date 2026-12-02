@@ -57,6 +57,7 @@ export interface SubaccountConfigurationVISA {
 
 /**
  * @export
+ * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
  */
 export const SubaccountConfigurationVISACountriesEnum = {
     Usa: 'USA',
@@ -98,6 +99,7 @@ export const SubaccountConfigurationVISACountriesEnum = {
     Bel: 'BEL',
     Sgp: 'SGP'
 } as const;
+/** @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version. */
 export type SubaccountConfigurationVISACountriesEnum = typeof SubaccountConfigurationVISACountriesEnum[keyof typeof SubaccountConfigurationVISACountriesEnum] | (string & {});
 
 

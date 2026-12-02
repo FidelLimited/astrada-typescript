@@ -68,6 +68,7 @@ export interface TransactionMatchReason {
 
 /**
  * @export
+ * @deprecated Use TransactionMatchReasonType (same values).
  */
 export const TransactionMatchReasonTypeEnum = {
     Amount: 'Amount',
@@ -76,6 +77,7 @@ export const TransactionMatchReasonTypeEnum = {
     ReferenceId: 'ReferenceId',
     PreAuth: 'PreAuth'
 } as const;
+/** @deprecated Use TransactionMatchReasonType (same values). */
 export type TransactionMatchReasonTypeEnum = typeof TransactionMatchReasonTypeEnum[keyof typeof TransactionMatchReasonTypeEnum] | (string & {});
 
 

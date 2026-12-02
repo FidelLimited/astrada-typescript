@@ -36,18 +36,22 @@ export interface CreateSubaccountConfigurationsAMEXSingleEnrollment {
 
 /**
  * @export
+ * @deprecated Use CardType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum = {
     Consumer: 'CONSUMER'
 } as const;
+/** @deprecated Use CardType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedCardTypesEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use FundingType; this field takes only some of its values.
  */
 export const CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum = {
     Debit: 'DEBIT'
 } as const;
+/** @deprecated Use FundingType; this field takes only some of its values. */
 export type CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum = typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum[keyof typeof CreateSubaccountConfigurationsAMEXSingleEnrollmentBlockedFundingCardTypesEnum] | (string & {});
 
 

@@ -147,6 +147,16 @@ export interface SubaccountUpdateResult {
      */
     enforceIssuerCountry?: boolean;
     /**
+     * Whether merchant enrichment is on for this subaccount. Off by default. Astrada turns it
+     * on for an account on request; a subaccount created after that starts with the account's
+     * value. A subaccount can't have it on while its account has it off. Sent on every
+     * subaccount read, including the list; set it through the create and update requests.
+     * 
+     * @type {boolean}
+     * @memberof SubaccountUpdateResult
+     */
+    merchantEnrichmentEnabled?: boolean;
+    /**
      * Platform-level enrollment rules resolved from the network configuration at read time.
      * Applied before the subaccount's own block lists and not configurable per account or
      * subaccount. Keyed by network (`VISA`, `MASTERCARD`, `AMEX`); a network with no rules is
@@ -258,6 +268,7 @@ export function SubaccountUpdateResultFromJSONTyped(json: any, ignoreDiscriminat
         'configurations': SubaccountConfigurationFromJSON(json['configurations']),
         'verificationPolicy': json['verificationPolicy'] === undefined ? undefined : json['verificationPolicy'] === null ? null : VerificationPolicyFromJSON(json['verificationPolicy']),
         'enforceIssuerCountry': json['enforceIssuerCountry'] == null ? undefined : json['enforceIssuerCountry'],
+        'merchantEnrichmentEnabled': json['merchantEnrichmentEnabled'] == null ? undefined : json['merchantEnrichmentEnabled'],
         'networkBlockedCards': json['networkBlockedCards'] == null ? undefined : (mapValues(json['networkBlockedCards'], SubaccountNetworkBlockedCardsValueFromJSON)),
         'amexProduct': json['amexProduct'] === undefined ? undefined : json['amexProduct'] === null ? null : SubaccountAmexProductFromJSON(json['amexProduct']),
         'enrollmentPolicy': json['enrollmentPolicy'] === undefined ? undefined : json['enrollmentPolicy'] === null ? null : SubaccountEnrollmentPolicyFromJSON(json['enrollmentPolicy']),
@@ -288,6 +299,7 @@ export function SubaccountUpdateResultToJSONTyped(value?: Omit<SubaccountUpdateR
         'configurations': SubaccountConfigurationToJSON(value['configurations']),
         'verificationPolicy': VerificationPolicyToJSON(value['verificationPolicy']),
         'enforceIssuerCountry': value['enforceIssuerCountry'],
+        'merchantEnrichmentEnabled': value['merchantEnrichmentEnabled'],
         'amexProduct': SubaccountAmexProductToJSON(value['amexProduct']),
         'enrollmentPolicy': SubaccountEnrollmentPolicyToJSON(value['enrollmentPolicy']),
         'plaidEndCustomer': PlaidEndCustomerToJSON(value['plaidEndCustomer']),

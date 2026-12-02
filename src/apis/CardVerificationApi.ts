@@ -203,10 +203,12 @@ export class CardVerificationApi extends runtime.BaseAPI {
 
 /**
  * @export
+ * @deprecated Use CardVerificationState (same values).
  */
 export const ListCardVerificationsStateEnum = {
     Completed: 'completed',
     Failed: 'failed',
     InProgress: 'in-progress'
 } as const;
+/** @deprecated Use CardVerificationState (same values). */
 export type ListCardVerificationsStateEnum = typeof ListCardVerificationsStateEnum[keyof typeof ListCardVerificationsStateEnum];

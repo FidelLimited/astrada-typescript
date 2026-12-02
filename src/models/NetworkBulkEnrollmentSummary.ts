@@ -97,21 +97,25 @@ export interface NetworkBulkEnrollmentSummary {
 
 /**
  * @export
+ * @deprecated Use NetworkCode (same values).
  */
 export const NetworkBulkEnrollmentSummaryNetworkEnum = {
     Amex: 'AMEX',
     Mastercard: 'MASTERCARD',
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode (same values). */
 export type NetworkBulkEnrollmentSummaryNetworkEnum = typeof NetworkBulkEnrollmentSummaryNetworkEnum[keyof typeof NetworkBulkEnrollmentSummaryNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkEnrollmentState; this field takes only some of its values.
  */
 export const NetworkBulkEnrollmentSummaryStateEnum = {
     Requested: 'requested',
     FeedCreated: 'feed-created'
 } as const;
+/** @deprecated Use NetworkBulkEnrollmentState; this field takes only some of its values. */
 export type NetworkBulkEnrollmentSummaryStateEnum = typeof NetworkBulkEnrollmentSummaryStateEnum[keyof typeof NetworkBulkEnrollmentSummaryStateEnum] | (string & {});
 
 

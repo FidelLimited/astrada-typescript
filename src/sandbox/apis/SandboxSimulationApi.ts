@@ -26,6 +26,7 @@ import type {
   SimulateTransactionRequest,
   SimulateTransactionScenarioAccepted,
   SimulateTransactionScenarioRequest,
+  UnprocessableEntity,
   ValidationProblem,
 } from '../models/index.js';
 import {
@@ -51,6 +52,8 @@ import {
     SimulateTransactionScenarioAcceptedToJSON,
     SimulateTransactionScenarioRequestFromJSON,
     SimulateTransactionScenarioRequestToJSON,
+    UnprocessableEntityFromJSON,
+    UnprocessableEntityToJSON,
     ValidationProblemFromJSON,
     ValidationProblemToJSON,
 } from '../models/index.js';
@@ -373,7 +376,7 @@ export class SandboxSimulationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Works in the sandbox only (`https://api.sandbox.astrada.co`). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns `202 Accepted` with their ids. The transactions arrive asynchronously through the `transaction.created` and `transaction.updated` webhooks.  The call does not look the card up first: well-formed ids return `202` even when they do not name an enrolled card of your account. If no transaction appears, check that `cardId` is enrolled in `subaccountId`. 
+     * Works in the sandbox only (`https://api.sandbox.astrada.co`). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns `202 Accepted` with their ids. The transactions arrive asynchronously through the `transaction.created` and `transaction.updated` webhooks.  The call uses `cards:read`, if your access token has it, to read the card. When the request has no `network`, the scenario then runs on the card\'s own network, so message times look the way production sends them for that network. The response says which network was used in `network`, and where it came from in `networkSource`.  A card that is read but belongs to another subaccount than `subaccountId` is refused with `422`, and nothing is published. When the card cannot be read (the token lacks `cards:read`, the card is not found, or the read fails), the call still returns `202` and runs on the scenario\'s own default network, with `networkSource` set to `scenarioDefault`. If no transaction appears, check that `cardId` is enrolled in `subaccountId`. 
      * Simulate a transaction scenario (sandbox only)
      */
     async simulateTransactionScenarioRaw(requestParameters: SimulateTransactionScenarioOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SimulateTransactionScenarioAccepted>> {
@@ -410,7 +413,7 @@ export class SandboxSimulationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Works in the sandbox only (`https://api.sandbox.astrada.co`). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns `202 Accepted` with their ids. The transactions arrive asynchronously through the `transaction.created` and `transaction.updated` webhooks.  The call does not look the card up first: well-formed ids return `202` even when they do not name an enrolled card of your account. If no transaction appears, check that `cardId` is enrolled in `subaccountId`. 
+     * Works in the sandbox only (`https://api.sandbox.astrada.co`). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns `202 Accepted` with their ids. The transactions arrive asynchronously through the `transaction.created` and `transaction.updated` webhooks.  The call uses `cards:read`, if your access token has it, to read the card. When the request has no `network`, the scenario then runs on the card\'s own network, so message times look the way production sends them for that network. The response says which network was used in `network`, and where it came from in `networkSource`.  A card that is read but belongs to another subaccount than `subaccountId` is refused with `422`, and nothing is published. When the card cannot be read (the token lacks `cards:read`, the card is not found, or the read fails), the call still returns `202` and runs on the scenario\'s own default network, with `networkSource` set to `scenarioDefault`. If no transaction appears, check that `cardId` is enrolled in `subaccountId`. 
      * Simulate a transaction scenario (sandbox only)
      */
     async simulateTransactionScenario(requestParameters: SimulateTransactionScenarioOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SimulateTransactionScenarioAccepted> {

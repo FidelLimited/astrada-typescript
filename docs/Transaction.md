@@ -87,7 +87,7 @@ Message ids from `_links.messages` whose financial contribution was superseded d
 
 A semantic understanding of the state of the transaction within the transaction lifecycle. `VOIDED` is not final: a clearing can still arrive after a full reversal, and the transaction then moves to `SETTLED` at the cleared amount. [Learn More](https://docs.astrada.co/docs/transaction)
 
-One of: `PENDING`, `VOIDED`, `DECLINED`, `SETTLED`. A value the SDK does not know yet is passed through as a plain string.
+One of: `PENDING`, `VOIDED`, `DECLINED`, `SETTLED`. A value the SDK does not know yet is passed through as a plain string. The `TransactionStatus` constants hold these values.
 
 ### `transactionCurrency`
 
@@ -119,7 +119,7 @@ The settled amount models the bottom line impact to the customer's bank statemen
 
 The `transactionType` of the transaction's first message (see the transaction message). Absent when that message had none.
 
-One of: `DEBIT_01`, `DEBIT_02`, `DEBIT_19`, `CREDIT_01`, `CREDIT_02`, `CREDIT_08`, `INQUIRY_01`, `TRANSFER_01`, `ADMIN_01`, `ADMIN_02`. A value the SDK does not know yet is passed through as a plain string.
+One of: `DEBIT_01`, `DEBIT_02`, `DEBIT_19`, `CREDIT_01`, `CREDIT_02`, `CREDIT_08`, `INQUIRY_01`, `TRANSFER_01`, `ADMIN_01`, `ADMIN_02`. A value the SDK does not know yet is passed through as a plain string. The `TransactionType` constants hold these values.
 
 ### `createdAt`
 

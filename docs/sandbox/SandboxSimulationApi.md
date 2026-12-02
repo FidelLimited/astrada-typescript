@@ -510,9 +510,19 @@ of the scenario as if a card network had sent them and returns `202
 Accepted` with their ids. The transactions arrive asynchronously through
 the `transaction.created` and `transaction.updated` webhooks.
 
-The call does not look the card up first: well-formed ids return `202`
-even when they do not name an enrolled card of your account. If no
-transaction appears, check that `cardId` is enrolled in `subaccountId`.
+The call uses `cards:read`, if your access token has it, to read the
+card. When the request has no `network`, the scenario then runs on the
+card's own network, so message times look the way production sends
+them for that network. The response says which network was used in
+`network`, and where it came from in `networkSource`.
+
+A card that is read but belongs to another subaccount than
+`subaccountId` is refused with `422`, and nothing is published. When
+the card cannot be read (the token lacks `cards:read`, the card is not
+found, or the read fails), the call still returns `202` and runs on
+the scenario's own default network, with `networkSource` set to
+`scenarioDefault`. If no transaction appears, check that `cardId` is
+enrolled in `subaccountId`.
 
 
 ### Example
@@ -560,7 +570,9 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
         "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
       ]
     }
-  ]
+  ],
+  "network": "MASTERCARD",
+  "networkSource": "card"
 }
 ```
 
@@ -576,6 +588,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
+| **422** | The request is well formatted but it fails some business logic validation |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.md#errors).

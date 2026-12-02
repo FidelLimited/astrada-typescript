@@ -29,7 +29,7 @@ credit card); institutions offering none of the allowed types are hidden from
 institution search. Default: `[credit]`.
 
 
-One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string.
+One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkAccountType` constants hold these values.
 
 ### `pinnedInstitutionId`
 
@@ -69,7 +69,7 @@ The `mastercard` provider is not yet available in every environment. In an envir
 without it, a `mastercard` link is refused with `400` `PROVIDER_NOT_SUPPORTED_FOR_COUNTRY`.
 
 
-One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string.
+One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkProvider` constants hold these values.
 
 ### `defaultProvider`
 
@@ -79,7 +79,7 @@ Provider used when `POST /bank-links` doesn't name one. Unset/`null` = the syste
 default (`plaid`).
 
 
-One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string.
+One of: `plaid`, `mastercard`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkProvider` constants hold these values.
 
 ### `defaultCountryCode`
 

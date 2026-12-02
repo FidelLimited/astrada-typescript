@@ -66,15 +66,17 @@ bank-derived cards whose institution cannot reveal the network from bank data, u
 the card is PAN-enrolled (upgrade-in-place).
 
 
-One of: `visa`, `mastercard`, `amex`. A value the SDK does not know yet is passed through as a plain string.
+One of: `visa`, `mastercard`, `amex`. A value the SDK does not know yet is passed through as a plain string. The `Network` constants hold these values.
 
 ### `country`
 
 `string`, required
 
-The country of issuance for this card following ISO 3166 alpha-3.
+The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can
+appear, so read this as an open string and accept codes your integration does not know.
 
-One of: `USA`, `CAN`, `GBR`, `SWE`, `ITA`, `AUS`, `NZL`, `PRT`, `BEL`, `SGP`. A value the SDK does not know yet is passed through as a plain string.
+
+`CardCountryEnum` is deprecated: The API takes any value here now; this enum keeps the values the SDK released, until the next major version.
 
 ### `createdAt`
 

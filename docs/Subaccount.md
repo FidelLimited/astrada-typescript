@@ -74,6 +74,16 @@ there is no subaccount-level override, so the subaccount never stores its own
 value. Absent on the subaccount list; `false` when the account has not enabled it.
 
 
+### `merchantEnrichmentEnabled`
+
+`boolean`, optional
+
+Whether merchant enrichment is on for this subaccount. Off by default. Astrada turns it
+on for an account on request; a subaccount created after that starts with the account's
+value. A subaccount can't have it on while its account has it off. Sent on every
+subaccount read, including the list; set it through the create and update requests.
+
+
 ### `networkBlockedCards`
 
 [{ [key: string]: SubaccountNetworkBlockedCardsValue; }](SubaccountNetworkBlockedCardsValue.md), optional, read only
@@ -153,6 +163,7 @@ As sent by the API (the SDK turns date-time strings into `Date`, except a transa
   "name": "Subaccount A",
   "createdAt": "2024-05-01T17:08:43.810Z",
   "updatedAt": "2024-05-01T17:08:43.810Z",
+  "merchantEnrichmentEnabled": false,
   "configurations": {
     "VISA": {
       "countries": [

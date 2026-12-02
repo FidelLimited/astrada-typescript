@@ -46,10 +46,12 @@ export interface CardSubscriptionUpdateParams {
 
 /**
  * @export
+ * @deprecated Use CardSubscriptionState; this field takes only some of its values.
  */
 export const CardSubscriptionUpdateParamsStateEnum = {
     Deactivated: 'deactivated'
 } as const;
+/** @deprecated Use CardSubscriptionState; this field takes only some of its values. */
 export type CardSubscriptionUpdateParamsStateEnum = typeof CardSubscriptionUpdateParamsStateEnum[keyof typeof CardSubscriptionUpdateParamsStateEnum] | (string & {});
 
 

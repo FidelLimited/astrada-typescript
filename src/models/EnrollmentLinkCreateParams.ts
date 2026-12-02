@@ -91,11 +91,13 @@ export interface EnrollmentLinkCreateParams {
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkKind (same values).
  */
 export const EnrollmentLinkCreateParamsKindEnum = {
     Cardholder: 'cardholder',
     Team: 'team'
 } as const;
+/** @deprecated Use EnrollmentLinkKind (same values). */
 export type EnrollmentLinkCreateParamsKindEnum = typeof EnrollmentLinkCreateParamsKindEnum[keyof typeof EnrollmentLinkCreateParamsKindEnum] | (string & {});
 
 /**

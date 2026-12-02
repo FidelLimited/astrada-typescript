@@ -40,12 +40,14 @@ export interface EnrollmentLinkCreatedBy {
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkCreatedVia (same values).
  */
 export const EnrollmentLinkCreatedByViaEnum = {
     Api: 'api',
     Sdk: 'sdk',
     Staff: 'staff'
 } as const;
+/** @deprecated Use EnrollmentLinkCreatedVia (same values). */
 export type EnrollmentLinkCreatedByViaEnum = typeof EnrollmentLinkCreatedByViaEnum[keyof typeof EnrollmentLinkCreatedByViaEnum] | (string & {});
 
 

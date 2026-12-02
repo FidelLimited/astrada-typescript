@@ -40,12 +40,14 @@ export interface BankSubscriptionWebhook {
 
 /**
  * @export
+ * @deprecated Use BankSubscriptionWebhookStatus (same values).
  */
 export const BankSubscriptionWebhookStatusEnum = {
     Pending: 'pending',
     Confirmed: 'confirmed',
     None: 'none'
 } as const;
+/** @deprecated Use BankSubscriptionWebhookStatus (same values). */
 export type BankSubscriptionWebhookStatusEnum = typeof BankSubscriptionWebhookStatusEnum[keyof typeof BankSubscriptionWebhookStatusEnum] | (string & {});
 
 

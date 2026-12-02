@@ -144,28 +144,34 @@ export interface NetworkBulkFeedCreateVisa {
 
 /**
  * @export
+ * @deprecated Use PanFormat (same values).
  */
 export const NetworkBulkFeedCreateVisaPanFormatEnum = {
     Encrypted: 'encrypted',
     Tokenized: 'tokenized'
 } as const;
+/** @deprecated Use PanFormat (same values). */
 export type NetworkBulkFeedCreateVisaPanFormatEnum = typeof NetworkBulkFeedCreateVisaPanFormatEnum[keyof typeof NetworkBulkFeedCreateVisaPanFormatEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkCode; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateVisaNetworkEnum = {
     Visa: 'VISA'
 } as const;
+/** @deprecated Use NetworkCode; this field takes only some of its values. */
 export type NetworkBulkFeedCreateVisaNetworkEnum = typeof NetworkBulkFeedCreateVisaNetworkEnum[keyof typeof NetworkBulkFeedCreateVisaNetworkEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use NetworkBulkFeedType; this field takes only some of its values.
  */
 export const NetworkBulkFeedCreateVisaTypeEnum = {
     Vbds: 'VBDS',
     Vcf: 'VCF'
 } as const;
+/** @deprecated Use NetworkBulkFeedType; this field takes only some of its values. */
 export type NetworkBulkFeedCreateVisaTypeEnum = typeof NetworkBulkFeedCreateVisaTypeEnum[keyof typeof NetworkBulkFeedCreateVisaTypeEnum] | (string & {});
 
 

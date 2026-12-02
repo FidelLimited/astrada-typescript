@@ -20,7 +20,7 @@ The session's identifier.
 - `expired`: an open session past `expiresAt`. It can no longer complete.
 
 
-One of: `open`, `completed`, `expired`. A value the SDK does not know yet is passed through as a plain string.
+One of: `open`, `completed`, `expired`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkSessionState` constants hold these values.
 
 ### `startedAt`
 

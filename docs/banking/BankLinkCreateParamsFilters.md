@@ -12,7 +12,7 @@ Optional per-link narrowing of the account's bank-linking policy. Values may onl
 
 Account types selectable during this hosted session.
 
-One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string.
+One of: `checking`, `savings`, `credit`. A value the SDK does not know yet is passed through as a plain string. The `BankLinkAccountType` constants hold these values.
 
 ### `linkCustomizationName`
 

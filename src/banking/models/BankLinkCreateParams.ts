@@ -109,20 +109,24 @@ export interface BankLinkCreateParams {
 
 /**
  * @export
+ * @deprecated Use BankLinkProvider (same values).
  */
 export const BankLinkCreateParamsProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
+/** @deprecated Use BankLinkProvider (same values). */
 export type BankLinkCreateParamsProviderEnum = typeof BankLinkCreateParamsProviderEnum[keyof typeof BankLinkCreateParamsProviderEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankLinkPersona (same values).
  */
 export const BankLinkCreateParamsPersonaEnum = {
     Admin: 'admin',
     Cardholder: 'cardholder'
 } as const;
+/** @deprecated Use BankLinkPersona (same values). */
 export type BankLinkCreateParamsPersonaEnum = typeof BankLinkCreateParamsPersonaEnum[keyof typeof BankLinkCreateParamsPersonaEnum] | (string & {});
 
 

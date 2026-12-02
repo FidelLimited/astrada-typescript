@@ -37,7 +37,57 @@ export interface SimulateTransactionScenarioAccepted {
      * @memberof SimulateTransactionScenarioAccepted
      */
     transactions: Array<SimulateTransactionScenarioTransaction>;
+    /**
+     * The card network the scenario ran on. Always returned by the
+     * sandbox API; optional here so a client keeps working against a
+     * server that does not send it.
+     * 
+     * @type {string}
+     * @memberof SimulateTransactionScenarioAccepted
+     */
+    network?: SimulateTransactionScenarioAcceptedNetworkEnum;
+    /**
+     * Where `network` came from. Always returned together with `network`.
+     * - `request`: the `network` field of the request.
+     * - `card`: the card's own network.
+     * - `scenarioDefault`: the scenario's own default network, because the
+     *   request had no `network` and the card's network could not be read:
+     *   the access token lacks `cards:read`, the card is not found, the
+     *   read fails, or the card's network is not one of the `network`
+     *   values. The message times then follow the scenario's network,
+     *   which may not be the card's.
+     * 
+     * @type {string}
+     * @memberof SimulateTransactionScenarioAccepted
+     */
+    networkSource?: SimulateTransactionScenarioAcceptedNetworkSourceEnum;
 }
+
+
+/**
+ * @export
+ * @deprecated Use NetworkCode (same values).
+ */
+export const SimulateTransactionScenarioAcceptedNetworkEnum = {
+    Visa: 'VISA',
+    Mastercard: 'MASTERCARD',
+    Amex: 'AMEX'
+} as const;
+/** @deprecated Use NetworkCode (same values). */
+export type SimulateTransactionScenarioAcceptedNetworkEnum = typeof SimulateTransactionScenarioAcceptedNetworkEnum[keyof typeof SimulateTransactionScenarioAcceptedNetworkEnum] | (string & {});
+
+/**
+ * @export
+ * @deprecated Use SimulationNetworkSource (same values).
+ */
+export const SimulateTransactionScenarioAcceptedNetworkSourceEnum = {
+    Request: 'request',
+    Card: 'card',
+    ScenarioDefault: 'scenarioDefault'
+} as const;
+/** @deprecated Use SimulationNetworkSource (same values). */
+export type SimulateTransactionScenarioAcceptedNetworkSourceEnum = typeof SimulateTransactionScenarioAcceptedNetworkSourceEnum[keyof typeof SimulateTransactionScenarioAcceptedNetworkSourceEnum] | (string & {});
+
 
 /**
  * Check if a given object implements the SimulateTransactionScenarioAccepted interface.
@@ -58,6 +108,8 @@ export function SimulateTransactionScenarioAcceptedFromJSONTyped(json: any, igno
     return {
         
         'transactions': ((json['transactions'] as Array<any>).map(SimulateTransactionScenarioTransactionFromJSON)),
+        'network': json['network'] == null ? undefined : json['network'],
+        'networkSource': json['networkSource'] == null ? undefined : json['networkSource'],
     };
 }
 
@@ -73,6 +125,8 @@ export function SimulateTransactionScenarioAcceptedToJSONTyped(value?: SimulateT
     return {
         
         'transactions': ((value['transactions'] as Array<any>).map(SimulateTransactionScenarioTransactionToJSON)),
+        'network': value['network'],
+        'networkSource': value['networkSource'],
     };
 }
 

@@ -32,16 +32,36 @@
  * @export
  */
 export const CardSubscriptionDeactivationReason = {
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     CardLost: 'card_lost',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     CardStolen: 'card_stolen',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     CardReplaced: 'card_replaced',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     CardClosed: 'card_closed',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     CardholderOffboarded: 'cardholder_offboarded',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     OrganizationOffboarded: 'organization_offboarded',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     SuspectedFraud: 'suspected_fraud',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     DuplicateEnrollment: 'duplicate_enrollment',
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
     NoLongerNeeded: 'no_longer_needed',
-    Other: 'other'
+    /** @deprecated Use the UPPER_SNAKE_CASE key with the same value (`CardSubscriptionDeactivationReason.CARD_LOST`, and so on). */
+    Other: 'other',
+    CARD_LOST: 'card_lost',
+    CARD_STOLEN: 'card_stolen',
+    CARD_REPLACED: 'card_replaced',
+    CARD_CLOSED: 'card_closed',
+    CARDHOLDER_OFFBOARDED: 'cardholder_offboarded',
+    ORGANIZATION_OFFBOARDED: 'organization_offboarded',
+    SUSPECTED_FRAUD: 'suspected_fraud',
+    DUPLICATE_ENROLLMENT: 'duplicate_enrollment',
+    NO_LONGER_NEEDED: 'no_longer_needed',
+    OTHER: 'other'
 } as const;
 export type CardSubscriptionDeactivationReason = typeof CardSubscriptionDeactivationReason[keyof typeof CardSubscriptionDeactivationReason] | (string & {});
 

@@ -9,7 +9,7 @@
 
 The predefined scenario to simulate.
 
-One of: `simple_purchase`, `split_shipment`, `tip_adjustment`, `expired_auth`, `refund`, `hotel_preauth`, `car_rental`, `gas_pump`, `partial_clearing`, `recurring_subscription`, `fx_conversion`, `amex_auth_baseline`, `amex_auth_adjustment`, `amex_auth_reversal`, `uber_canada_reversal`, `uber_netherlands_positive_advice`, `uber_turkey_dual_auth`, `uber_brazil_cancelled`, `uber_korea_settle_at_auth`, `uber_turkey_fx_reversal`, `uber_india_fx_clearing`. A value the SDK does not know yet is passed through as a plain string.
+One of: `simple_purchase`, `split_shipment`, `tip_adjustment`, `expired_auth`, `refund`, `hotel_preauth`, `car_rental`, `gas_pump`, `partial_clearing`, `recurring_subscription`, `fx_conversion`, `amex_auth_baseline`, `amex_auth_adjustment`, `amex_auth_reversal`, `uber_canada_reversal`, `uber_netherlands_positive_advice`, `uber_turkey_dual_auth`, `uber_brazil_cancelled`, `uber_korea_settle_at_auth`, `uber_turkey_fx_reversal`, `uber_india_fx_clearing`. A value the SDK does not know yet is passed through as a plain string. The `SimulationScenario` constants hold these values.
 
 ### `cardId`
 
@@ -47,12 +47,20 @@ currency is used.
 
 `string`, optional
 
-Optional card network override, so one scenario can be run
-against any network. When omitted, the scenario's own default
-network is used.
+Optional card network to run the scenario on. When omitted, the
+card's own network is used, read from the card with your access
+token. The scenario's own default network is used instead when the
+card's network cannot be read: the token lacks `cards:read`, the
+card is not found, the read fails, or its network is not one of
+these values.
+
+The network shapes message times the way production does for that
+network. Visa times are in UTC and end in `Z`. Mastercard times are
+the merchant's local time with no time zone. Settlement messages on
+both networks carry their date at `23:59:59`.
 
 
-One of: `VISA`, `MASTERCARD`, `AMEX`. A value the SDK does not know yet is passed through as a plain string.
+One of: `VISA`, `MASTERCARD`, `AMEX`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `source`
 
@@ -66,7 +74,7 @@ source if it sets one (the `amex_auth_*` scenarios default to
 AMEX.
 
 
-One of: `amexgl`, `amexrta`, `smartdata`, `tns`, `vbds`, `vcf`, `vop`. A value the SDK does not know yet is passed through as a plain string.
+One of: `amexgl`, `amexrta`, `smartdata`, `tns`, `vbds`, `vcf`, `vop`. A value the SDK does not know yet is passed through as a plain string. The `SimulationSource` constants hold these values.
 
 ## Example
 

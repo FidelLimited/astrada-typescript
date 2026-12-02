@@ -172,11 +172,13 @@ export interface EnrollmentLinkDetail {
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkKind (same values).
  */
 export const EnrollmentLinkDetailKindEnum = {
     Cardholder: 'cardholder',
     Team: 'team'
 } as const;
+/** @deprecated Use EnrollmentLinkKind (same values). */
 export type EnrollmentLinkDetailKindEnum = typeof EnrollmentLinkDetailKindEnum[keyof typeof EnrollmentLinkDetailKindEnum] | (string & {});
 
 /**
@@ -189,6 +191,7 @@ export type EnrollmentLinkDetailStartingPointEnum = typeof EnrollmentLinkDetailS
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkState (same values).
  */
 export const EnrollmentLinkDetailStateEnum = {
     Active: 'active',
@@ -196,6 +199,7 @@ export const EnrollmentLinkDetailStateEnum = {
     Revoked: 'revoked',
     Expired: 'expired'
 } as const;
+/** @deprecated Use EnrollmentLinkState (same values). */
 export type EnrollmentLinkDetailStateEnum = typeof EnrollmentLinkDetailStateEnum[keyof typeof EnrollmentLinkDetailStateEnum] | (string & {});
 
 

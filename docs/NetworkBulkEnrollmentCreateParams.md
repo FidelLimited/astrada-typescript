@@ -26,7 +26,7 @@ The subaccount the card program enrolls into. Must belong to the calling account
 
 The network of the card program.
 
-One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string.
+One of: `AMEX`, `MASTERCARD`, `VISA`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `bin`
 
@@ -56,7 +56,7 @@ The leading 6 to 11 digits of the card that opened the kickoff.
 
 Optional. The estimated number of cards in the program, as a band. An estimate helps the bank size the file.
 
-One of: `1-50`, `51-250`, `251-1000`, `1001-5000`, `5001-25000`, `25000+`. A value the SDK does not know yet is passed through as a plain string.
+One of: `1-50`, `51-250`, `251-1000`, `1001-5000`, `5001-25000`, `25000+`. A value the SDK does not know yet is passed through as a plain string. The `CardCountBand` constants hold these values.
 
 ### `cardCount`
 
@@ -73,7 +73,7 @@ company and the card admin. `self`: the company emails the bank itself and
 copies onboarding@astrada.co so Astrada can guide the setup.
 
 
-One of: `astrada`, `self`. A value the SDK does not know yet is passed through as a plain string.
+One of: `astrada`, `self`. A value the SDK does not know yet is passed through as a plain string. The `NetworkBulkEnrollmentOutreach` constants hold these values.
 
 ### `consent`
 

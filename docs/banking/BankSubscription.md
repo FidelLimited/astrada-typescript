@@ -37,7 +37,7 @@ The banking data provider for this subscription.
 - `MASTERCARD_EU`: Connected through Mastercard Open Finance Europe. Sandbox only.
 
 
-One of: `PLAID`, `MASTERCARD_US`, `MASTERCARD_EU`. A value the SDK does not know yet is passed through as a plain string.
+One of: `PLAID`, `MASTERCARD_US`, `MASTERCARD_EU`. A value the SDK does not know yet is passed through as a plain string. The `BankSubscriptionProvider` constants hold these values.
 
 ### `institutionName`
 
@@ -56,7 +56,7 @@ Current state of the subscription.
 - `disconnected`: The connection has been disconnected.
 
 
-One of: `active`, `error`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string.
+One of: `active`, `error`, `auth_required`, `disconnected`. A value the SDK does not know yet is passed through as a plain string. The `BankSubscriptionState` constants hold these values.
 
 ### `webhook`
 

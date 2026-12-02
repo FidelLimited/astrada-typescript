@@ -29,7 +29,7 @@ The first message of the new transaction.
   hold. A later `authorization` step on the transaction joins it.
 
 
-One of: `authorization`, `settlement`. A value the SDK does not know yet is passed through as a plain string.
+One of: `authorization`, `settlement`. A value the SDK does not know yet is passed through as a plain string. The `SimulationTransactionType` constants hold these values.
 
 ### `amount`
 
@@ -59,7 +59,7 @@ network; the request is rejected with `400` when this field is omitted
 and the card has no network or one outside this list.
 
 
-One of: `VISA`, `MASTERCARD`, `AMEX`. A value the SDK does not know yet is passed through as a plain string.
+One of: `VISA`, `MASTERCARD`, `AMEX`. A value the SDK does not know yet is passed through as a plain string. The `NetworkCode` constants hold these values.
 
 ### `merchant`
 

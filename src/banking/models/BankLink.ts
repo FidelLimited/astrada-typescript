@@ -149,21 +149,25 @@ export interface BankLink {
 
 /**
  * @export
+ * @deprecated Use BankLinkState (same values).
  */
 export const BankLinkStateEnum = {
     Pending: 'pending',
     Completed: 'completed',
     Expired: 'expired'
 } as const;
+/** @deprecated Use BankLinkState (same values). */
 export type BankLinkStateEnum = typeof BankLinkStateEnum[keyof typeof BankLinkStateEnum] | (string & {});
 
 /**
  * @export
+ * @deprecated Use BankLinkProvider (same values).
  */
 export const BankLinkProviderEnum = {
     Plaid: 'plaid',
     Mastercard: 'mastercard'
 } as const;
+/** @deprecated Use BankLinkProvider (same values). */
 export type BankLinkProviderEnum = typeof BankLinkProviderEnum[keyof typeof BankLinkProviderEnum] | (string & {});
 
 
