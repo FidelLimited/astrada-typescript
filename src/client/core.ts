@@ -34,7 +34,7 @@ export interface Operation {
         | { readonly variants: { readonly [schema: string]: readonly string[] } };
     /**
      * The operation declares the Idempotency-Key header.
-     * No operation takes the Idempotency-Key header yet.
+     * See [Idempotency keys](https://github.com/FidelLimited/astrada-typescript#idempotency-keys).
      */
     readonly idempotent?: boolean;
     readonly staffOnlyScope?: string;
@@ -53,11 +53,10 @@ export interface RequestOptions {
     /** Extra headers for this call. */
     headers?: HTTPHeaders;
     /**
-     * No operation takes the Idempotency-Key header yet (none declares it in the API
-     * definition), so this option throws RangeError on every operation: the API would ignore the
-     * key, so the create would not be protected from running twice. On an operation that declares
-     * the header, it is the key to send; without it the SDK sends a new random key, the same on
-     * every retry.
+     * The key to send. On an operation that does not take the Idempotency-Key header this option
+     * throws RangeError: the API would ignore the key, so the create would not be protected from
+     * running twice.
+     * See [Idempotency keys](https://github.com/FidelLimited/astrada-typescript#idempotency-keys).
      */
     idempotencyKey?: string;
     /**
@@ -88,7 +87,7 @@ export interface ResponseInfo {
     /**
      * True when the API answered a repeated Idempotency-Key with the first request's result (the
      * `Idempotent-Replayed: true` header), false when it did not say so.
-     * No operation takes the Idempotency-Key header yet, so this is false.
+     * See [Idempotency keys](https://github.com/FidelLimited/astrada-typescript#idempotency-keys).
      */
     idempotentReplayed: boolean;
 }

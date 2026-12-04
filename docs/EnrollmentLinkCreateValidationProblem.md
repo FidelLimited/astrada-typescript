@@ -17,7 +17,7 @@ One of: `Bad Request`. A value the SDK does not know yet is passed through as a 
 
 `string`, optional
 
-One of: `LINK_NAME_NOT_ALLOWED`. A value the SDK does not know yet is passed through as a plain string.
+One of: `LINK_NAME_NOT_ALLOWED`, `IDEMPOTENCY_KEY_INVALID`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkCreateValidationProblemCode` constants hold these values.
 
 ### `errors`
 

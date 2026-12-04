@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0 (2026-12-04)
+
+- feat: retry 7 creates under one Idempotency-Key; new 400/409 body types
+
 ## 3.1.0 (2026-12-02)
 
 - feat: enums for every API value set, idempotency keys (3.1.0)

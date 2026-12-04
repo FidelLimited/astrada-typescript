@@ -9,8 +9,9 @@
 // operation declares the header, the blocks keep their "No operation takes the Idempotency-Key header
 // yet" text, the row says POST and PATCH are not retried and the README has no section, so the
 // output does not change.
-// Once some do, each block ends with takesKeyText() instead, which names them, says how the SDK sets
-// the key and what a replay returns (api-spec's idempotency-key parameter).
+// Once some do, each block ends with SEE_README_TEXT instead (after the location's `declared` text):
+// one line that links the README section, which is the one place that names the operations and says
+// how the SDK sets and retries the key (api-spec's idempotency-key parameter).
 
 export const NOT_YET = 'No operation takes the Idempotency-Key header yet';
 
@@ -35,18 +36,30 @@ export function callsTakingKey(operations, callOf) {
   });
 }
 
-/** The sentence every block ends with once some operation declares the header (wording: api-spec's idempotency-key parameter). */
-export function takesKeyText(calls) {
-  return `These operations take the Idempotency-Key header: ${calls.map((c) => `\`${c}\``).join(', ')}. `
-    + 'The SDK sends a new random key on each call to one of them and the same key on every retry of that call; '
-    + 'pass the `idempotencyKey` option to send your own. For 24 hours, a request repeated with the same key '
-    + 'gets the first request\'s status and body, with the `Idempotent-Replayed: true` header.';
-}
+/** What the SDK does with the key: a paragraph of the README section. */
+export const KEY_BEHAVIOUR_TEXT = 'The SDK sends a new random key on each call to one of them and the same key on every retry of that call; '
+  + 'pass the `idempotencyKey` option to send your own. For 24 hours, a request repeated with the same key '
+  + 'gets the first request\'s status and body, with the `Idempotent-Replayed: true` header.';
+
+/**
+ * Where the README section is read: the public repository's README, which TypeDoc and npm users can open.
+ * The section is there whenever a user has the package: .github/workflows/on-push.yml exports the README
+ * into the same public release commit that npm publishes from.
+ */
+export const README_SECTION_URL = 'https://github.com/FidelLimited/astrada-typescript#idempotency-keys';
+
+/**
+ * The line every block ends with once some operation declares the header: a link to the README
+ * section, which names the creates and says how the SDK sends and retries the key. Kept on one line
+ * (not wrapped) so the link is never split.
+ */
+export const SEE_README_TEXT = `See [Idempotency keys](${README_SECTION_URL}).`;
 
 /**
  * The JSDoc blocks that say whether any operation takes the header: the block right above `anchor`
- * (a whole line, once in the file) starts with the lines in `keep`, then has `none` while no
- * operation declares the header, or `declared` followed by takesKeyText().
+ * (a whole line, once in the file, or once after the line `within` when it is given) starts with the
+ * lines in `keep`, then has `none` while no operation declares the header, or `declared` followed by
+ * SEE_README_TEXT.
  */
 export const LOCATIONS = [
   {
@@ -81,6 +94,15 @@ export const LOCATIONS = [
       'body. Never retried; send the new request with a new key.',
     ],
     none: ['No operation takes the Idempotency-Key header yet, so the API does not send this today.'],
+  },
+  {
+    file: 'src/runtime.ts', anchor: '    maxRetries?: number;', within: 'export interface ConfigurationOptions {',
+    keep: [
+      'Retries after the first attempt, for network errors, timeouts, 408, 429 and 5xx answers to',
+      'GET, HEAD, OPTIONS, PUT and DELETE requests and to the token request. Default 2; 0 turns retries off.',
+    ],
+    none: ['No operation takes the Idempotency-Key header yet, so no POST or PATCH is retried.'],
+    declared: 'The creates that take the Idempotency-Key header are retried the same way, under one key, and also after a 409 `IDEMPOTENCY_KEY_IN_FLIGHT`.',
   },
   {
     file: 'src/runtime.ts', anchor: 'const IDEMPOTENT_METHODS = new Set([\'GET\', \'HEAD\', \'OPTIONS\', \'PUT\', \'DELETE\']);',
@@ -130,16 +152,22 @@ function wrap(text, width) {
 export function blockLines(location, calls, indent = '') {
   if (calls.length === 0) return [...location.keep, ...location.none];
   const width = 100 - indent.length - 3;
-  const tail = [location.declared, takesKeyText(calls)].filter(Boolean).join(' ');
-  return [...location.keep, ...wrap(tail, width)];
+  return [...location.keep, ...(location.declared ? wrap(location.declared, width) : []), SEE_README_TEXT];
 }
 
 /** `source` (the text of location.file) with each of its blocks written for these calls. */
 export function rewriteSource(file, source, calls) {
   const lines = source.split('\n');
   for (const location of LOCATIONS.filter((l) => l.file === file)) {
-    const at = lines.flatMap((l, i) => (l === location.anchor ? [i] : []));
-    if (at.length !== 1) throw new Error(`idempotency-docs: ${file} has ${at.length} lines "${location.anchor}", expected 1`);
+    const from = location.within === undefined ? 0 : lines.indexOf(location.within);
+    if (from === -1) throw new Error(`idempotency-docs: ${file} has no line "${location.within}"`);
+    // With `within`, the first anchor line after it (the anchor may be in the file more than once).
+    const matches = lines.flatMap((l, i) => (i >= from && l === location.anchor ? [i] : []));
+    const at = location.within === undefined ? matches : matches.slice(0, 1);
+    if (at.length !== 1) {
+      const where = location.within === undefined ? '' : ` after "${location.within}"`;
+      throw new Error(`idempotency-docs: ${file} has ${at.length} lines "${location.anchor}"${where}, expected 1`);
+    }
     const end = at[0] - 1;
     let start = end;
     while (start > 0 && lines[start].trim() !== '/**') start--;
@@ -171,22 +199,63 @@ export const README_RULE_DECLARED = `${README_RULE_NONE}, except the creates lis
 
 /**
  * The README section for these calls, put right before the "## Banking API" heading (the end of the
- * section above it, "Retries and timeouts", today); empty while none takes the header.
+ * section above it, "Retries and timeouts", today); empty while none takes the header. A lead
+ * sentence, the calls as a list and short paragraphs, so no paragraph goes over the README's 80
+ * words however many operations declare the header (test/readme.test.mjs; the Java and Python SDKs
+ * write the same shape).
  */
 export function readmeSection(calls) {
   if (calls.length === 0) return '';
   return [
     README_HEADING,
     '',
-    ...wrap(takesKeyText(calls), README_WIDTH),
+    'These operations take the Idempotency-Key header:',
+    '',
+    ...calls.map((c) => `- \`${c}\``),
+    '',
+    ...wrap(KEY_BEHAVIOUR_TEXT, README_WIDTH),
     '',
     ...wrap('A `409` with code `IDEMPOTENCY_KEY_IN_FLIGHT` (the first request is still running) is retried too, under '
       + 'the same key. The same key with a different body throws `IdempotencyKeyReusedError`. '
       + '`responseOf(result)?.idempotentReplayed` says whether the answer was a replay.', README_WIDTH),
     '',
+    ...wrap('Do not wrap these creates in a retry loop of your own that sends a new key on each attempt: the SDK '
+      + 'already retries them, and a new key makes the API run the create again. If you retry them yourself, pass '
+      + 'the same `idempotencyKey` on every attempt.', README_WIDTH),
+    '',
+    ...wrap('A `ConflictError` with code `IDEMPOTENCY_KEY_IN_FLIGHT` after the SDK\'s retries means the first attempt '
+      + 'may still be running: the API holds the key for up to 60 seconds. Try again later with the same '
+      + '`idempotencyKey`:', README_WIDTH),
+    '',
+    ...IN_FLIGHT_SAMPLE,
+    '',
     '',
   ].join('\n');
 }
+
+/** The README sample for a 409 IDEMPOTENCY_KEY_IN_FLIGHT that outlasts the SDK's retries (type-checked by test:snippets). */
+// Type-checked with the README: build.yml runs test:snippets on every pull request, including the
+// generator's update pull request, where the section is first written.
+const IN_FLIGHT_SAMPLE = [
+  '```ts',
+  'import {',
+  '  ConflictError, EventType, IDEMPOTENCY_KEY_IN_FLIGHT, newIdempotencyKey,',
+  "} from '@astrada.co/ts-astrada-sdk';",
+  "import { astrada } from './astrada.js';",
+  '',
+  'const idempotencyKey = newIdempotencyKey(); // keep it with your own record for a later try',
+  'try {',
+  '  await astrada.webhooks.create({',
+  "    url: 'https://example.com/astrada/webhooks',",
+  '    eventTypes: [EventType.TRANSACTION_CREATED],',
+  "    subaccountId: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',",
+  '  }, { idempotencyKey });',
+  '} catch (error) {',
+  '  if (!(error instanceof ConflictError) || error.code !== IDEMPOTENCY_KEY_IN_FLIGHT) throw error;',
+  '  // Still running: call create again later with the same idempotencyKey.',
+  '}',
+  '```',
+];
 
 /**
  * The README with the POST and PATCH row of the retry table written for these calls. The row is one

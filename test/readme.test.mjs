@@ -1,7 +1,8 @@
 // The README against the code: its self-contained samples that state an outcome run and must give
 // that outcome, and what it and the reference text (JSDoc, published with TypeDoc) say about
 // Idempotency-Key matches the operations that declare the header (OPERATIONS): nothing in the README
-// and "not taken yet" in the JSDoc while none does, the generated text naming them once some do.
+// and "not taken yet" in the JSDoc while none does; once some do, the README section names them and
+// each JSDoc block links that section.
 //
 // A sample runs when it imports nothing but the SDK (no `./astrada.js`, which needs real credentials)
 // and has a `console.log(value); // <expected>` line whose expected text is what `util.inspect`
@@ -15,7 +16,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { LOCATIONS, NOT_YET, README_RULE_DECLARED, README_RULE_NONE, callsTakingKey, readmeSection, rewriteReadme, rewriteSource, takesKeyText } from '../tools/idempotency-docs.mjs';
+import { LOCATIONS, NOT_YET, README_RULE_DECLARED, README_RULE_NONE, README_HEADING, README_SECTION_URL, callsTakingKey, readmeSection, rewriteReadme, rewriteSource, SEE_README_TEXT } from '../tools/idempotency-docs.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -123,10 +124,10 @@ test('the JSDoc about Idempotency-Key matches the operations that declare it', (
     for (const doc of about) {
       const flat = doc.replace(/\s*\n\s*\*\s?/g, ' ');
       // TypeDoc publishes these comments: while no operation declares the header they say it is not
-      // taken yet; once some do, they name them (and never say "not yet").
+      // taken yet; once some do, they link the README section that names them (and never say "not yet").
       if (takesKey.length > 0) {
         assert.ok(!flat.includes(NOT_YET), `${file}: an operation declares the header now; drop "${NOT_YET}".\n${doc}`);
-        assert.ok(flat.includes(takesKeyText(takesKey)), `${file}: the block does not name the operations that declare the header.\n${doc}`);
+        assert.ok(flat.includes(SEE_README_TEXT), `${file}: the block does not link the README's Idempotency keys section.\n${doc}`);
       } else {
         assert.ok(flat.includes(NOT_YET), `${file}: every JSDoc block about Idempotency-Key must say "${NOT_YET}" while no operation declares it.\n${doc}`);
       }
@@ -262,4 +263,11 @@ test('no README prose paragraph or list item is over 80 words', () => {
   });
   flush();
   assert.deepEqual(long, []);
+});
+
+test('the JSDoc link to the README points at the Idempotency keys heading', () => {
+  // GitHub's anchor for a heading: lower case, punctuation dropped, spaces as hyphens.
+  const slug = README_HEADING.replace(/^#+\s*/, '').toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
+  assert.equal(new URL(README_SECTION_URL).hash, `#${slug}`);
+  assert.equal(new URL(README_SECTION_URL).pathname, '/FidelLimited/astrada-typescript');
 });

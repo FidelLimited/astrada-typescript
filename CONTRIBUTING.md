@@ -9,7 +9,7 @@ What helps us most:
   and what you expected. We fix it in the private repository and the fix arrives in the next release.
 - **An idea or a missing feature**: [open a feature request](https://github.com/FidelLimited/astrada-typescript/issues/new?template=feature_request.yml).
 - **A security problem**: follow [SECURITY.md](SECURITY.md). Do not open an issue.
-- **A question about the API or your account**: write to developer@astrada.co, or read the guides at
+- **A question about the API or your account**: write to support@astrada.co, or read the guides at
   [docs.astrada.co](https://docs.astrada.co).
 
 If you already have a fix, describe it in the issue (a short code sample is welcome). Never paste card

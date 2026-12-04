@@ -13,7 +13,7 @@ request method, it passes through your server and your PCI scope applies.
 [Authentication](https://docs.astrada.co/docs/authentication) ·
 [API reference](https://docs.astrada.co/reference)
 
-Questions: developer@astrada.co. Bugs and feature requests: [GitHub issues](https://github.com/FidelLimited/astrada-typescript/issues).
+Questions: support@astrada.co. Bugs and feature requests: [GitHub issues](https://github.com/FidelLimited/astrada-typescript/issues).
 Security problems: report them privately as [SECURITY.md](https://github.com/FidelLimited/astrada-typescript/blob/main/SECURITY.md) explains.
 
 [SDK reference (TypeDoc)](https://fidellimited.github.io/astrada-typescript/) · [Client methods](docs/client.md) · [Changelog](CHANGELOG.md)
@@ -781,7 +781,7 @@ try {
 | the login, after the same failures | like other calls, then it throws the usual typed error |
 | any request after a `401` | once, with a new token, in case the cached one was revoked |
 | a login the API refuses (`400`, `401`, `403`, `404`) | no: it throws `AuthenticationError` |
-| a `POST` or `PATCH` | no (apart from the resend after a `401`), because the first attempt may have taken effect |
+| a `POST` or `PATCH` | no (apart from the resend after a `401`), because the first attempt may have taken effect, except the creates listed under [Idempotency keys](#idempotency-keys), which are retried like a `GET`, under the same key |
 | the sandbox deletes | no (see [Clear test data in the sandbox](#clear-test-data-in-the-sandbox)) |
 
 **Waits.** A `Retry-After` header sets the wait instead of the backoff, up to 60 seconds; a longer wait throws
@@ -820,6 +820,52 @@ const astrada = new Astrada({
 // Per call: your own signal or timeout.
 const page = await astrada.subaccounts.list({}, { signal: AbortSignal.timeout(2_000) });
 console.log(page.items.length);
+```
+
+### Idempotency keys
+
+These operations take the Idempotency-Key header:
+
+- `astrada.enrollmentLinks.create`
+- `astrada.networkBulkFeeds.create`
+- `astrada.networkBulkEnrollments.create`
+- `astrada.networkBulkEnrollments.createConfirmation`
+- `astrada.enrollmentLinks.createTeamLink`
+- `astrada.subaccounts.create`
+- `astrada.webhooks.create`
+
+The SDK sends a new random key on each call to one of them and the same key on every retry of that call; pass the
+`idempotencyKey` option to send your own. For 24 hours, a request repeated with the same key gets the first
+request's status and body, with the `Idempotent-Replayed: true` header.
+
+A `409` with code `IDEMPOTENCY_KEY_IN_FLIGHT` (the first request is still running) is retried too, under the same
+key. The same key with a different body throws `IdempotencyKeyReusedError`.
+`responseOf(result)?.idempotentReplayed` says whether the answer was a replay.
+
+Do not wrap these creates in a retry loop of your own that sends a new key on each attempt: the SDK already
+retries them, and a new key makes the API run the create again. If you retry them yourself, pass the same
+`idempotencyKey` on every attempt.
+
+A `ConflictError` with code `IDEMPOTENCY_KEY_IN_FLIGHT` after the SDK's retries means the first attempt may still
+be running: the API holds the key for up to 60 seconds. Try again later with the same `idempotencyKey`:
+
+```ts
+import {
+  ConflictError, EventType, IDEMPOTENCY_KEY_IN_FLIGHT, newIdempotencyKey,
+} from '@astrada.co/ts-astrada-sdk';
+import { astrada } from './astrada.js';
+
+const idempotencyKey = newIdempotencyKey(); // keep it with your own record for a later try
+try {
+  await astrada.webhooks.create({
+    url: 'https://example.com/astrada/webhooks',
+    eventTypes: [EventType.TRANSACTION_CREATED],
+    subaccountId: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',
+  }, { idempotencyKey });
+} catch (error) {
+  if (!(error instanceof ConflictError) || error.code !== IDEMPOTENCY_KEY_IN_FLIGHT) throw error;
+  // Still running: call create again later with the same idempotencyKey.
+}
 ```
 
 ## Banking API
@@ -1138,6 +1184,7 @@ Models:
 - [CardholderUpdateParamsCorporate](docs/CardholderUpdateParamsCorporate.md)
 - [Conflict](docs/Conflict.md)
 - [ConsentPolicy](docs/ConsentPolicy.md)
+- [CreateConflictProblem](docs/CreateConflictProblem.md)
 - [CreateSubaccountConfigurations](docs/CreateSubaccountConfigurations.md)
 - [CreateSubaccountConfigurationsAMEX](docs/CreateSubaccountConfigurationsAMEX.md)
 - [CreateSubaccountConfigurationsAMEXBulkEnrollment](docs/CreateSubaccountConfigurationsAMEXBulkEnrollment.md)
@@ -1174,6 +1221,8 @@ Models:
 - [FailureReason](docs/FailureReason.md)
 - [FailureReasonAcsReferences](docs/FailureReasonAcsReferences.md)
 - [FineGrainedError](docs/FineGrainedError.md)
+- [IdempotencyProblem](docs/IdempotencyProblem.md)
+- [IdempotentCreateValidationProblem](docs/IdempotentCreateValidationProblem.md)
 - [Link](docs/Link.md)
 - [MastercardCountriesOrWildcard](docs/MastercardCountriesOrWildcard.md)
 - [NetworkBlockedCardRule](docs/NetworkBlockedCardRule.md)
@@ -1281,7 +1330,7 @@ split into parts by area, each under 100 KB), built with the HTML from the same 
 
 ## Support
 
-Questions and problems: [developer@astrada.co](mailto:developer@astrada.co), or open an issue on
+Questions and problems: [support@astrada.co](mailto:support@astrada.co), or open an issue on
 [GitHub](https://github.com/FidelLimited/astrada-typescript/issues).
 
 Contacting support about a failed call: quote the error's request id (`error.requestId`, also at the end of its

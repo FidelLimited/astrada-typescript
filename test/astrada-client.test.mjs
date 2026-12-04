@@ -359,6 +359,79 @@ test('idempotency: Idempotent-Replayed is exposed through responseOf', async () 
   assert.equal(sdk.responseOf(created).status, 201);
 });
 
+// The seven creates api-spec gives the Idempotency-Key header (a6ae43dc7a72), with the client call
+// that sends each. Each is tested through ClientCore as a copy that declares the header, so the test
+// holds before and after the generated SDK declares it; once OPERATIONS declares it, the real client
+// call is tested too.
+const KEYED_CREATES = [
+  ['CreateEnrollmentLink', 'enrollmentLinks', 'create'],
+  ['CreateTeamLink', 'enrollmentLinks', 'createTeamLink'],
+  ['CreateNetworkBulkFeed', 'networkBulkFeeds', 'create'],
+  ['CreateNetworkBulkEnrollment', 'networkBulkEnrollments', 'create'],
+  ['CreateNetworkBulkConfirmation', 'networkBulkEnrollments', 'createConfirmation'],
+  ['CreateSubaccount', 'subaccounts', 'create'],
+  ['CreateWebhook', 'webhooks', 'create'],
+];
+
+/** The path arguments and a body with every required field, for a call of `op`. */
+function argsFor(op) {
+  const pathArgs = op.pathParams.map(() => ID);
+  const required = op.requiredBody;
+  if (!op.body) return { pathArgs, body: undefined };
+  if (required && 'fields' in required) return { pathArgs, body: Object.fromEntries(required.fields.map((n) => [n, 'x'])) };
+  if (required && 'discriminator' in required) {
+    // One variant is enough here: these tests check the Idempotency-Key header and the retries, not
+    // the body, so they do not cover every value of the discriminator.
+    const [value, fields] = Object.entries(required.byValue)[0];
+    return { pathArgs, body: { [required.discriminator]: value, ...Object.fromEntries(fields.map((n) => [n, 'x'])) } };
+  }
+  return { pathArgs, body: {} };
+}
+
+test('idempotency: each of the seven creates sends an Idempotency-Key and keeps it on the retry after a 503', async () => {
+  const declared = Object.values(OPERATIONS).filter((op) => op.idempotent).map((op) => op.id);
+  for (const id of declared) {
+    assert.ok(KEYED_CREATES.some(([name]) => name === id), `${id} declares the Idempotency-Key header; add it to KEYED_CREATES`);
+  }
+  for (const [id, ns, method] of KEYED_CREATES) {
+    const op = OPERATIONS[id];
+    assert.ok(op, `${id} is not in OPERATIONS`);
+    const { pathArgs, body } = argsFor(op);
+    const { core: c, calls } = core((n) => (n === 1 ? json({ title: 'Unavailable' }, 503) : json({ id: ID }, 201)));
+    assert.equal((await c.call({ ...op, idempotent: true }, pathArgs, body)).id, ID, id);
+    assert.equal(calls.length, 2, id);
+    const key = calls[0].headers['Idempotency-Key'];
+    assert.match(key, /^[0-9a-f-]{36}$/, id);
+    assert.equal(calls[1].headers['Idempotency-Key'], key, id);
+
+    if (!op.idempotent) continue;
+    let n = 0;
+    const { astrada, api } = client(() => (n++ === 0 ? json({ title: 'Unavailable' }, 503) : json({ id: ID }, 201)));
+    const args = body === undefined ? pathArgs : [...pathArgs, body];
+    assert.equal((await astrada[ns][method](...args)).id, ID, `astrada.${ns}.${method}`);
+    const sent = api();
+    assert.equal(sent.length, 2, `astrada.${ns}.${method}`);
+    assert.match(sent[0].headers['Idempotency-Key'], /^[0-9a-f-]{36}$/, `astrada.${ns}.${method}`);
+    assert.equal(sent[1].headers['Idempotency-Key'], sent[0].headers['Idempotency-Key'], `astrada.${ns}.${method}`);
+  }
+});
+
+test('idempotency: 409 IDEMPOTENCY_KEY_IN_FLIGHT is retried under the same key, then is a ConflictError when the retries run out', async () => {
+  const { core: c, calls } = core(() => json({ title: 'Conflict', code: 'IDEMPOTENCY_KEY_IN_FLIGHT' }, 409));
+  const error = await c.call(IDEMPOTENT_CREATE, [], WEBHOOK, { idempotencyKey: 'order-7' }).catch((e) => e);
+  assert.ok(error instanceof sdk.ConflictError);
+  assert.equal(error.status, 409);
+  assert.equal(error.code, sdk.IDEMPOTENCY_KEY_IN_FLIGHT);
+  assert.equal(calls.length, 1 + sdk.DEFAULT_MAX_RETRIES);
+  assert.deepEqual(calls.map((call) => call.headers['Idempotency-Key']), Array(calls.length).fill('order-7'));
+
+  const generated = core(() => json({ title: 'Conflict', code: 'IDEMPOTENCY_KEY_IN_FLIGHT' }, 409));
+  assert.ok((await generated.core.call(IDEMPOTENT_CREATE, [], WEBHOOK).catch((e) => e)) instanceof sdk.ConflictError);
+  const keys = new Set(generated.calls.map((call) => call.headers['Idempotency-Key']));
+  assert.equal(generated.calls.length, 1 + sdk.DEFAULT_MAX_RETRIES);
+  assert.equal(keys.size, 1);
+});
+
 // Errors (C14 names), C13
 
 test('C14: errors carry the shared names and fields', async () => {
