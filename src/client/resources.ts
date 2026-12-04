@@ -258,6 +258,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         "kind"
       ]
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/enrollment-link-create-result"
     }
@@ -335,6 +336,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         ]
       }
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/network-bulk-feeds"
     }
@@ -387,6 +389,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         "consent"
       ]
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/network-bulk-enrollment-create-result"
     }
@@ -443,6 +446,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         "cardAdmin"
       ]
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/network-bulk-confirmation-create-result"
     }
@@ -484,6 +488,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
       "subaccountId"
     ],
     "query": {},
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/team-link"
     }
@@ -522,6 +527,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         "configurations"
       ]
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/subaccount"
     }
@@ -631,6 +637,7 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
         "subaccountId"
       ]
     },
+    "idempotent": true,
     "response": {
       "$ref": "#/components/schemas/webhook-create-result"
     }

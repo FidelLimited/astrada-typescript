@@ -900,7 +900,7 @@ export type EnrollmentLinkCreateResult = EnrollmentLink & {
 export interface EnrollmentLinkCreateValidationProblem {
     title: "Bad Request" | (string & {});
     detail: string;
-    code?: "LINK_NAME_NOT_ALLOWED" | (string & {});
+    code?: "LINK_NAME_NOT_ALLOWED" | "IDEMPOTENCY_KEY_INVALID" | (string & {});
     errors?: Array<ValidationProblemItem>;
 }
 
@@ -913,7 +913,28 @@ export interface EnrollmentLinkSubaccountNotFoundProblem {
 export interface EnrollmentLinkConflictProblem {
     title: "Conflict" | (string & {});
     detail: string;
-    code: "ENROLLMENT_LINKS_NOT_ENABLED" | "CARD_ENROLLMENT_OFF" | (string & {});
+    code: "ENROLLMENT_LINKS_NOT_ENABLED" | "CARD_ENROLLMENT_OFF" | "IDEMPOTENCY_KEY_IN_FLIGHT" | (string & {});
+}
+
+/**
+ * An `Idempotency-Key` error. `code` says which:
+ *
+ * - `IDEMPOTENCY_KEY_IN_FLIGHT` (`409`): a request with this key is still running. Send the
+ *   same request again after a second or two; once the first one finishes, you get its
+ *   response.
+ * - `IDEMPOTENCY_KEY_INVALID` (`400`): the header is empty, longer than 255 characters, or
+ *   holds a space or a character outside printable ASCII. Nothing was run.
+ * - `IDEMPOTENCY_KEY_REUSED` (`422`): this key was already used, within the last 24 hours,
+ *   for a request with a different body. Nothing was created. Use a new key for a new create.
+ */
+export interface IdempotencyProblem {
+    title: string;
+    detail: string;
+    /**
+     * The HTTP status code of the response, repeated in the body.
+     */
+    status?: number;
+    code: "IDEMPOTENCY_KEY_INVALID" | "IDEMPOTENCY_KEY_IN_FLIGHT" | "IDEMPOTENCY_KEY_REUSED" | (string & {});
 }
 
 export interface EnrollmentLinkRateLimitedProblem {
@@ -1219,6 +1240,40 @@ export type NetworkBulkFeedCreateVisa = NetworkBulkFeedCreateCommon & ({
  * A few shared fields apply to one network only; see the table on the shared fields.
  */
 export type NetworkBulkFeedCreateParams = (NetworkBulkFeedCreateAmex & { network: "AMEX" }) | (NetworkBulkFeedCreateMastercard & { network: "MASTERCARD" }) | (NetworkBulkFeedCreateVisa & { network: "VISA" });
+
+/**
+ * A `400 Bad Request` body from a create that takes an `Idempotency-Key`. `errors`, when
+ * present, lists each problem found in the request. `code` `IDEMPOTENCY_KEY_INVALID` means the
+ * `Idempotency-Key` header is not a valid key, and nothing was run.
+ */
+export interface IdempotentCreateValidationProblem {
+    /**
+     * The HTTP status code of the response, repeated in the body.
+     */
+    status?: number;
+    detail: string;
+    /**
+     * A short summary of the status, `Bad Request` on this response.
+     */
+    title: string;
+    code?: "IDEMPOTENCY_KEY_INVALID" | (string & {});
+    errors?: Array<ValidationProblemItem>;
+}
+
+/**
+ * A `409` from a create that takes an `Idempotency-Key`. Without `code`, the object already
+ * exists, and `currentValue` (when present) is its id. With `code` `IDEMPOTENCY_KEY_IN_FLIGHT`, a
+ * request with the same `Idempotency-Key` is still running; send it again after a second or two.
+ */
+export interface CreateConflictProblem {
+    title?: "Conflict" | (string & {});
+    detail: string;
+    /**
+     * The id of the object that already exists.
+     */
+    currentValue?: string;
+    code?: "IDEMPOTENCY_KEY_IN_FLIGHT" | (string & {});
+}
 
 export interface NetworkBulkFeedUpdateParams {
     /**

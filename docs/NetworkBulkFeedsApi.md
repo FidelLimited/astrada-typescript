@@ -38,6 +38,7 @@ const result = await api.createNetworkBulkFeed({
   "network": "AMEX",
   "subaccountId": "24c4f90d-ab3b-4f6e-8a1d-d251a4fcf34c"
 }),
+  // idempotencyKey: '9b2f6c1e-3d7a-4f0b-8e51-2a6d4c9f7e10',
 });
 console.log(result);
 ```
@@ -46,6 +47,27 @@ console.log(result);
 
 
 - **networkBulkFeedCreateParams** ([NetworkBulkFeedCreateParams](NetworkBulkFeedCreateParams.md), required)
+- **idempotencyKey** (`string`, optional): Optional. A unique value you choose for this create, so that sending the request again
+cannot create a second object. Use a new random UUID for each new create, and send the
+same key with the same body when you retry it.
+
+For 24 hours after the first request, a request with the same key, method and path from
+the same account is not run again: it gets the first request's status and body, with the
+`Idempotent-Replayed: true` header. That includes a `4xx` answer, such as a `400` for a
+bad field: fix the body and send it with a new key. A first request that ended in a `429`
+or a `5xx` is not stored, so a retry runs the create again.
+
+The same key with a different body answers `422` with code `IDEMPOTENCY_KEY_REUSED`. A
+retry that arrives while the first request is still running answers `409` with code
+`IDEMPOTENCY_KEY_IN_FLIGHT`; send it again after a second or two. After an attempt that got
+no answer (for example one that timed out), this `409` can last up to 60 seconds, until
+that attempt's lock on the key runs out.
+
+At most 255 printable ASCII characters, without spaces; any other value answers `400`
+with code `IDEMPOTENCY_KEY_INVALID`. The backend SDKs send one on
+every create that lists this header and retry those creates with the same key. If Astrada
+cannot check the key, the request answers `503` without running; retry it with the same key.
+
 
 ### Returns
 
@@ -81,11 +103,13 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **201** | Resource created |
-| **400** | The server cannot or will not process the request due to something that is perceived to be a client error |
+| **400** | The request failed validation, or the `Idempotency-Key` header is not a valid key (code `IDEMPOTENCY_KEY_INVALID`).  |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which. |
-| **409** | The network bulk feed already exists. |
+| **409** | The network bulk feed already exists, or a request with the same `Idempotency-Key` is still running (code `IDEMPOTENCY_KEY_IN_FLIGHT`; send it again after a second or two).  |
+| **422** | The `Idempotency-Key` was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
+| **503** | Service unavailable. The operation is temporarily disabled or a dependency failed; retry later. |
 
 Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#errors).
 

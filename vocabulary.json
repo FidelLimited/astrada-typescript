@@ -294,12 +294,17 @@
     },
     "EnrollmentLinkConflictCode": {
       "ENROLLMENT_LINKS_NOT_ENABLED": "ENROLLMENT_LINKS_NOT_ENABLED",
-      "CARD_ENROLLMENT_OFF": "CARD_ENROLLMENT_OFF"
+      "CARD_ENROLLMENT_OFF": "CARD_ENROLLMENT_OFF",
+      "IDEMPOTENCY_KEY_IN_FLIGHT": "IDEMPOTENCY_KEY_IN_FLIGHT"
     },
     "EnrollmentLinkCreatedVia": {
       "API": "api",
       "SDK": "sdk",
       "STAFF": "staff"
+    },
+    "EnrollmentLinkCreateValidationProblemCode": {
+      "LINK_NAME_NOT_ALLOWED": "LINK_NAME_NOT_ALLOWED",
+      "IDEMPOTENCY_KEY_INVALID": "IDEMPOTENCY_KEY_INVALID"
     },
     "EnrollmentLinkKind": {
       "CARDHOLDER": "cardholder",
@@ -372,6 +377,11 @@
       "CREDIT": "CREDIT",
       "DEBIT": "DEBIT",
       "PREPAID": "PREPAID"
+    },
+    "IdempotencyProblemCode": {
+      "IDEMPOTENCY_KEY_INVALID": "IDEMPOTENCY_KEY_INVALID",
+      "IDEMPOTENCY_KEY_IN_FLIGHT": "IDEMPOTENCY_KEY_IN_FLIGHT",
+      "IDEMPOTENCY_KEY_REUSED": "IDEMPOTENCY_KEY_REUSED"
     },
     "InstitutionRefreshInterval": {
       "NORMAL": "NORMAL",

@@ -166,7 +166,7 @@ brand(UnprocessableEntityError, 'UnprocessableEntityError');
 /**
  * 422 with code `IDEMPOTENCY_KEY_REUSED`: the Idempotency-Key was already used with a different
  * body. Never retried; send the new request with a new key.
- * No operation takes the Idempotency-Key header yet, so the API does not send this today.
+ * See [Idempotency keys](https://github.com/FidelLimited/astrada-typescript#idempotency-keys).
  */
 export class IdempotencyKeyReusedError extends UnprocessableEntityError {
     override name = 'IdempotencyKeyReusedError';

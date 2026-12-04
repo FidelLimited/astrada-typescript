@@ -8,7 +8,7 @@ vulnerability reporting: open the [Security tab](https://github.com/FidelLimited
 
 Never report a vulnerability in a public issue, a discussion or a pull request.
 
-If the **Report a vulnerability** button is missing, write to developer@astrada.co with the subject
+If the **Report a vulnerability** button is missing, write to security@astrada.co with the subject
 "Security report" and only a one-line summary (no details, card numbers or secrets). We answer with a
 private way to send the rest.
 
@@ -27,4 +27,4 @@ sandbox ones. If the report needs one to make sense, describe it (for example "a
 We answer in the private report and keep you updated there until the problem is fixed. Fixes go into a
 new release of the SDK.
 
-For anything else, write to developer@astrada.co.
+For anything else, write to support@astrada.co.

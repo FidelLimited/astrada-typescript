@@ -557,6 +557,7 @@ export type Country = (typeof Country)[keyof typeof Country] | (string & {});
 export const EnrollmentLinkConflictCode = {
     ENROLLMENT_LINKS_NOT_ENABLED: 'ENROLLMENT_LINKS_NOT_ENABLED',
     CARD_ENROLLMENT_OFF: 'CARD_ENROLLMENT_OFF',
+    IDEMPOTENCY_KEY_IN_FLIGHT: 'IDEMPOTENCY_KEY_IN_FLIGHT',
 } as const;
 /** A value of `EnrollmentLinkConflictCode`, or a value newer than this SDK. */
 export type EnrollmentLinkConflictCode = (typeof EnrollmentLinkConflictCode)[keyof typeof EnrollmentLinkConflictCode] | (string & {});
@@ -576,6 +577,16 @@ export const EnrollmentLinkCreatedVia = {
 } as const;
 /** A value of `EnrollmentLinkCreatedVia`, or a value newer than this SDK. */
 export type EnrollmentLinkCreatedVia = (typeof EnrollmentLinkCreatedVia)[keyof typeof EnrollmentLinkCreatedVia] | (string & {});
+
+/**
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const EnrollmentLinkCreateValidationProblemCode = {
+    LINK_NAME_NOT_ALLOWED: 'LINK_NAME_NOT_ALLOWED',
+    IDEMPOTENCY_KEY_INVALID: 'IDEMPOTENCY_KEY_INVALID',
+} as const;
+/** A value of `EnrollmentLinkCreateValidationProblemCode`, or a value newer than this SDK. */
+export type EnrollmentLinkCreateValidationProblemCode = (typeof EnrollmentLinkCreateValidationProblemCode)[keyof typeof EnrollmentLinkCreateValidationProblemCode] | (string & {});
 
 /**
  * `cardholder` for a personal link, `team` for a team link.
@@ -751,6 +762,17 @@ export const FundingType = {
 } as const;
 /** A value of `FundingType`, or a value newer than this SDK. */
 export type FundingType = (typeof FundingType)[keyof typeof FundingType] | (string & {});
+
+/**
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const IdempotencyProblemCode = {
+    IDEMPOTENCY_KEY_INVALID: 'IDEMPOTENCY_KEY_INVALID',
+    IDEMPOTENCY_KEY_IN_FLIGHT: 'IDEMPOTENCY_KEY_IN_FLIGHT',
+    IDEMPOTENCY_KEY_REUSED: 'IDEMPOTENCY_KEY_REUSED',
+} as const;
+/** A value of `IdempotencyProblemCode`, or a value newer than this SDK. */
+export type IdempotencyProblemCode = (typeof IdempotencyProblemCode)[keyof typeof IdempotencyProblemCode] | (string & {});
 
 /**
  * Banking API.
