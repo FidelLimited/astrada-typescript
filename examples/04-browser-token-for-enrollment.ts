@@ -44,7 +44,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { pathToFileURL } from 'node:url';
 import { Astrada, UnexpectedScopesError } from '@astrada.co/ts-astrada-sdk';
 
-// cookbook:start token-route
+// cookbook:start inputs
 /**
  * The scopes the browser calls need: card enrollment and bank sign-in. Drop the two banking scopes
  * if you do not offer bank sign-in, and ask Astrada to remove any scope your SDK client holds
@@ -76,6 +76,8 @@ export interface SdkClient {
   allowedScopes: readonly string[] | undefined;
 }
 
+// cookbook:end inputs
+// cookbook:start token-route
 /** The token route, `GET /your-backend/astrada-sdk-token?subaccountId=...`. */
 export function sdkTokenRoute(astrada: Astrada, sdkClient: SdkClient, sessions: Sessions) {
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {

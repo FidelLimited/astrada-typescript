@@ -32,13 +32,15 @@ import { pathToFileURL } from 'node:url';
 import { Astrada } from '@astrada.co/ts-astrada-sdk';
 import type { Subaccount } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start subaccount-for-customer
+// cookbook:start directory
 /** Your table of customer reference to subaccount id. */
 export interface CustomerDirectory {
   subaccountFor(customerReference: string): Promise<string | undefined>;
   saveSubaccount(customerReference: string, subaccountId: string): Promise<void>;
 }
 
+// cookbook:end directory
+// cookbook:start subaccount-for-customer
 /** Returns the customer's subaccount id, making the subaccount the first time. */
 export async function subaccountForCustomer(
   astrada: Astrada,

@@ -29,7 +29,7 @@ import {
 } from '@astrada.co/ts-astrada-sdk';
 import type { TransactionWebhookData } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start stores
+// cookbook:start job-types
 /** One verified event, as it waits on your queue. */
 export interface WebhookJob {
   subaccountId: string;
@@ -44,6 +44,8 @@ export interface KeptDelivery {
   reason: string;
 }
 
+// cookbook:end job-types
+// cookbook:start stores
 /** What the receiver needs from your app. Replace each with your database, cache or queue. */
 export interface ReceiverStores {
   /** The secret of the webhook you registered for this subaccount (recipe 2 saves it). */
@@ -174,10 +176,12 @@ export function webhookEndpoint(astrada: Astrada, stores: ReceiverStores) {
   };
 }
 
-// cookbook:start worker
+// cookbook:start transaction-table
 /** The newest copy of each transaction your app has seen, by transaction id. */
 export type TransactionTable = Map<string, { status: string; amount: number; currency: string; updatedAt: string }>;
 
+// cookbook:end transaction-table
+// cookbook:start worker
 /**
  * The worker: does the work for one event, after the delivery was answered. Events can arrive in
  * any order, and an event can be queued again after a crash, so each write here is safe to repeat.

@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { Astrada } from '@astrada.co/ts-astrada-sdk';
 import type { CardSubscription } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start cards-with-state
+// cookbook:start ranking
 /** One card, as your page shows it. */
 export interface CardRow {
   cardId: string;
@@ -43,6 +43,8 @@ function better(candidate: CardSubscription, current: CardSubscription): boolean
   return Date.parse(candidate.createdAt) > Date.parse(current.createdAt);
 }
 
+// cookbook:end ranking
+// cookbook:start cards-with-state
 /** Every card of the subaccount with the state of its current subscription. */
 export async function cardsWithState(astrada: Astrada, subaccountId: string): Promise<CardRow[]> {
   const byCard = new Map<string, CardSubscription>();
