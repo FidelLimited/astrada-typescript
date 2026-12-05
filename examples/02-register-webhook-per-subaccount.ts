@@ -26,7 +26,7 @@ import { pathToFileURL } from 'node:url';
 import { Astrada } from '@astrada.co/ts-astrada-sdk';
 import type { Webhook, WebhookEventTypes } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start ensure-webhook
+// cookbook:start registrations
 /** The events this app wants. Add the ones you handle; the worker in recipe 1 logs the rest. */
 export const EVENT_TYPES: WebhookEventTypes = [
   'cardsubscription.created',
@@ -58,6 +58,8 @@ export interface EnsureWebhookResult {
   deleted: string[];
 }
 
+// cookbook:end registrations
+// cookbook:start ensure-webhook
 /** Makes sure the subaccount has exactly one webhook at your URL, and that you hold its secret. */
 export async function ensureWebhook(
   astrada: Astrada,

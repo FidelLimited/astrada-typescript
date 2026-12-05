@@ -41,7 +41,7 @@ import { pathToFileURL } from 'node:url';
 import { Astrada, fromMinorUnits, toMinorUnits } from '@astrada.co/ts-astrada-sdk';
 import type { Transaction } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start spend-report
+// cookbook:start report-types
 /** The spend of one group in one currency. */
 export interface SpendTotals {
   /** Settled spend in minor units (cents for USD): exact. */
@@ -74,6 +74,8 @@ export interface SpendOptions {
 
 export const NO_CARD = 'no-card';
 
+// cookbook:end report-types
+// cookbook:start totals
 /** A missing amount counts as zero, so one incomplete transaction cannot stop the report. */
 function orZero(amount: number | null | undefined): number {
   return amount ?? 0;
@@ -89,6 +91,8 @@ function add(group: Record<string, SpendTotals>, transaction: Transaction): void
   totals.transactions += 1;
 }
 
+// cookbook:end totals
+// cookbook:start spend-report
 /** Spend of each subaccount, and of each card in them, over the date range. */
 export async function spendReport(astrada: Astrada, subaccountIds: string[], options: SpendOptions): Promise<SpendReport> {
   const lookbackDays = options.lookbackDays === undefined ? 31 : options.lookbackDays;

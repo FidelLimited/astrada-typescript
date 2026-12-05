@@ -60,7 +60,7 @@ export async function submitBulkFeed(
 }
 // cookbook:end submit
 
-// cookbook:start results
+// cookbook:start feed-results
 /** What a feed has done so far. */
 export interface FeedResults {
   feedId: string;
@@ -72,6 +72,8 @@ export interface FeedResults {
   subscriptionsByState: Record<string, number>;
 }
 
+// cookbook:end feed-results
+// cookbook:start results
 /** Reads the feed as it is now, and counts its card subscriptions by state. */
 export async function readFeedResults(astrada: Astrada, feedId: string): Promise<FeedResults> {
   const feed = await astrada.networkBulkFeeds.get(feedId);

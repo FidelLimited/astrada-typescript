@@ -24,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 import { Astrada, TransactionDateTime } from '@astrada.co/ts-astrada-sdk';
 import type { Transaction, TransactionMessage } from '@astrada.co/ts-astrada-sdk/types';
 
-// cookbook:start transactions-with-messages
+// cookbook:start message-ids
 /** One transaction and its messages. */
 export interface TransactionWithMessages {
   transaction: Transaction;
@@ -39,6 +39,8 @@ export function messageIdOf(link: { href: string } | string): string {
   return id;
 }
 
+// cookbook:end message-ids
+// cookbook:start transactions-with-messages
 /**
  * Yields each transaction of the subaccount with its messages. Pages are fetched as you read:
  * stop the loop and no more pages are read. `maxTransactions` caps the total.
