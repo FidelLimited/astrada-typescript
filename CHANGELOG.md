@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.1 (2026-12-05)
+
+- Maintenance release.
+
 ## 3.2.0 (2026-12-04)
 
 - feat: retry 7 creates under one Idempotency-Key; new 400/409 body types

@@ -15,3 +15,5 @@ test/
 .openapi-generator-ignore
 api-docs/
 .snippets-check/
+.examples-run/
+examples/
