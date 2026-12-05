@@ -4,3 +4,6 @@ typings
 dist
 api-docs
 .snippets-check
+
+# examples/ compiled for test/examples.test.mjs
+.examples-run
