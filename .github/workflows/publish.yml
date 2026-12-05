@@ -84,7 +84,9 @@ jobs:
       - name: Pack
         id: pack
         run: |
-          tarball="$(npm pack --silent)"
+          # dist was built by npm ci; --ignore-scripts packs it as is, and --json keeps the
+          # filename clear of any script output.
+          tarball="$(npm pack --ignore-scripts --json | jq -r '.[0].filename')"
           echo "tarball=${tarball}" >> "$GITHUB_OUTPUT"
           echo "name=$(node -p 'require("./package.json").name')" >> "$GITHUB_OUTPUT"
 
@@ -125,6 +127,12 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: package
+
+      - name: Check npm supports trusted publishing
+        run: |
+          v="$(npm --version)"
+          node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$v" \
+            || { echo "npm ${v} is too old: trusted publishing needs npm 11.5.1 or later" >&2; exit 1; }
 
       - name: Publish
         run: |
