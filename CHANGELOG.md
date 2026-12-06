@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 (2026-12-06)
+
+- fix: read data without regular expressions
+
 ## 3.3.0 (2026-12-06)
 
 - feat: update SDK from api-spec 6edfb7759bde

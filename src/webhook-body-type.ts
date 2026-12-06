@@ -11,15 +11,24 @@
  * (LINKLESS_FIELDS). Limit: the created and updated events of one resource have the same body, so the header
  * still picks between those two.
  */
+import { matchPathTemplate } from './path-template.js';
 
-/** Event types whose bodies have a `_links.self`, by the path the link starts with. */
-const BY_SELF_LINK: ReadonlyArray<[RegExp, readonly string[]]> = [
-    [/^\/transactions\/[^/]+$/, ['transaction.created', 'transaction.updated']],
-    [/^\/transaction-messages\/[^/]+$/, ['transactionmessage.created']],
-    [/^\/card-subscriptions\/[^/]+$/, ['cardsubscription.created', 'cardsubscription.updated']],
-    [/^\/cards\/[^/]+\/cardholder$/, ['cardholder.updated']],
-    [/^\/network-bulk-feeds\/[^/]+$/, ['networkbulkfeed.statechanged']],
+/**
+ * Event types whose bodies have a `_links.self`, by the resource path template the link's path must
+ * be, compared segment by segment (src/path-template.ts).
+ */
+const BY_SELF_LINK: ReadonlyArray<[string, readonly string[]]> = [
+    ['/transactions/{transactionId}', ['transaction.created', 'transaction.updated']],
+    ['/transaction-messages/{transactionMessageId}', ['transactionmessage.created']],
+    ['/card-subscriptions/{subscriptionId}', ['cardsubscription.created', 'cardsubscription.updated']],
+    ['/cards/{cardId}/cardholder', ['cardholder.updated']],
+    ['/network-bulk-feeds/{networkBulkFeedId}', ['networkbulkfeed.statechanged']],
 ];
+
+/** The BY_SELF_LINK entry whose template the self link's path fits. */
+function bySelfLink(path: string): [string, readonly string[]] | undefined {
+    return BY_SELF_LINK.find(([template]) => matchPathTemplate(template, path) !== undefined);
+}
 
 /**
  * Event types whose bodies usually have a `_links.self` but can come without one, by the fields that
@@ -113,7 +122,7 @@ export function eventTypesOfBody(body: unknown): readonly string[] | undefined {
     const record = body as Record<string, unknown>;
     const path = selfPath(record);
     if (path !== undefined) {
-        const found = BY_SELF_LINK.find(([pattern]) => pattern.test(path));
+        const found = bySelfLink(path);
         if (found) return found[1];
     } else {
         const linkless = Object.keys(LINKLESS_FIELDS).find((type) => LINKLESS_FIELDS[type]!(record));
@@ -141,7 +150,7 @@ export function eventTypeMismatch(body: unknown, type: string): string | undefin
     if (!RECOGNISED_EVENT_TYPES.has(type)) return undefined;
     const record = body !== null && typeof body === 'object' && !Array.isArray(body) ? body as Record<string, unknown> : {};
     const path = selfPath(record);
-    const linked = path === undefined ? undefined : BY_SELF_LINK.find(([pattern]) => pattern.test(path));
+    const linked = path === undefined ? undefined : bySelfLink(path);
     const ownLink = BY_SELF_LINK.find(([, types]) => types.includes(type));
     if (ownLink) {
         if (linked === ownLink) {

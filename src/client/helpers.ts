@@ -66,6 +66,7 @@ export function networkOf(value: string): Network;
 export function networkOf(value: string | null | undefined): Network | null | undefined;
 export function networkOf(value: string | null | undefined): Network | null | undefined {
     if (value === null || value === undefined) return value;
-    const lower = String(value).toLowerCase().replace(/[\s_-]+/g, '');
+    // Spaces (any character trim() removes), underscores and hyphens are dropped.
+    const lower = Array.from(String(value).toLowerCase()).filter((c) => c !== '_' && c !== '-' && c.trim() !== '').join('');
     return lower === 'americanexpress' ? 'amex' : lower;
 }

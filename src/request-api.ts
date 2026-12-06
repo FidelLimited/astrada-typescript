@@ -9,6 +9,7 @@ import { BaseAPI, type HTTPHeaders, type HTTPMethod, type HTTPQuery, type InitOv
 import { ResponseError } from './errors.js';
 import { assertSandbox, SANDBOX_DELETE_TIMEOUT_MS } from './sandbox-guard.js';
 import { SANDBOX_ROUTES } from './sandbox-routes.js';
+import { matchPathTemplate } from './path-template.js';
 
 export interface SendOptions {
     /** Query parameters. A list (array or Set) is sent as one pair per item; null and undefined are left out. */
@@ -66,7 +67,7 @@ export class RequestApi extends BaseAPI {
     async send<T = unknown>(method: HTTPMethod, path: string, options: SendOptions = {}, initOverrides?: RequestInit | InitOverrideFunction): Promise<T | undefined> {
         const { sent, decoded } = normaliseRequestPath(path);
         const upper = String(method).toUpperCase() as HTTPMethod;
-        const route = SANDBOX_ROUTES.find((r) => r.method === upper && r.pattern.test(decoded));
+        const route = SANDBOX_ROUTES.find((r) => r.method === upper && matchPathTemplate(r.path.toLowerCase(), decoded) !== undefined);
         const sandboxDelete = route !== undefined && upper === 'DELETE';
         if (decoded === '/simulate' || decoded.startsWith('/simulate/') || route !== undefined) {
             assertSandbox(this.configuration);

@@ -43,7 +43,9 @@ export interface WebhookRegistrations {
 
 /** The URL of a subaccount's webhook: recipe 1 reads the subaccount id back from the path. */
 export function webhookUrlFor(receiverBaseUrl: string, subaccountId: string): string {
-  return `${receiverBaseUrl.replace(/\/+$/, '')}/astrada/webhooks/${encodeURIComponent(subaccountId)}`;
+  let end = receiverBaseUrl.length;
+  while (receiverBaseUrl[end - 1] === '/') end--; // drop trailing slashes
+  return `${receiverBaseUrl.slice(0, end)}/astrada/webhooks/${encodeURIComponent(subaccountId)}`;
 }
 
 function sameEventTypes(a: readonly string[], b: readonly string[]): boolean {

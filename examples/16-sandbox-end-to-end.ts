@@ -181,8 +181,25 @@ export function receiveDelivery(
   return 204;
 }
 
-/** The path the webhook is registered at: the subaccount id picks the secret (recipe 2). */
-const DELIVERY_PATH = /^\/astrada\/webhooks\/([0-9A-Za-z-]+)$/;
+/**
+ * The path the webhook is registered at: the subaccount id picks the secret (recipe 2).
+ * Reads `/astrada/webhooks/{subaccountId}` and returns the subaccount id (letters, digits and
+ * hyphens), or undefined for any other request target: a query string, or a path the URL parser
+ * would rewrite (dot segments, backslashes, a full URL), is refused too.
+ */
+export function deliverySubaccountId(requestUrl: string): string | undefined {
+  let pathname: string;
+  try {
+    pathname = new URL(requestUrl, 'http://receiver.invalid').pathname;
+  } catch {
+    return undefined;
+  }
+  if (pathname !== requestUrl) return undefined;
+  const [empty, astrada, webhooks, id, ...rest] = pathname.split('/');
+  if (empty !== '' || astrada !== 'astrada' || webhooks !== 'webhooks' || !id || rest.length > 0) return undefined;
+  const allowed = (c: string) => (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c === '-';
+  return Array.from(id).every(allowed) ? id : undefined;
+}
 
 /**
  * The largest body read. Anyone can call this URL, and the body is held in memory until its
@@ -235,14 +252,16 @@ export function pause(ms: number, signal?: AbortSignal): Promise<void> {
 
 /** The webhook's URL under your public base address. */
 export function webhookUrlFor(receiverBaseUrl: string, subaccountId: string): string {
-  return `${receiverBaseUrl.replace(/\/+$/, '')}/astrada/webhooks/${encodeURIComponent(subaccountId)}`;
+  let end = receiverBaseUrl.length;
+  while (receiverBaseUrl[end - 1] === '/') end--; // drop trailing slashes
+  return `${receiverBaseUrl.slice(0, end)}/astrada/webhooks/${encodeURIComponent(subaccountId)}`;
 }
 
 /** The HTTP handler: every delivery gets an answer straight away. */
 export function webhookEndpoint(astrada: Astrada, secretFor: (subaccountId: string) => string | undefined, log: DeliveryLog) {
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    const match = req.method === 'POST' ? DELIVERY_PATH.exec(req.url ?? '') : null;
-    if (!match) {
+    const subaccountId = req.method === 'POST' ? deliverySubaccountId(req.url ?? '') : undefined;
+    if (subaccountId === undefined) {
       res.writeHead(404).end();
       return;
     }
@@ -252,7 +271,7 @@ export function webhookEndpoint(astrada: Astrada, secretFor: (subaccountId: stri
         res.writeHead(413).end(); // the rest of the body is read and dropped, never held
         return;
       }
-      res.writeHead(receiveDelivery(astrada, secretFor, log, match[1]!, body, req.headers)).end();
+      res.writeHead(receiveDelivery(astrada, secretFor, log, subaccountId, body, req.headers)).end();
     } catch (error) {
       console.error('webhook delivery not taken', error);
       res.writeHead(500).end(); // Astrada sends it again
