@@ -5,6 +5,7 @@
  * the login with a fake token. Override any operation by its SDK method name.
  */
 import { operations, type MockOperation } from './examples.js';
+import { matchPathTemplate } from '../path-template.js';
 
 export type { MockOperation } from './examples.js';
 // Signing a webhook body for a test of your own handler (src/webhooks.ts).
@@ -49,22 +50,20 @@ export interface MockFetch {
     readonly calls: MockRequest[];
 }
 
-const TOKEN = /\/auth\/realms\/[^/]+\/protocol\/openid-connect\/token$/;
-
-interface Route {
-    operation: MockOperation;
-    pattern: RegExp;
-    names: string[];
+/** The login path, `.../auth/realms/{realm}/protocol/openid-connect/token`, after any prefix. */
+function isTokenPath(pathname: string): boolean {
+    const segments = pathname.split('/');
+    const tail = segments.slice(-6);
+    return segments.length >= 7 && tail[0] === 'auth' && tail[1] === 'realms' && tail[2] !== ''
+        && tail[3] === 'protocol' && tail[4] === 'openid-connect' && tail[5] === 'token';
 }
 
-const routes: Route[] = operations.map((operation) => {
-    const names: string[] = [];
-    const source = operation.path.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{([^}]+)\}/g, (_, name: string) => {
-        names.push(name);
-        return '([^/]+)';
-    });
-    return { operation, pattern: new RegExp(`^${source}$`), names };
-});
+/** The path without its trailing slashes. */
+function trimTrailingSlashes(path: string): string {
+    let end = path.length;
+    while (end > 0 && path[end - 1] === '/') end--;
+    return path.slice(0, end);
+}
 
 function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
     if (body === undefined || status === 204) {
@@ -80,7 +79,7 @@ function json(status: number, body: unknown, headers: Record<string, string> = {
 export function createMockFetch(options: MockFetchOptions = {}): MockFetch {
     const calls: MockRequest[] = [];
     const overrides = options.overrides ?? {};
-    const prefix = options.basePath ? new URL(options.basePath).pathname.replace(/\/+$/, '') : '';
+    const prefix = options.basePath ? trimTrailingSlashes(new URL(options.basePath).pathname) : '';
     for (const name of Object.keys(overrides)) {
         if (!operations.some((o) => o.operationId === name)) {
             throw new RangeError(`createMockFetch: no operation named ${name}`);
@@ -105,25 +104,25 @@ export function createMockFetch(options: MockFetchOptions = {}): MockFetch {
             }
         }
 
-        if (method === 'POST' && TOKEN.test(pathname)) {
+        if (method === 'POST' && isTokenPath(pathname)) {
             calls.push({ operationId: 'login', method, url, params: {}, headers, body });
             return json(200, { access_token: 'mock-access-token', token_type: 'Bearer', expires_in: 300 });
         }
 
-        for (const route of routes) {
-            if (route.operation.method !== method) continue;
-            const match = route.pattern.exec(pathname);
+        for (const operation of operations) {
+            if (operation.method !== method) continue;
+            const match = matchPathTemplate(operation.path, pathname);
             if (!match) continue;
             const params: Record<string, string> = {};
-            route.names.forEach((name, i) => (params[name] = decodeURIComponent(match[i + 1])));
-            const request: MockRequest = { operationId: route.operation.operationId, method, url, params, headers, body };
+            for (const [name, value] of Object.entries(match)) params[name] = decodeURIComponent(value);
+            const request: MockRequest = { operationId: operation.operationId, method, url, params, headers, body };
             calls.push(request);
-            const override = overrides[route.operation.operationId];
+            const override = overrides[operation.operationId];
             if (override !== undefined) {
                 const answer = typeof override === 'function' ? await override(request) : override;
-                return json(answer.status ?? route.operation.status, answer.body, answer.headers);
+                return json(answer.status ?? operation.status, answer.body, answer.headers);
             }
-            return json(route.operation.status, route.operation.body);
+            return json(operation.status, operation.body);
         }
 
         calls.push({ operationId: 'unknown', method, url, params: {}, headers, body });

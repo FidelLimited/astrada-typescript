@@ -64,8 +64,25 @@ export interface ReceiverStores {
 }
 // cookbook:end stores
 
-/** The path each webhook is registered at: one per subaccount, so the path picks the secret. */
-const DELIVERY_PATH = /^\/astrada\/webhooks\/([0-9A-Za-z-]+)$/;
+/**
+ * The path each webhook is registered at: one per subaccount, so the path picks the secret.
+ * Reads `/astrada/webhooks/{subaccountId}` and returns the subaccount id (letters, digits and
+ * hyphens), or undefined for any other request target: a query string, or a path the URL parser
+ * would rewrite (dot segments, backslashes, a full URL), is refused too.
+ */
+export function deliverySubaccountId(requestUrl: string): string | undefined {
+  let pathname: string;
+  try {
+    pathname = new URL(requestUrl, 'http://receiver.invalid').pathname;
+  } catch {
+    return undefined;
+  }
+  if (pathname !== requestUrl) return undefined;
+  const [empty, astrada, webhooks, id, ...rest] = pathname.split('/');
+  if (empty !== '' || astrada !== 'astrada' || webhooks !== 'webhooks' || !id || rest.length > 0) return undefined;
+  const allowed = (c: string) => (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c === '-';
+  return Array.from(id).every(allowed) ? id : undefined;
+}
 
 /**
  * The largest body read. Anyone can call this URL, and the body is held in memory until its
@@ -156,8 +173,8 @@ export async function receiveDelivery(
 /** The request handler for your HTTP server. Every delivery gets an answer. */
 export function webhookEndpoint(astrada: Astrada, stores: ReceiverStores) {
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    const match = req.method === 'POST' ? DELIVERY_PATH.exec(req.url ?? '') : null;
-    if (!match) {
+    const subaccountId = req.method === 'POST' ? deliverySubaccountId(req.url ?? '') : undefined;
+    if (subaccountId === undefined) {
       res.writeHead(404).end();
       return;
     }
@@ -167,7 +184,7 @@ export function webhookEndpoint(astrada: Astrada, stores: ReceiverStores) {
         res.writeHead(413).end(); // the rest of the body is read and dropped, never held
         return;
       }
-      res.writeHead(await receiveDelivery(astrada, stores, match[1]!, body, req.headers)).end();
+      res.writeHead(await receiveDelivery(astrada, stores, subaccountId, body, req.headers)).end();
     } catch (error) {
       // Your store or queue failed, or the client went away mid-body: 500, so Astrada sends it again.
       console.error('webhook delivery not taken', error);

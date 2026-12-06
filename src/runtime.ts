@@ -254,7 +254,8 @@ export class Configuration {
             clientSecret: sdkClient.clientSecret,
             send: (url, init, retryable) => sendWithRetries(this, url, init, retryable),
         });
-        const token = (await login.getAccessToken()).replace(/^Bearer /, '');
+        const raw = await login.getAccessToken();
+        const token = raw.startsWith('Bearer ') ? raw.slice('Bearer '.length) : raw;
         if (sdkClient.allowedScopes !== undefined) {
             // The check covers what the login states in its `scope` field.
             const granted = login.grantedScope;
@@ -262,7 +263,19 @@ export class Configuration {
                 throw new UnexpectedScopesError([], 'The login did not state the scopes of the SDK client\'s token, so allowedScopes cannot be checked (the token is not returned).');
             }
             const allowed = new Set(sdkClient.allowedScopes);
-            const extra = granted.split(/\s+/).filter((s) => s && !allowed.has(s)).sort();
+            // The scopes are separated by whitespace: any run of spaces, tabs or line breaks (the
+            // characters trim() removes).
+            const scopes: string[] = [];
+            let scope = '';
+            for (const c of granted + ' ') {
+                if (c.trim() !== '') {
+                    scope += c;
+                    continue;
+                }
+                if (scope !== '') scopes.push(scope);
+                scope = '';
+            }
+            const extra = scopes.filter((s) => !allowed.has(s)).sort();
             if (extra.length > 0) {
                 throw new UnexpectedScopesError(extra,
                     `The SDK client's token carries scopes outside allowedScopes: ${extra.join(', ')}. Remove them from the SDK client (the token is not returned).`);

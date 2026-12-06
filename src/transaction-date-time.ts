@@ -10,7 +10,66 @@
  * scripts/typed-dates.mjs makes TransactionMessage.dateTime this type at every generation.
  */
 
-const PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|[+-]\d{2}:?\d{2})?$/;
+/** What readFields reads from the string, before the range checks in parse. */
+interface Fields {
+    /** Year, month, day, hour, minute and second (0 when left out), as numbers. */
+    parts: number[];
+    /** The fraction's digits after the "." (1 to 9 of them), or '' when there is none. */
+    fraction: string;
+    /** 'Z', the sign, hours and minutes of an offset, or undefined when there is none. */
+    offset: { sign: number; hours: number; minutes: number } | 'Z' | undefined;
+}
+
+const isDigit = (c: string | undefined) => c !== undefined && c >= '0' && c <= '9';
+
+/** The digits of `raw` from `at`, `count` of them, as a number, or NaN when any is not a digit 0 to 9. */
+function digitsAt(raw: string, at: number, count: number): number {
+    for (let i = at; i < at + count; i++) {
+        if (!isDigit(raw[i])) return NaN;
+    }
+    return Number(raw.slice(at, at + count));
+}
+
+/**
+ * Reads `YYYY-MM-DDTHH:MM`, then optionally `:SS` and, after seconds only, `.` with 1 to 9 digits,
+ * then optionally `Z`, `+HH:MM`, `+HHMM`, `-HH:MM` or `-HHMM`. Nothing may follow. Read by
+ * position; undefined for any other form.
+ */
+function readFields(raw: string): Fields | undefined {
+    const fixed = [digitsAt(raw, 0, 4), digitsAt(raw, 5, 2), digitsAt(raw, 8, 2), digitsAt(raw, 11, 2), digitsAt(raw, 14, 2)];
+    if (fixed.some(Number.isNaN) || raw[4] !== '-' || raw[7] !== '-' || raw[10] !== 'T' || raw[13] !== ':') return undefined;
+    let at = 16;
+    let second = 0;
+    let fraction = '';
+    if (raw[at] === ':') {
+        second = digitsAt(raw, at + 1, 2);
+        if (Number.isNaN(second)) return undefined;
+        at += 3;
+        if (raw[at] === '.') {
+            let end = at + 1;
+            while (isDigit(raw[end]) && end - at <= 9) end++;
+            fraction = raw.slice(at + 1, end);
+            if (fraction === '') return undefined;
+            at = end;
+        }
+    }
+    let offset: Fields['offset'];
+    if (raw[at] === 'Z') {
+        offset = 'Z';
+        at += 1;
+    } else if (raw[at] === '+' || raw[at] === '-') {
+        const sign = raw[at] === '-' ? -1 : 1;
+        const hours = digitsAt(raw, at + 1, 2);
+        at += 3;
+        if (raw[at] === ':') at += 1;
+        const minutes = digitsAt(raw, at, 2);
+        if (Number.isNaN(hours) || Number.isNaN(minutes)) return undefined;
+        at += 2;
+        offset = { sign, hours, minutes };
+    }
+    if (at !== raw.length) return undefined;
+    return { parts: [...fixed, second], fraction, offset };
+}
 
 export class TransactionDateTime {
     /** The value as the API sent it, such as `2026-01-01T10:00:00` or `2026-01-01T10:00:00Z`. */
@@ -40,21 +99,18 @@ export class TransactionDateTime {
      * an impossible date or time (`2026-02-30`, `25:00`) or offset included.
      */
     static parse(raw: string): TransactionDateTime {
-        const m = typeof raw === 'string' ? PATTERN.exec(raw) : null;
+        const fields = typeof raw === 'string' ? readFields(raw) : undefined;
         const fail = () => new RangeError(`Not an ISO 8601 date-time: ${JSON.stringify(raw)}`);
-        if (!m) {
+        if (!fields) {
             throw fail();
         }
-        const fraction = (m[7] ?? '').padEnd(3, '0').slice(0, 3);
-        const parts = [m[1], m[2], m[3], m[4], m[5], m[6] ?? '0', fraction].map(Number);
+        const fraction = fields.fraction.padEnd(3, '0').slice(0, 3);
+        const parts = [...fields.parts, Number(fraction)];
         let offset: number | null = null;
-        if (m[8] === 'Z') {
+        if (fields.offset === 'Z') {
             offset = 0;
-        } else if (m[8]) {
-            const sign = m[8][0] === '-' ? -1 : 1;
-            const digits = m[8].slice(1).replace(':', '');
-            const hours = Number(digits.slice(0, 2));
-            const minutes = Number(digits.slice(2, 4));
+        } else if (fields.offset) {
+            const { sign, hours, minutes } = fields.offset;
             if (hours > 18 || minutes > 59) {
                 throw fail();
             }

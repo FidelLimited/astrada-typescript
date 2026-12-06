@@ -1140,3 +1140,27 @@ recipe(R16, 'the HTTP endpoint refuses a body over the cap with 413; the waits e
   await pause(60_000, stop.signal);
   assert.ok(Date.now() - started < 5_000, 'the wait ended when the signal was aborted');
 });
+
+// Recipes 1, 2 and 16 read the delivery path with the URL parser and trim slashes with string
+// methods; the accepted paths and URLs are the ones the earlier regular expressions gave.
+test('recipes 1 and 16 read the subaccount id from the delivery path; 2 and 16 trim trailing slashes', async () => {
+  const oldPath = /^\/astrada\/webhooks\/([0-9A-Za-z-]+)$/;
+  const targets = ['/astrada/webhooks/sub-1', '/astrada/webhooks/ABC-123-xyz', '/astrada/webhooks/', '/astrada/webhooks/sub-1/',
+    '/astrada/webhooks/sub-1?x=1', '/astrada/webhooks/sub-1?', '/astrada/webhooks/sub-1#f', '/astrada/webhooks/sub_1',
+    '/astrada/webhooks/sub%2D1', '/astrada/webhooks/sub%2F1', '/astrada/webhooks/a/b', '/astrada/webhook/sub-1',
+    '/Astrada/webhooks/sub-1', '//astrada/webhooks/sub-1', '/x/../astrada/webhooks/sub-1', '/astrada/./webhooks/sub-1',
+    '\\astrada\\webhooks\\sub-1', 'http://host/astrada/webhooks/sub-1', 'astrada/webhooks/sub-1', '', '/astrada/webhooks/sub 1',
+    '/astrada/webhooks/sübaccount', 'http://['];
+  for (const recipe of [R1, '16-sandbox-end-to-end.ts']) {
+    const { deliverySubaccountId } = await load(recipe);
+    for (const target of targets) {
+      assert.equal(deliverySubaccountId(target), oldPath.exec(target)?.[1], `${recipe} ${JSON.stringify(target)}`);
+    }
+  }
+  for (const recipe of [R2, '16-sandbox-end-to-end.ts']) {
+    const { webhookUrlFor } = await load(recipe);
+    for (const base of [RECEIVER, `${RECEIVER}/`, `${RECEIVER}///`, `${RECEIVER}/hooks/`, '', '/', 'https://h.example/a/b']) {
+      assert.equal(webhookUrlFor(base, 'sub 1'), `${base.replace(/\/+$/, '')}/astrada/webhooks/sub%201`, `${recipe} ${base}`);
+    }
+  }
+});
