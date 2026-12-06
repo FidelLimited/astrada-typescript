@@ -574,13 +574,43 @@ under its sibling type; the SDK does not detect that, so de-duplicate on the del
 
 `webhooks.verify` checks a delivery and returns the event without calling handlers.
 
-`transactionmessage.created`, `transaction.created` and `transaction.updated` have typed `data` (the transaction
-message and the transaction, with the messages a transaction webhook embeds under `_embedded.messages`); other
-event types have the JSON object.
+Every event type has typed `data`. `transactionmessage.created` has the transaction message, and
+`transaction.created` and `transaction.updated` the transaction, with the messages a transaction webhook embeds
+under `_embedded.messages`. Every other event type has its payload type from the API definition, such as
+`BankLinkCompletedWebhookPayload` for `banklink.completed` or `NetworkBulkFeedWebhookPayload` for
+`networkbulkfeed.statechanged` (`WebhookEventPayloads` in `@astrada.co/ts-astrada-sdk/types` lists them all).
+
+That typing comes through `on(...)`. `verify()` does not narrow `data` by `type`: after checking the returned
+event's `type`, its `data` is still the union of every event's data. For typed `data`, register a handler with
+`on`.
+
+Those payloads are `WebhookPayload<...>`: a key the payload does not list reads as `unknown`, so a field Astrada
+adds later is still there, and code written for the JSON object these events had before still compiles. An event
+type newer than this SDK has the JSON object.
+
+```ts
+import { Astrada } from '@astrada.co/ts-astrada-sdk';
+
+declare const astrada: Astrada;
+
+astrada.webhooks
+  .on('banklink.completed', (event) => {
+    for (const account of event.data.bankAccounts) console.log(event.data.bankLinkId, account.id, account.cardIds);
+  })
+  .on('bankaccount.state_changed', (event) => {
+    console.log(event.data.bankAccountId, event.data.previousState, '->', event.data.state, event.data.expiresAt);
+  });
+```
 
 With `strict: true`, a typed event whose body is not its shape throws `WebhookPayloadError` naming the field
-(`$.transactionOccurrenceDate`); without it, the body is handed over as sent. The payloads of every event type
-are on the [Event Types](https://docs.astrada.co/reference/event-types) page.
+(`$.transactionOccurrenceDate`, `$.bankAccounts[0].id`); without it, the body is handed over as sent. A field
+the API definition does not list, or an enum value newer than this SDK, never throws. The payloads of every event
+type are on the [Event Types](https://docs.astrada.co/reference/event-types) page.
+
+**Upgrading a strict client.** From this release strict mode also checks the eleven newly typed events against
+their webhook payload schemas (and the card-subscription and cardholder events against their payload schemas
+instead of the resource ones). A delivery strict mode passed before can now throw `WebhookPayloadError`, so test
+a `strict: true` client against its own deliveries before upgrading.
 
 ## Test your webhook handler
 
