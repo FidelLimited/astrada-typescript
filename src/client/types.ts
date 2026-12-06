@@ -3163,3 +3163,704 @@ export interface BinLookupValidationProblem {
     title: string;
     errors?: Array<BinLookupValidationProblemItem>;
 }
+
+/**
+ * Body of `cardsubscription.created` and `cardsubscription.updated`: the card subscription as the event
+ * recorded it. Unlike `GET /card-subscriptions/{subscriptionId}`, it never carries `deactivationReason` or
+ * `_embedded`, and `_links` has no `verifications`.
+ */
+export interface CardSubscriptionWebhookPayload {
+    _links: CardSubscriptionWebhookPayloadLinks;
+    /**
+     * The unique identifier of this subscription entity.
+     */
+    id: string;
+    /**
+     * The unique identifier of the subaccount related to this entity.
+     */
+    subaccountId: string;
+    /**
+     * The unique identifier of the card related to this entity.
+     */
+    cardId: string;
+    /**
+     * The id the customer passed to associate a context with the subscription, or `null`.
+     */
+    customerReferenceId: string | null;
+    /**
+     * State of the subscription, one of the `state` values of the Card Subscription resource. Passed through
+     * from the event, so treat an unknown value as not enrolled.
+     */
+    state: string;
+    /**
+     * Date and time when this card subscription will be activated and start receiving data, in UTC, following ISO 8601 format.
+     */
+    effectiveDate: DateTimeString;
+    /**
+     * The card's expiry (the end of its expiry month), in UTC, following ISO 8601 format. A `pending` subscription moves to `expired` when it passes; an `active` one keeps receiving data. On a deactivated subscription it is the time of deactivation.
+     */
+    expirationDate: DateTimeString;
+    /**
+     * The network bulk feed of a `network-bulk` subscription, `null` otherwise.
+     */
+    networkBulkFeedId: string | null;
+    /**
+     * The bank account the card was linked to or created from, `null` when there is none.
+     */
+    bankAccountId: string | null;
+    /**
+     * The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.
+     */
+    enrollmentType: "cardholder-single" | "network-bulk" | "bank-feed" | (string & {});
+    /**
+     * Date and time when this resource was created, in UTC, following ISO 8601 format.
+     */
+    createdAt: DateTimeString;
+    /**
+     * Date and time when this resource was last updated, in UTC, following ISO 8601 format.
+     */
+    updatedAt: DateTimeString;
+}
+
+/**
+ * Body of `cardholder.updated`: the card's current cardholder details, with the ids they belong to.
+ * Fields the producer adds later are passed through, so ignore unknown keys.
+ */
+export interface CardholderWebhookPayload {
+    _links: CardholderWebhookPayloadLinks;
+    /**
+     * The account the card belongs to.
+     */
+    accountId: string;
+    /**
+     * The subaccount the card belongs to.
+     */
+    subaccountId: string;
+    /**
+     * The card whose cardholder changed.
+     */
+    cardId: string;
+    corporate: CardholderWebhookPayloadCorporate;
+    firstName: string | null;
+    lastName: string | null;
+    email: string | null;
+    postalCode: string | null;
+    /**
+     * Date and time when the cardholder was created, in UTC, following ISO 8601 format.
+     */
+    createdAt: DateTimeString;
+    /**
+     * Date and time when the cardholder was last updated, in UTC, following ISO 8601 format.
+     */
+    updatedAt: DateTimeString;
+}
+
+/**
+ * Body of `transaction.created` and `transaction.updated`: the Transaction resource, with
+ * `supersededMessageIds` and the `self`, `subaccount` and `messages` links always present. `_embedded` is
+ * present when there is something to embed: `messages` when the transaction has messages, and
+ * `cardSubscription`, `card` and `cardholder` only for accounts opted in to them.
+ */
+export type TransactionWebhookPayload = Transaction & {
+    _links?: { [key: string]: unknown };
+    _embedded?: TransactionWebhookPayloadEmbedded;
+};
+
+/**
+ * Body of `transactionmessage.created`: the Transaction Message resource without `_links`.
+ */
+export interface TransactionMessageWebhookPayload {
+    acceptor: TransactionMessageAcceptor;
+    /**
+     * The unique identifier of the account related to this entity.
+     */
+    accountId: string;
+    /**
+     * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
+     */
+    approvalCode: string | null;
+    bankData: TransactionMessageBankData;
+    /**
+     * The unique identifier of the card related to this entity. Null only for bank-sourced messages from a bank account with no linked cards (the card-less unified feed).
+     */
+    cardId: string | null;
+    /**
+     * The type of card used in the transaction. The only value is `virtual`; `null` otherwise.
+     */
+    cardType: string | null;
+    /**
+     * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
+     */
+    cardholderBillingAmount: number;
+    /**
+     * The currency of the country of issuance following ISO 4217 alpha-3 format.
+     */
+    cardholderBillingCurrency: string;
+    /**
+     * Date and time when this resource was created, in UTC, following ISO 8601 format.
+     */
+    createdDateTime: DateTimeString;
+    /**
+     * The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:
+     * - **Visa/Amex**: UTC (suffixed with `Z`)
+     * - **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)
+     *
+     * The presence or absence of the `Z` suffix indicates whether the value is UTC or local time.
+     *
+     * Some messages carry an end-of-day value rather than the moment they happened:
+     * - **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).
+     * - **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.
+     * - **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.
+     * - **Amex clearings**: the business date at `23:59:59Z`.
+     *
+     * Visa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.
+     *
+     * For the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.
+     */
+    dateTime: DateTimeString;
+    /**
+     * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
+     */
+    discountAmount: number | null;
+    /**
+     * The unique identifier of this transaction message entity.
+     */
+    id: string;
+    /**
+     * The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)
+     */
+    messageType: "AUTH_ADVC" | "AUTH_REQU" | "FINL_ADVC" | "CBCK_ADVC" | "FINL_REQU" | (string & {});
+    /**
+     * The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
+     */
+    network: "VISA" | "MASTERCARD" | "AMEX" | "OPEN_BANKING" | (string & {});
+    /**
+     * The issuer's decision on whether the transaction message is authorized.
+     */
+    result: "APPROVED" | "DECLINED" | (string & {});
+    /**
+     * The unique identifier of the subaccount related to this entity.
+     */
+    subaccountId: string;
+    /**
+     * The American Express trace identifier for this transaction message. Populated only when `network` is `AMEX`, where it is the reconciliation handle used to match against Amex settlement data. Amex real-time authorizations are not observed to carry an `approvalCode`, so `traceId` is the identifier to reconcile on. The value is a numeric string and leading zeros are significant, so treat it as an opaque string and never parse it as a number; its width can vary by Amex feed, so do not assume a fixed length. Null on every other network; Visa and Mastercard authorizations correlate on `transactionReference` / `approvalCode` instead. Treat null as normal, not as an error.
+     */
+    traceId: string | null;
+    /**
+     * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
+     */
+    transactionAmount: number;
+    /**
+     * The currency in which the transaction took place following ISO 4217 alpha-3 format.
+     */
+    transactionCurrency: string;
+    /**
+     * Identification of the Transaction that has to be unique for a time period.
+     */
+    transactionReference: string;
+    /**
+     * Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)
+     */
+    transactionType: "DEBIT_01" | "DEBIT_02" | "DEBIT_19" | "CREDIT_01" | "CREDIT_02" | "CREDIT_08" | "INQUIRY_01" | "TRANSFER_01" | "ADMIN_01" | "ADMIN_02" | (string & {}) | null;
+    /**
+     * The timestamp of when the transaction message was received by the data source (i.e. Mastercard or Visa), in UTC, following ISO 8601 format.
+     */
+    transmissionDateTime: DateTimeString | null;
+}
+
+/**
+ * Payload delivered when a network bulk feed changes state (`networkbulkfeed.statechanged`).
+ */
+export interface NetworkBulkFeedWebhookPayload {
+    _links: SelfLinks;
+    /**
+     * The unique identifier of this network bulk feed entity.
+     */
+    id: string;
+    /**
+     * The unique identifier of the subaccount related to this entity.
+     */
+    subaccountId: string;
+    /**
+     * The network where the feed belongs.
+     */
+    network: "AMEX" | "MASTERCARD" | "VISA" | (string & {});
+    networkReference: NetworkReference;
+    /**
+     * The feed's delivery rail at the time of the transition. `null` while a `VISA` feed
+     * created without a type is still discovering its rail; the `submitted` to `active`
+     * transition carries the rail that confirmed (`VBDS` or `VCF`).
+     */
+    type: "GL" | "SMARTDATA" | "VBDS" | "VCF" | (string & {}) | null;
+    /**
+     * The previous state of the network bulk feed.
+     */
+    oldState: "submitted" | "active" | "deactivated" | "failed" | (string & {});
+    /**
+     * The new state of the network bulk feed.
+     */
+    newState: "submitted" | "active" | "deactivated" | "failed" | (string & {});
+    /**
+     * A human-readable reason explaining why the bulk feed failed. Only present when `newState` is `failed`; absent or `null` for all other state transitions.
+     *
+     * > **Note**: Currently only applicable to VISA bulk feeds.
+     */
+    errorReason?: string | null;
+    /**
+     * The expected number of cards that will be enrolled under this bulk feed, as provided at creation time.
+     * Only present when the feed was created with this field.
+     */
+    expectedCardCount?: number;
+    /**
+     * Date and time when the resource was created, in UTC, following ISO 8601 format.
+     */
+    createdAt: DateTimeString;
+    /**
+     * Date and time when the resource was last updated, in UTC, following ISO 8601 format.
+     */
+    updatedAt: DateTimeString;
+}
+
+/**
+ * Body of `enrichment.merchant.created`, sent when a transaction message is enriched with merchant data.
+ */
+export interface MerchantEnrichmentWebhookPayload {
+    _links: MerchantEnrichmentWebhookPayloadLinks;
+    /**
+     * The enrichment id.
+     */
+    id: string;
+    createdAt: DateTimeString;
+    merchant: MerchantEnrichmentWebhookPayloadMerchant;
+    location: MerchantEnrichmentWebhookPayloadLocation;
+}
+
+/**
+ * Body of `banklink.completed`, sent once per completed bank link with every bank account found under it.
+ */
+export interface BankLinkCompletedWebhookPayload {
+    /**
+     * The id of the completed bank link, as given when it was created (not always a UUID).
+     */
+    bankLinkId: string;
+    bankAccounts: Array<BankLinkCompletedWebhookPayloadBankAccount>;
+}
+
+/**
+ * Body of `bankaccount.state_changed`, sent when a bank account's connection state changes.
+ */
+export interface BankAccountStateChangedWebhookPayload {
+    /**
+     * The bank account whose state changed.
+     */
+    bankAccountId: string;
+    /**
+     * The new state.
+     */
+    state: "active" | "auth_required" | "disconnected" | (string & {});
+    /**
+     * The state before the change, as stored on the bank account.
+     */
+    previousState: string;
+    /**
+     * Why the state changed, such as `consent_expiring`. New values may be added. `null` when no reason applies.
+     */
+    reason: string | null;
+    /**
+     * When the bank consent expires, when known; `null` otherwise.
+     */
+    expiresAt: DateTimeString | null;
+}
+
+/**
+ * Body of `banktransaction.created`, sent when a posted bank transaction is synced from a linked account.
+ */
+export interface BankTransactionCreatedWebhookPayload {
+    /**
+     * The bank transaction id, the join key across the bank-data events and `GET /bank-transactions/{subaccountId}/{id}`.
+     */
+    id: string;
+    /**
+     * The bank account the transaction belongs to.
+     */
+    bankAccountId?: string;
+    /**
+     * The bank account's name, or `null`.
+     */
+    bankAccountName: string | null;
+    /**
+     * The booking date (YYYY-MM-DD).
+     */
+    date: DateOnly;
+    /**
+     * The amount, always positive. The direction is in `transactionType`.
+     *
+     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     */
+    amount: number;
+    /**
+     * ISO 4217 alpha-3 currency code.
+     */
+    currency: string;
+    /**
+     * The bank's description of the transaction.
+     */
+    description: string | null;
+    merchantName: string | null;
+    /**
+     * The primary category, or `null`.
+     */
+    category: string | null;
+    /**
+     * Always `false`; pending bank transactions are not sent.
+     */
+    pending: boolean;
+    transactionType: "debit" | "credit" | (string & {});
+}
+
+/**
+ * Body of `banktransaction.deleted`, sent when a bank transaction announced by `banktransaction.created` is removed.
+ */
+export interface BankTransactionDeletedWebhookPayload {
+    /**
+     * The bank transaction id, as in `banktransaction.created`.
+     */
+    id: string;
+    /**
+     * The bank account the transaction belonged to.
+     */
+    bankAccountId?: string;
+    /**
+     * When the deletion was sent.
+     */
+    deletedAt: DateTimeString;
+    reason: "provider_removed" | "duplicate_retired" | (string & {});
+}
+
+/**
+ * Body of `transaction.match.created`, sent when a bank transaction is matched to a card transaction.
+ */
+export interface TransactionMatchCreatedWebhookPayload {
+    /**
+     * The match id, the `id` of `GET /transaction-matches/{subaccountId}/{matchId}`.
+     */
+    matchId: string;
+    confidence: "HIGH" | "MEDIUM" | "LOW" | (string & {});
+    score: number;
+    cardTransaction: TransactionMatchCreatedWebhookPayloadCardTransaction;
+    reasons: Array<TransactionMatchReason>;
+    /**
+     * The matched bank transaction. One entry today.
+     */
+    matches: Array<TransactionMatchCreatedWebhookPayloadMatch>;
+}
+
+/**
+ * Body of `transaction.match.deleted`, sent when a match announced by `transaction.match.created` is removed.
+ */
+export interface TransactionMatchDeletedWebhookPayload {
+    matchId: string;
+    bankTransactionId: string;
+    cardTransactionId: string;
+    reason: "bank_transaction_retired" | "rematch_superseded" | (string & {});
+}
+
+export interface CardSubscriptionWebhookPayloadLinks {
+    self: Link;
+    card: Link;
+    /**
+     * Present when `networkBulkFeedId` is not null.
+     */
+    networkBulkFeed?: Link;
+    /**
+     * Present when `bankAccountId` is not null.
+     */
+    bankAccount?: Link;
+}
+
+export interface CardholderWebhookPayloadLinks {
+    /**
+     * The cardholder, `/cards/{cardId}/cardholder`.
+     */
+    self: Link;
+    card: Link;
+}
+
+export interface CardholderWebhookPayloadCorporate {
+    alternativeEmployeeId: string | null;
+    employeeId: string | null;
+    /**
+     * The company ID, as on the Cardholder resource.
+     */
+    id: string | null;
+    legalEntity?: CardholderCorporateLegalEntity;
+    /**
+     * The network token of a tokenized American Express card. Absent for other cards, never null.
+     */
+    networkToken?: string;
+}
+
+export interface TransactionWebhookPayloadEmbedded {
+    messages?: Array<TransactionWebhookPayloadMessage>;
+}
+
+export interface MerchantEnrichmentWebhookPayloadLinks {
+    merchant: MerchantEnrichmentWebhookPayloadLinksMerchant;
+    "merchant-logo": MerchantEnrichmentWebhookPayloadLinksMerchantLogo;
+    /**
+     * The enriched transaction message.
+     */
+    message: Link;
+}
+
+export interface MerchantEnrichmentWebhookPayloadMerchant {
+    /**
+     * The merchant name. Absent when the provider gave none.
+     */
+    name?: string;
+    category: string | null;
+}
+
+export interface MerchantEnrichmentWebhookPayloadLocation {
+    address: string | null;
+    city: string | null;
+    state: string | null;
+    /**
+     * The provider's country, or the acceptor's when the provider gave none.
+     */
+    country?: string | null;
+    postalCode: string | null;
+    phoneNumber: string | null;
+}
+
+export interface BankLinkCompletedWebhookPayloadBankAccount {
+    /**
+     * The bank account id.
+     */
+    id: string;
+    /**
+     * The account name from the bank.
+     */
+    name: string;
+    /**
+     * The last digits of the account number; for a `credit` account, the card's last 4.
+     */
+    mask: string | null;
+    /**
+     * The normalized account type, such as `credit`.
+     */
+    type: string | null;
+    /**
+     * Every card linked to the account at completion. Empty when there is none.
+     */
+    cardIds: Array<string>;
+    /**
+     * The `bank-feed` cards created from the account at completion. Absent when none was created.
+     */
+    cards?: Array<BankLinkCompletedWebhookPayloadBankAccountCard>;
+}
+
+export interface TransactionMatchCreatedWebhookPayloadCardTransaction {
+    /**
+     * The card transaction id.
+     */
+    id: string;
+    cardId: string | null;
+    /**
+     * The card transaction date (YYYY-MM-DD), or an empty string when unknown.
+     */
+    date: string;
+    /**
+     * The amount, `0` when unknown.
+     *
+     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     */
+    amount: number;
+    /**
+     * ISO 4217 alpha-3 currency code, or an empty string when unknown.
+     */
+    currency: string;
+    /**
+     * The merchant name on the card transaction, or an empty string when unknown.
+     */
+    descriptor: string;
+    source: "Card" | (string & {});
+}
+
+/**
+ * One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.
+ */
+export interface TransactionMatchReason {
+    /**
+     * The matching factor type.
+     */
+    type?: "Amount" | "Date" | "Merchant" | "ReferenceId" | "PreAuth" | (string & {});
+    /**
+     * The individual score for this factor.
+     */
+    score?: number;
+    cardValue?: TransactionMatchReasonValue;
+    bankValue?: TransactionMatchReasonValue;
+    /**
+     * The numeric difference between the card and bank values.
+     */
+    diff?: number;
+    /**
+     * Human-readable explanation of the score for this factor.
+     */
+    message?: string;
+}
+
+export interface TransactionMatchCreatedWebhookPayloadMatch {
+    /**
+     * The bank transaction id, as in `banktransaction.created`.
+     */
+    id: string;
+    bankAccountId: string | null;
+    bankAccountName: string | null;
+    date: DateOnly;
+    /**
+     * Major units of the currency: 12.34 is 12.34 (see toMinorUnits for the sandbox simulations).
+     */
+    amount: number;
+    currency: string;
+    /**
+     * The bank data provider the transaction came from.
+     */
+    source: "Plaid" | "Upload" | "MastercardUs" | "MastercardEu" | (string & {});
+    /**
+     * The bank's description, or an empty string.
+     */
+    description: string;
+}
+
+/**
+ * One message of the transaction, as `transaction.created` and `transaction.updated` carry it in
+ * `_embedded.messages`: a subset of the Transaction Message resource plus `superseded`.
+ */
+export interface TransactionWebhookPayloadMessage {
+    _links: SelfLinks;
+    _embedded?: TransactionWebhookPayloadMessageEmbedded;
+    /**
+     * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message).
+     */
+    approvalCode: string | null;
+    bankData: TransactionMessageBankData;
+    /**
+     * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
+     */
+    cardholderBillingAmount: number;
+    /**
+     * The currency of the country of issuance following ISO 4217 alpha-3 format.
+     */
+    cardholderBillingCurrency: string;
+    /**
+     * The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:
+     * - **Visa/Amex**: UTC (suffixed with `Z`)
+     * - **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)
+     *
+     * The presence or absence of the `Z` suffix indicates whether the value is UTC or local time.
+     *
+     * Some messages carry an end-of-day value rather than the moment they happened:
+     * - **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).
+     * - **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.
+     * - **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.
+     * - **Amex clearings**: the business date at `23:59:59Z`.
+     *
+     * Visa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.
+     *
+     * For the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.
+     */
+    dateTime: DateTimeString;
+    /**
+     * The unique identifier of this transaction message entity.
+     */
+    id: string;
+    /**
+     * The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)
+     */
+    messageType: "AUTH_ADVC" | "AUTH_REQU" | "FINL_ADVC" | "CBCK_ADVC" | "FINL_REQU" | (string & {});
+    /**
+     * The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
+     */
+    network: "VISA" | "MASTERCARD" | "AMEX" | "OPEN_BANKING" | (string & {});
+    /**
+     * The issuer's decision on whether the transaction message is authorized.
+     */
+    result: "APPROVED" | "DECLINED" | (string & {});
+    /**
+     * True when the message's amount no longer counts toward the transaction's settled amounts; its id is then in `supersededMessageIds`.
+     */
+    superseded: boolean;
+    /**
+     * The American Express trace identifier for this transaction message. Populated only when `network` is `AMEX`, where it is the reconciliation handle used to match against Amex settlement data. Amex real-time authorizations are not observed to carry an `approvalCode`, so `traceId` is the identifier to reconcile on. The value is a numeric string and leading zeros are significant, so treat it as an opaque string and never parse it as a number; its width can vary by Amex feed, so do not assume a fixed length. Null on every other network; Visa and Mastercard authorizations correlate on `transactionReference` / `approvalCode` instead. Treat null as normal, not as an error.
+     */
+    traceId: string | null;
+    /**
+     * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents.
+     */
+    transactionAmount: number;
+    /**
+     * The currency in which the transaction took place following ISO 4217 alpha-3 format.
+     */
+    transactionCurrency: string;
+    /**
+     * Identification of the Transaction that has to be unique for a time period.
+     */
+    transactionReference: string;
+}
+
+export interface MerchantEnrichmentWebhookPayloadLinksMerchant {
+    /**
+     * The merchant's website, or `null`.
+     */
+    href: string | null;
+    /**
+     * The merchant name, or `null`.
+     */
+    title: string | null;
+}
+
+export interface MerchantEnrichmentWebhookPayloadLinksMerchantLogo {
+    /**
+     * The logo URL, or `null`.
+     */
+    href: string | null;
+    title: string | null;
+    /**
+     * The logo's media type, such as `image/png`, or `null`.
+     */
+    type: string | null;
+}
+
+export interface BankLinkCompletedWebhookPayloadBankAccountCard {
+    /**
+     * The new card's id.
+     */
+    id: string;
+    /**
+     * The new card's subscription.
+     */
+    subscriptionId: string;
+    last4digits: string;
+    /**
+     * The card network, such as `amex`.
+     */
+    network: string | null;
+    enrollmentType: "bank-feed" | (string & {});
+}
+
+/**
+ * A number for `Amount` and `PreAuth` (the absolute amount), a string for `Date`, `Merchant` and `ReferenceId`; null when that side had no value.
+ */
+export type TransactionMatchReasonValue = (string | null) | number;
+
+/**
+ * Present only when the message has provider attributes.
+ */
+export interface TransactionWebhookPayloadMessageEmbedded {
+    /**
+     * The message's provider attributes, as `GET /provider-attributes/{id}` serves them.
+     */
+    providerAttributes?: { [key: string]: unknown };
+}
