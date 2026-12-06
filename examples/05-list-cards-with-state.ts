@@ -21,7 +21,7 @@ import type { CardSubscription } from '@astrada.co/ts-astrada-sdk/types';
 /** One card, as your page shows it. */
 export interface CardRow {
   cardId: string;
-  /** Absent when the card itself could not be read (its key is then missing from `_embedded`). */
+  /** Absent when the subscription's card is missing or was deleted (its key is then missing from `_embedded`). */
   last4?: string;
   network?: string | null;
   expiry?: string;
