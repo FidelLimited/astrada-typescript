@@ -3389,9 +3389,11 @@ export interface NetworkBulkFeedWebhookPayload {
     /**
      * The feed's delivery rail at the time of the transition. `null` while a `VISA` feed
      * created without a type is still discovering its rail; the `submitted` to `active`
-     * transition carries the rail that confirmed (`VBDS` or `VCF`).
+     * transition carries the rail that confirmed (`VBDS` or `VCF`). Sent on every delivery
+     * since late September 2026; a delivery from before then may not include it, for
+     * example when it is resent.
      */
-    type: "GL" | "SMARTDATA" | "VBDS" | "VCF" | (string & {}) | null;
+    type?: "GL" | "SMARTDATA" | "VBDS" | "VCF" | (string & {}) | null;
     /**
      * The previous state of the network bulk feed.
      */
