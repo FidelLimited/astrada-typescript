@@ -68,12 +68,14 @@ export interface NetworkBulkFeedWebhookPayload {
     /**
      * The feed's delivery rail at the time of the transition. `null` while a `VISA` feed
      * created without a type is still discovering its rail; the `submitted` to `active`
-     * transition carries the rail that confirmed (`VBDS` or `VCF`).
+     * transition carries the rail that confirmed (`VBDS` or `VCF`). Sent on every delivery
+     * since late September 2026; a delivery from before then may not include it, for
+     * example when it is resent.
      * 
      * @type {string}
      * @memberof NetworkBulkFeedWebhookPayload
      */
-    type: NetworkBulkFeedWebhookPayloadTypeEnum | null;
+    type?: NetworkBulkFeedWebhookPayloadTypeEnum | null;
     /**
      * The previous state of the network bulk feed.
      * @type {string}
@@ -179,7 +181,6 @@ export function instanceOfNetworkBulkFeedWebhookPayload(value: object): value is
     if (!('subaccountId' in value) || value['subaccountId'] === undefined) return false;
     if (!('network' in value) || value['network'] === undefined) return false;
     if (!('networkReference' in value) || value['networkReference'] === undefined) return false;
-    if (!('type' in value) || value['type'] === undefined) return false;
     if (!('oldState' in value) || value['oldState'] === undefined) return false;
     if (!('newState' in value) || value['newState'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
@@ -202,7 +203,7 @@ export function NetworkBulkFeedWebhookPayloadFromJSONTyped(json: any, ignoreDisc
         'subaccountId': json['subaccountId'],
         'network': json['network'],
         'networkReference': json['networkReference'],
-        'type': json['type'] == null ? null : json['type'],
+        'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
         'oldState': json['oldState'],
         'newState': json['newState'],
         'errorReason': json['errorReason'] === undefined ? undefined : json['errorReason'] === null ? null : json['errorReason'],

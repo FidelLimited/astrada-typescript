@@ -1,6 +1,6 @@
 {
   "name": "@astrada.co/ts-astrada-sdk",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "description": "Astrada's API client SDK for JavaScript/TypeScript",
   "author": "Peter Swanson <email@peterswanson.tech>",
   "contributors": [
