@@ -4,5 +4,5 @@
 export type * from './client/types.js';
 export type * as banking from './client/banking-types.js';
 export type * as sandbox from './client/sandbox-types.js';
-export type { TransactionWebhookData, TransactionWebhookMessage, WebhookEventPayloads, WebhookEventType } from './client/webhooks.js';
+export type { TransactionWebhookData, TransactionWebhookMessage, WebhookEventPayloads, WebhookEventType, WebhookPayload } from './client/webhooks.js';
 export type { Page, ResponseInfo } from './client/core.js';

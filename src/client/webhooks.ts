@@ -32,25 +32,61 @@ export type TransactionWebhookData = T.Transaction & {
     _embedded?: { messages?: TransactionWebhookMessage[]; [key: string]: unknown };
 };
 
-/** The `data` type of each event type the API definition describes. Other types have a JSON object. */
+/**
+ * A webhook body as the API definition describes it, with every other key kept readable as
+ * `unknown`: a field the API adds later is still there, and the data still fits a
+ * `{ [key: string]: unknown }`, the type these events had before they were typed.
+ */
+export type WebhookPayload<P> = P & { [key: string]: unknown };
+
+/**
+ * The `data` type of each event type, from the API definition's webhook payloads. An event type
+ * newer than this SDK has a JSON object.
+ */
 export interface WebhookEventPayloads {
     'transactionmessage.created': T.TransactionMessage;
     'transaction.created': TransactionWebhookData;
     'transaction.updated': TransactionWebhookData;
+    'cardsubscription.created': WebhookPayload<T.CardSubscriptionWebhookPayload>;
+    'cardsubscription.updated': WebhookPayload<T.CardSubscriptionWebhookPayload>;
+    'cardholder.updated': WebhookPayload<T.CardholderWebhookPayload>;
+    'networkbulkfeed.statechanged': WebhookPayload<T.NetworkBulkFeedWebhookPayload>;
+    'enrichment.merchant.created': WebhookPayload<T.MerchantEnrichmentWebhookPayload>;
+    'banklink.completed': WebhookPayload<T.BankLinkCompletedWebhookPayload>;
+    'bankaccount.state_changed': WebhookPayload<T.BankAccountStateChangedWebhookPayload>;
+    'banktransaction.created': WebhookPayload<T.BankTransactionCreatedWebhookPayload>;
+    'banktransaction.deleted': WebhookPayload<T.BankTransactionDeletedWebhookPayload>;
+    'transaction.match.created': WebhookPayload<T.TransactionMatchCreatedWebhookPayload>;
+    'transaction.match.deleted': WebhookPayload<T.TransactionMatchDeletedWebhookPayload>;
 }
 
-/** The payload schema of each typed event, for strict mode. */
+/**
+ * The payload schema of each typed event, for strict mode. The three events typed first keep the
+ * resource schema they were checked against before (a stricter schema would refuse bodies strict
+ * mode accepts today); every other event has its webhook payload schema.
+ */
 const PAYLOAD_SCHEMAS: { [K in keyof WebhookEventPayloads]: string } = {
     'transactionmessage.created': 'transaction-message',
     'transaction.created': 'transaction',
     'transaction.updated': 'transaction',
+    'cardsubscription.created': 'card-subscription-webhook-payload',
+    'cardsubscription.updated': 'card-subscription-webhook-payload',
+    'cardholder.updated': 'cardholder-webhook-payload',
+    'networkbulkfeed.statechanged': 'network-bulk-feed-webhook-payload',
+    'enrichment.merchant.created': 'merchant-enrichment-webhook-payload',
+    'banklink.completed': 'bank-link-completed-webhook-payload',
+    'bankaccount.state_changed': 'bank-account-state-changed-webhook-payload',
+    'banktransaction.created': 'bank-transaction-created-webhook-payload',
+    'banktransaction.deleted': 'bank-transaction-deleted-webhook-payload',
+    'transaction.match.created': 'transaction-match-created-webhook-payload',
+    'transaction.match.deleted': 'transaction-match-deleted-webhook-payload',
 };
 
 /**
  * The schema a typed webhook body is checked against in strict mode: the API resource's. For
  * transactionmessage.created, `_links` is not required: the message is delivered without it (every
  * real one seen in the sandbox on 2026-12-01; src/webhook-body-type.ts LINKLESS_FIELDS). Every other
- * required field still is, and other events are checked as the resource.
+ * required field still is, and other events are checked against their schema in PAYLOAD_SCHEMAS.
  */
 export function webhookSchema(type: keyof WebhookEventPayloads, schemas: { readonly [name: string]: unknown } = SCHEMAS.main): unknown {
     const name = PAYLOAD_SCHEMAS[type];
@@ -79,10 +115,18 @@ export interface WebhookDelivery<K extends string, D> {
 /** The data of an event type. */
 export type WebhookData<K extends string> = K extends keyof WebhookEventPayloads ? WebhookEventPayloads[K] : { [key: string]: unknown };
 
-/** A verified delivery, narrowed on `type`. */
+/** The event types typed before every webhook payload was (SDK 3.3 and earlier). */
+type FirstTypedEventType = 'transactionmessage.created' | 'transaction.created' | 'transaction.updated';
+
+/**
+ * A verified delivery. Every event type has its typed variant. The last variant is written as it
+ * was when only three events were typed, so code that names this type keeps compiling: its `type`
+ * still lists the other event types, and it also stands for a type newer than this SDK. For `data`
+ * typed by event, register a handler with `on`.
+ */
 export type AstradaWebhookEvent =
     | { [K in keyof WebhookEventPayloads]: WebhookDelivery<K, WebhookEventPayloads[K]> }[keyof WebhookEventPayloads]
-    | WebhookDelivery<Exclude<WebhookEventType, keyof WebhookEventPayloads>, { [key: string]: unknown }>;
+    | WebhookDelivery<Exclude<WebhookEventType, FirstTypedEventType>, { [key: string]: unknown }>;
 
 /** A handler for one event type, or for every event (`'*'`). */
 export type WebhookHandler<K extends string> = (event: WebhookDelivery<K, WebhookData<K>>) => unknown | Promise<unknown>;
@@ -104,10 +148,16 @@ export class WebhooksResource extends GeneratedWebhooks {
     constructor(client: ClientCore, private readonly settings: { secret?: string; strict?: boolean }) {
         super(client);
         // A strict client checks its webhook schemas now, so an SDK build without them fails at
-        // `new Astrada({ strict: true })` rather than at the first transaction message delivery. Cheap:
-        // one lookup in the generated SCHEMAS. Not at import time, which would break every client,
+        // `new Astrada({ strict: true })` rather than at the first delivery. Cheap: one lookup per
+        // event type in the generated SCHEMAS. Not at import time, which would break every client,
         // strict or not, for a schema only strict mode reads.
-        if (settings.strict) webhookSchema('transactionmessage.created');
+        if (settings.strict) {
+            webhookSchema('transactionmessage.created');
+            const missing = [...new Set(Object.values(PAYLOAD_SCHEMAS))].filter((name) => SCHEMAS.main[name] === undefined);
+            if (missing.length > 0) {
+                throw new Error(`webhookSchema: missing schemas: ${missing.join(', ')}; the API definition lacks them, check the SDK build`);
+            }
+        }
     }
 
     /**

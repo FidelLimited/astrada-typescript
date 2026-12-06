@@ -11,6 +11,7 @@ const sdk = require('../dist/index.js');
 const samples = JSON.parse(readFileSync(new URL('./webhook-samples.json', import.meta.url), 'utf8'));
 // A made-up test secret, built at run time (the same value as the Python SDK's tests).
 const SECRET = 'whsec_' + Buffer.from('standin webhook secret, 32 bytes').toString('base64');
+// The events the 2.x reader (constructWebhookEvent) types. The client types every event type.
 const TYPED = new Set(['transactionmessage.created', 'transaction.created', 'transaction.updated']);
 
 const label = (s) => `${s.event} / ${s.note ?? '(main sample)'}`;
@@ -39,10 +40,11 @@ for (const sample of samples) {
     const event = loose.webhooks.verify(body, headers);
     assert.deepEqual(event.data, sample.body);
     assert.equal(event.type, sample.event);
-    if (!TYPED.has(sample.event)) return;
-    // A whole payload of a typed event is its schema's shape: strict mode and constructWebhookEvent read it.
+    // A whole payload is its event's schema shape: strict mode reads every one, and
+    // constructWebhookEvent the events it types.
     const strict = new sdk.Astrada({ environment: 'sandbox', accessToken: 't', webhookSecret: SECRET, strict: true });
     assert.equal(strict.webhooks.verify(body, headers).type, sample.event);
+    if (!TYPED.has(sample.event)) return;
     assert.equal(sdk.constructWebhookEvent(body, headers, SECRET).type, sample.event);
   });
 }
