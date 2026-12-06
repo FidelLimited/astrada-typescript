@@ -124,6 +124,10 @@
       "CONFIRMED": "confirmed",
       "NONE": "none"
     },
+    "BankTransactionDeletedReason": {
+      "PROVIDER_REMOVED": "provider_removed",
+      "DUPLICATE_RETIRED": "duplicate_retired"
+    },
     "BankTransactionEmissionType": {
       "EARLY_CLEARING": "early_clearing",
       "BANK_ONLY": "bank_only"
@@ -500,12 +504,22 @@
       "MEDIUM": "MEDIUM",
       "LOW": "LOW"
     },
+    "TransactionMatchDeletedReason": {
+      "BANK_TRANSACTION_RETIRED": "bank_transaction_retired",
+      "REMATCH_SUPERSEDED": "rematch_superseded"
+    },
     "TransactionMatchReasonType": {
       "AMOUNT": "Amount",
       "DATE": "Date",
       "MERCHANT": "Merchant",
       "REFERENCE_ID": "ReferenceId",
       "PRE_AUTH": "PreAuth"
+    },
+    "TransactionMatchSource": {
+      "PLAID": "Plaid",
+      "UPLOAD": "Upload",
+      "MASTERCARD_US": "MastercardUs",
+      "MASTERCARD_EU": "MastercardEu"
     },
     "TransactionMessageBankDataProvider": {
       "PLAID": "plaid",

@@ -28,8 +28,6 @@ export const BankAccountNoLinkReason = {
 export type BankAccountNoLinkReason = (typeof BankAccountNoLinkReason)[keyof typeof BankAccountNoLinkReason] | (string & {});
 
 /**
- * Banking API.
- *
  * Current state of the bank account.
  * - `active`: The account is connected and functioning normally.
  * - `auth_required`: The account requires re-authentication.
@@ -188,6 +186,16 @@ export const BankSubscriptionWebhookStatus = {
 export type BankSubscriptionWebhookStatus = (typeof BankSubscriptionWebhookStatus)[keyof typeof BankSubscriptionWebhookStatus] | (string & {});
 
 /**
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const BankTransactionDeletedReason = {
+    PROVIDER_REMOVED: 'provider_removed',
+    DUPLICATE_RETIRED: 'duplicate_retired',
+} as const;
+/** A value of `BankTransactionDeletedReason`, or a value newer than this SDK. */
+export type BankTransactionDeletedReason = (typeof BankTransactionDeletedReason)[keyof typeof BankTransactionDeletedReason] | (string & {});
+
+/**
  * Banking API.
  *
  * New values may be added: a value this SDK does not know is kept as sent (the type is open).
@@ -255,8 +263,6 @@ export const BankTransactionStatus = {
 export type BankTransactionStatus = (typeof BankTransactionStatus)[keyof typeof BankTransactionStatus] | (string & {});
 
 /**
- * Banking API.
- *
  * The type of transaction.
  * - `debit`: Money sent (outflow).
  * - `credit`: Money received (inflow).
@@ -1078,8 +1084,6 @@ export const TransactionExpand = {
 export type TransactionExpand = (typeof TransactionExpand)[keyof typeof TransactionExpand] | (string & {});
 
 /**
- * Banking API.
- *
  * The confidence level of the match.
  * - `HIGH`: Score >= 0.70
  * - `MEDIUM`: Score >= 0.50
@@ -1096,8 +1100,16 @@ export const TransactionMatchConfidence = {
 export type TransactionMatchConfidence = (typeof TransactionMatchConfidence)[keyof typeof TransactionMatchConfidence] | (string & {});
 
 /**
- * Banking API.
- *
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const TransactionMatchDeletedReason = {
+    BANK_TRANSACTION_RETIRED: 'bank_transaction_retired',
+    REMATCH_SUPERSEDED: 'rematch_superseded',
+} as const;
+/** A value of `TransactionMatchDeletedReason`, or a value newer than this SDK. */
+export type TransactionMatchDeletedReason = (typeof TransactionMatchDeletedReason)[keyof typeof TransactionMatchDeletedReason] | (string & {});
+
+/**
  * The matching factor type.
  *
  * New values may be added: a value this SDK does not know is kept as sent (the type is open).
@@ -1111,6 +1123,20 @@ export const TransactionMatchReasonType = {
 } as const;
 /** A value of `TransactionMatchReasonType`, or a value newer than this SDK. */
 export type TransactionMatchReasonType = (typeof TransactionMatchReasonType)[keyof typeof TransactionMatchReasonType] | (string & {});
+
+/**
+ * The bank data provider the transaction came from.
+ *
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const TransactionMatchSource = {
+    PLAID: 'Plaid',
+    UPLOAD: 'Upload',
+    MASTERCARD_US: 'MastercardUs',
+    MASTERCARD_EU: 'MastercardEu',
+} as const;
+/** A value of `TransactionMatchSource`, or a value newer than this SDK. */
+export type TransactionMatchSource = (typeof TransactionMatchSource)[keyof typeof TransactionMatchSource] | (string & {});
 
 /**
  * Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers.
