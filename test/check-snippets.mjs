@@ -5,7 +5,8 @@
 //   npm run test:snippets
 //
 // test/types/*.ts are checked the same way: type tests of the client (a `@ts-expect-error` line
-// fails the check when the line after it compiles). So are the cookbook recipes, examples/*.ts.
+// fails the check when the line after it compiles). So are the cookbook recipes, examples/*.ts, and
+// the API reference samples, examples/reference/*.ts.
 //
 // SNIPPETS_TYPESCRIPT names the compiler package in node_modules (default `typescript`); CI also runs
 // it with `typescript50` (TypeScript 5.0.4, the oldest version the README supports):
@@ -90,6 +91,16 @@ for (const name of readdirSync(examples).filter((n) => n.endsWith('.ts'))) {
   writeFileSync(path, readFileSync(join(examples, name), 'utf8'));
   sources.push(path);
   where.set(relative(work, path), `examples/${name}`);
+}
+
+// The API reference samples in examples/reference/, one whole program per operation.
+const reference = join(examples, 'reference');
+for (const name of readdirSync(reference).filter((n) => n.endsWith('.ts'))) {
+  const path = join(work, 'src', 'examples', 'reference', name);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, readFileSync(join(reference, name), 'utf8'));
+  sources.push(path);
+  where.set(relative(work, path), `examples/reference/${name}`);
 }
 
 writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'snippets', private: true, type: 'module' }));

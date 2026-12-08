@@ -1381,6 +1381,10 @@ Models:
 are exported as `types` (`types.Subaccount`) and from `@astrada.co/ts-astrada-sdk/types`. The SDK is generated
 from the Astrada API definition and follows its releases; new endpoints and fields arrive in minor versions.
 
+[examples/reference/](examples/reference/) has one short program per API operation: the TypeScript samples on
+the API reference pages. They use top-level `await`, so they need ES modules: run them with `tsx`, or set
+`"module": "nodenext"` (or `es2022`) in tsconfig.json.
+
 For AI agents and other tools, the same site serves
 [llms.txt](https://fidellimited.github.io/astrada-typescript/llms.txt) (an index of markdown copies of this
 README's sections and of the reference, in the llmstxt.org format) and
