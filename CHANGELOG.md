@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.1 (2026-12-08)
+
+- Maintenance release.
+
 ## 3.4.0 (2026-12-06)
 
 - feat: type every webhook event's payload
