@@ -14,14 +14,14 @@
  *          (sandbox or production, default sandbox), ASTRADA_SUBACCOUNT_ID.
  */
 import { pathToFileURL } from 'node:url';
-import { Astrada } from '@astrada.co/ts-astrada-sdk';
+import { Astrada, expanded } from '@astrada.co/ts-astrada-sdk';
 import type { CardSubscription } from '@astrada.co/ts-astrada-sdk/types';
 
 // cookbook:start ranking
 /** One card, as your page shows it. */
 export interface CardRow {
   cardId: string;
-  /** Absent when the subscription's card is missing or was deleted (its key is then missing from `_embedded`). */
+  /** Absent when the subscription's card is missing or was deleted (`expanded(subscription).card` is then undefined). */
   last4?: string;
   network?: string | null;
   expiry?: string;
@@ -53,7 +53,7 @@ export async function cardsWithState(astrada: Astrada, subaccountId: string): Pr
     if (current === undefined || better(subscription, current)) byCard.set(subscription.cardId, subscription);
   }
   return [...byCard.values()].map((subscription) => {
-    const card = subscription._embedded?.card;
+    const { card } = expanded(subscription); // undefined when the card is missing or was deleted
     return {
       cardId: subscription.cardId,
       last4: card?.last4digits,

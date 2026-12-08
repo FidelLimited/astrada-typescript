@@ -401,6 +401,31 @@ import { astrada } from './astrada.js';
 await astrada.sandbox.deleteSubaccount('6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b');
 ```
 
+## Read a transaction's messages
+
+A transaction lists its messages in `_links.messages`, one link per message.
+`astrada.transactions.messages(transaction)` reads each one with `transactionMessages.get`, one call at a time to
+stay clear of rate limits, and returns them in the order Astrada recorded them (`createdDateTime`, oldest first).
+A message whose `createdDateTime` cannot be read goes last. An error from a read is thrown as it is. It needs the
+`transaction-messages:read` scope.
+
+`messageIds(transaction)` gives only the ids, in link order: the last path segment of each link, whether the link
+is a full URL, a path or a bare string (a trailing slash is ignored, and the id is percent-decoded). A link with
+no readable id is skipped without an error and makes no call, so `messages` can return fewer messages than
+`_links.messages` has links. Transaction webhooks carry the messages
+already: see `webhookMessages` in [Receive webhooks](#receive-webhooks).
+
+```ts
+import { messageIds } from '@astrada.co/ts-astrada-sdk';
+import { astrada } from './astrada.js';
+
+const transaction = await astrada.transactions.get('9e1f3a2b-4c5d-4e6f-8a7b-0c1d2e3f4a5b');
+console.log(messageIds(transaction)); // the message ids, in link order
+for (const message of await astrada.transactions.messages(transaction)) {
+  console.log(message.createdDateTime, message.messageType, message.result, message.transactionAmount);
+}
+```
+
 ## Reading transaction times
 
 A transaction message's `dateTime` is the string the API sent, and what it holds depends on the card network.
@@ -588,12 +613,22 @@ Those payloads are `WebhookPayload<...>`: a key the payload does not list reads 
 adds later is still there, and code written for the JSON object these events had before still compiles. An event
 type newer than this SDK has the JSON object.
 
+**Messages on transaction webhooks.** `webhookMessages(event)` returns the messages a `transaction.created` or
+`transaction.updated` delivery carries under `_embedded.messages`, as `TransactionWebhookMessage` objects. Each is
+a projection of the message (its `id`, `messageType`, amounts and `superseded`), not the whole message
+`transactionMessages.get` returns. The list is empty when the delivery has no messages, for every other event
+type, and when the body has no list there. It never throws; it takes any verified event or a stored
+`{ type, data }`.
+
 ```ts
-import { Astrada } from '@astrada.co/ts-astrada-sdk';
+import { Astrada, webhookMessages } from '@astrada.co/ts-astrada-sdk';
 
 declare const astrada: Astrada;
 
 astrada.webhooks
+  .on('transaction.updated', (event) => {
+    for (const message of webhookMessages(event)) console.log(event.data.id, message.id, message.messageType);
+  })
   .on('banklink.completed', (event) => {
     for (const account of event.data.bankAccounts) console.log(event.data.bankLinkId, account.id, account.cardIds);
   })
@@ -660,15 +695,17 @@ transactions, even none, while `hasMore` is still true: page with `listAll` rath
 oldest first).
 
 **Expand.** `expand` inlines related resources under `_embedded` in the same response, so a transaction can carry
-its card, card subscription and cardholder without more calls.
+its card, card subscription and cardholder without more calls. `expanded(resource)` returns them as a plain object
+for a transaction, a card subscription or a card: `expanded(transaction).card` is a `Card` or `undefined`.
 
-- An embedded key is there only when you asked for it and the resource exists.
+- A key is absent when you did not ask for it, or when the resource does not exist (a card without cardholder
+  data, a card that was deleted, a transaction without a card), so check for `undefined` even when you asked.
 - It shows the resource's current values, except a cardholder's `corporate`, which is the one in effect on the
   transaction's date (its `networkToken` is always the current one).
 - Each expanded resource needs its own read scope (`cards:read`, `card-subscriptions:read`, `cardholder:read`).
 
 ```ts
-import { CardSubscriptionState } from '@astrada.co/ts-astrada-sdk';
+import { CardSubscriptionState, expanded } from '@astrada.co/ts-astrada-sdk';
 import { astrada } from './astrada.js';
 
 const subaccountId = '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b';
@@ -681,8 +718,7 @@ console.log(active.items.length, expiring.items.length);
 // Sort and expand: the oldest transactions first, each with its card and cardholder inlined.
 const page = await astrada.transactions.list({ subaccountId, order: 'asc', expand: ['card', 'cardholder'], limit: 10 });
 for (const transaction of page.items) {
-  const card = transaction._embedded?.card; // undefined when not expanded or the card is gone
-  const cardholder = transaction._embedded?.cardholder;
+  const { card, cardholder } = expanded(transaction); // undefined when not expanded or the resource is gone
   console.log(transaction.id, card?.last4digits, cardholder?.lastName, cardholder?.corporate?.legalEntity?.name);
 }
 ```
@@ -1199,20 +1235,17 @@ Models:
 - [CardEmbedded](docs/CardEmbedded.md)
 - [CardLinks](docs/CardLinks.md)
 - [CardList](docs/CardList.md)
-- [CardListEmbedded](docs/CardListEmbedded.md)
 - [CardSubscription](docs/CardSubscription.md)
 - [CardSubscriptionDeactivationReason](docs/CardSubscriptionDeactivationReason.md)
 - [CardSubscriptionEmbedded](docs/CardSubscriptionEmbedded.md)
 - [CardSubscriptionLinks](docs/CardSubscriptionLinks.md)
 - [CardSubscriptionList](docs/CardSubscriptionList.md)
-- [CardSubscriptionListEmbedded](docs/CardSubscriptionListEmbedded.md)
 - [CardSubscriptionUpdateParams](docs/CardSubscriptionUpdateParams.md)
 - [CardSubscriptionWebhookPayload](docs/CardSubscriptionWebhookPayload.md)
 - [CardSubscriptionWebhookPayloadLinks](docs/CardSubscriptionWebhookPayloadLinks.md)
 - [CardVerification](docs/CardVerification.md)
 - [CardVerificationLinks](docs/CardVerificationLinks.md)
 - [CardVerificationList](docs/CardVerificationList.md)
-- [CardVerificationListEmbedded](docs/CardVerificationListEmbedded.md)
 - [CardVerificationUnlockParams](docs/CardVerificationUnlockParams.md)
 - [CardVerificationUnlockResult](docs/CardVerificationUnlockResult.md)
 - [Cardholder](docs/Cardholder.md)
@@ -1246,7 +1279,6 @@ Models:
 - [EnrollmentLinkDetail](docs/EnrollmentLinkDetail.md)
 - [EnrollmentLinkForbiddenProblem](docs/EnrollmentLinkForbiddenProblem.md)
 - [EnrollmentLinkList](docs/EnrollmentLinkList.md)
-- [EnrollmentLinkListEmbedded](docs/EnrollmentLinkListEmbedded.md)
 - [EnrollmentLinkListValidationProblem](docs/EnrollmentLinkListValidationProblem.md)
 - [EnrollmentLinkNotFoundProblem](docs/EnrollmentLinkNotFoundProblem.md)
 - [EnrollmentLinkRateLimitedProblem](docs/EnrollmentLinkRateLimitedProblem.md)
@@ -1305,7 +1337,6 @@ Models:
 - [NetworkBulkFeedCreateParams](docs/NetworkBulkFeedCreateParams.md)
 - [NetworkBulkFeedCreateVisa](docs/NetworkBulkFeedCreateVisa.md)
 - [NetworkBulkFeedList](docs/NetworkBulkFeedList.md)
-- [NetworkBulkFeedListEmbedded](docs/NetworkBulkFeedListEmbedded.md)
 - [NetworkBulkFeedUpdateParams](docs/NetworkBulkFeedUpdateParams.md)
 - [NetworkBulkFeedWebhookPayload](docs/NetworkBulkFeedWebhookPayload.md)
 - [NetworkBulkFeeds](docs/NetworkBulkFeeds.md)
@@ -1334,7 +1365,6 @@ Models:
 - [SubaccountEnrollmentPolicy](docs/SubaccountEnrollmentPolicy.md)
 - [SubaccountLinks](docs/SubaccountLinks.md)
 - [SubaccountList](docs/SubaccountList.md)
-- [SubaccountListEmbedded](docs/SubaccountListEmbedded.md)
 - [SubaccountNetworkBlockedCardsValue](docs/SubaccountNetworkBlockedCardsValue.md)
 - [SubaccountUpdateParams](docs/SubaccountUpdateParams.md)
 - [SubaccountUpdateResult](docs/SubaccountUpdateResult.md)
@@ -1344,7 +1374,6 @@ Models:
 - [TransactionEmbedded](docs/TransactionEmbedded.md)
 - [TransactionLinks](docs/TransactionLinks.md)
 - [TransactionList](docs/TransactionList.md)
-- [TransactionListEmbedded](docs/TransactionListEmbedded.md)
 - [TransactionMatchCreatedWebhookPayload](docs/TransactionMatchCreatedWebhookPayload.md)
 - [TransactionMatchCreatedWebhookPayloadCardTransaction](docs/TransactionMatchCreatedWebhookPayloadCardTransaction.md)
 - [TransactionMatchCreatedWebhookPayloadMatch](docs/TransactionMatchCreatedWebhookPayloadMatch.md)
@@ -1370,7 +1399,6 @@ Models:
 - [WebhookCreateParams](docs/WebhookCreateParams.md)
 - [WebhookCreateResult](docs/WebhookCreateResult.md)
 - [WebhookList](docs/WebhookList.md)
-- [WebhookListEmbedded](docs/WebhookListEmbedded.md)
 - [WebhookListLinks](docs/WebhookListLinks.md)
 - [WebhookUpdateParams](docs/WebhookUpdateParams.md)
 

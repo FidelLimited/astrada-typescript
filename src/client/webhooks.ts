@@ -131,6 +131,34 @@ export type AstradaWebhookEvent =
 /** A handler for one event type, or for every event (`'*'`). */
 export type WebhookHandler<K extends string> = (event: WebhookDelivery<K, WebhookData<K>>) => unknown | Promise<unknown>;
 
+/**
+ * The messages a `transaction.created` or `transaction.updated` delivery carries under
+ * `_embedded.messages`, as sent: each one a projection of the transaction message (its `id`,
+ * `messageType`, amounts, `superseded` and so on), not the whole message `transactionMessages.get`
+ * returns. Entries that are not objects are dropped. An empty list when the delivery has none, for
+ * every other event type, and when `_embedded.messages` is not a list. It never throws: a body that
+ * does not fit is read as far as it goes, as `data` is.
+ *
+ * Takes the event `verify`, `handle` or a handler gets, or any `{ type, data }` you stored.
+ *
+ * ```ts
+ * astrada.webhooks.on('transaction.updated', (event) => {
+ *   for (const message of webhookMessages(event)) console.log(message.id, message.messageType);
+ * });
+ * ```
+ */
+export function webhookMessages(event: { type: string; data: unknown } | null | undefined): TransactionWebhookMessage[] {
+    if (event?.type !== 'transaction.created' && event?.type !== 'transaction.updated') return [];
+    const data = event.data as { _embedded?: unknown } | null | undefined;
+    const embedded = data !== null && typeof data === 'object' ? data._embedded : undefined;
+    const messages = embedded !== null && typeof embedded === 'object' ? (embedded as { messages?: unknown }).messages : undefined;
+    if (!Array.isArray(messages)) return [];
+    // Only objects can be messages; anything else in the list is dropped, so `message.id` is safe.
+    return messages.filter(
+        (message): message is TransactionWebhookMessage => message !== null && typeof message === 'object' && !Array.isArray(message),
+    );
+}
+
 function header(headers: WebhookHeaders, name: string): string | undefined {
     if (typeof (headers as { get?: unknown }).get === 'function') {
         return (headers as { get(name: string): string | null }).get(name) ?? undefined;

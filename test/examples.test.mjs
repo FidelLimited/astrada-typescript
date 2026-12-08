@@ -598,16 +598,14 @@ recipe(R6, 'reads every page; for each transaction its messages, in recorded ord
 });
 
 recipe(R6, 'a cap stops reading pages; message ids come from links in either shape', async () => {
-  const { transactionsWithMessages, messageIdOf } = await load(R6);
-  const { astrada, calls } = transactionsClient();
+  const { transactionsWithMessages } = await load(R6);
+  const { astrada, fetchApi, calls } = transactionsClient();
   const ids = [];
   for await (const { transaction: t } of transactionsWithMessages(astrada, SUBACCOUNT, 1)) ids.push(t.id);
   assert.deepEqual(ids, ['t1']);
   assert.deepEqual(calls(), ['login', 'listTransactions', 'getTransactionMessage', 'getTransactionMessage']);
-
-  assert.equal(messageIdOf('/transaction-messages/abc'), 'abc');
-  assert.equal(messageIdOf({ href: 'https://api.example/transaction-messages/def?x=1' }), 'def');
-  assert.throws(() => messageIdOf({ href: '' }), /No message id/);
+  // t1's first link is a bare path string and its second a { href } object (transaction() above).
+  assert.deepEqual(fetchApi.calls.filter((c) => c.operationId === 'getTransactionMessage').map((c) => c.params.transactionMessageId), ['m-clear', 'm-auth']);
 });
 
 // A recipe runs its demo only when started directly: importing one starts no server and reads no

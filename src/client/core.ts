@@ -24,6 +24,12 @@ export interface Operation {
     readonly body?: boolean;
     /** Query parameters the API requires (the client's names). */
     readonly requiredQuery?: readonly string[];
+    /**
+     * List query parameters the API reads as one comma-separated value (the client's names): those
+     * declared `style: form` with `explode: false`, such as `expand`. Any other list is sent as one
+     * pair per item.
+     */
+    readonly commaQuery?: readonly string[];
     /** The API requires a body. */
     readonly bodyRequired?: boolean;
     /** The body's required top-level fields, or per discriminator value for a oneOf body. */
@@ -227,7 +233,21 @@ export class ClientCore extends BaseAPI {
                 if (wire === undefined) {
                     throw new RangeError(`${op.id} has no parameter "${name}" (it takes ${Object.keys(op.query).join(', ') || 'none'})`);
                 }
-                // A list is sent as one pair per item (querystring in src/runtime.ts).
+                if (Array.isArray(value) && op.commaQuery?.includes(name)) {
+                    // One pair, the items joined with commas (`expand=card,cardholder`): the API
+                    // refuses a repeated key for these. An empty list sends no pair at all
+                    // (`expand=` would ask for an empty value), and an item holding a comma is
+                    // refused, since the API would read it as two items.
+                    if (value.length === 0) continue;
+                    const items = value.map(String);
+                    const withComma = items.find((item) => item.includes(','));
+                    if (withComma !== undefined) {
+                        throw new RangeError(`${op.id}: ${name} item ${JSON.stringify(withComma)} holds a comma, which the API reads as a separator`);
+                    }
+                    query[wire] = items.join(',');
+                    continue;
+                }
+                // Any other list is sent as one pair per item (querystring in src/runtime.ts).
                 query[wire] = value as HTTPQuery[string];
             }
         }

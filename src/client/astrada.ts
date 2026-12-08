@@ -10,7 +10,9 @@
  */
 import { Configuration, type ConfigurationParameters } from '../runtime.js';
 import type * as S from './sandbox-types.js';
+import type * as T from './types.js';
 import { ClientCore, type RequestOptions } from './core.js';
+import { messageIds } from './helpers.js';
 import {
     BankAccountsResource,
     BankLinksResource,
@@ -28,7 +30,7 @@ import {
     SubaccountsResource,
     TransactionMatchesResource,
     TransactionMessagesResource,
-    TransactionsResource,
+    TransactionsResource as GeneratedTransactions,
 } from './resources.js';
 import { WebhooksResource } from './webhooks.js';
 
@@ -77,6 +79,54 @@ export class SandboxResource extends GeneratedSandbox {
     };
 }
 
+/** The time a message was recorded, for sorting; a time that cannot be read sorts last. */
+function recordedAt(message: T.TransactionMessage): number {
+    const time = typeof message?.createdDateTime === 'string' ? Date.parse(message.createdDateTime) : NaN;
+    return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time;
+}
+
+/** `astrada.transactions`: the transaction calls, plus `messages` to read a transaction's messages. */
+export class TransactionsResource extends GeneratedTransactions {
+    private readonly messageReads = new TransactionMessagesResource(this.client);
+
+    /**
+     * Reads the messages a transaction's `_links.messages` lists (see `messageIds`), one call to
+     * `transactionMessages.get` per message, one at a time so a long list stays clear of rate limits.
+     * Returns them in the order Astrada recorded them (`createdDateTime`, oldest first); a message
+     * whose time cannot be read goes last, and messages with the same time keep their link order. An
+     * error from a read is thrown as it is, and the remaining messages are not read. A link with no
+     * readable id is skipped and makes no call, so the result can hold fewer messages than
+     * `_links.messages` has links.
+     *
+     * `options` goes to each read, so `timeoutMs` and retries apply per message, not to the whole
+     * call: N links can take up to N times the timeout. To stop the whole call, pass a `signal`.
+     *
+     * Needs the `transaction-messages:read` scope.
+     *
+     * ```ts
+     * const transaction = await astrada.transactions.get(id);
+     * for (const message of await astrada.transactions.messages(transaction)) {
+     *   console.log(message.messageType, message.transactionAmount);
+     * }
+     * ```
+     */
+    // An arrow property on purpose: `const { messages } = astrada.transactions` keeps working.
+    readonly messages = async (
+        transaction: Pick<T.Transaction, '_links'>,
+        options?: RequestOptions,
+    ): Promise<T.TransactionMessage[]> => {
+        const messages: T.TransactionMessage[] = [];
+        for (const id of messageIds(transaction)) {
+            messages.push(await this.messageReads.get(id, options));
+        }
+        // Array.prototype.sort is stable, so equal times keep their link order.
+        return messages
+            .map((message) => ({ message, at: recordedAt(message) }))
+            .sort((a, b) => (a.at === b.at ? 0 : a.at < b.at ? -1 : 1))
+            .map(({ message }) => message);
+    };
+}
+
 /** The Astrada API client. One per set of credentials; it caches the login token. */
 export class Astrada {
     /** The configuration behind this client (environment, credentials, timeouts, retries). */
@@ -117,6 +167,8 @@ export class Astrada {
         this.enrollmentLinks = new EnrollmentLinksResource(core);
         this.networkBulkFeeds = new NetworkBulkFeedsResource(core);
         this.networkBulkEnrollments = new NetworkBulkEnrollmentsResource(core);
+        // TransactionsResource is the subclass above (it adds `messages`), not the generated
+        // class, which is imported as GeneratedTransactions.
         this.transactions = new TransactionsResource(core);
         this.transactionMessages = new TransactionMessagesResource(core);
         this.webhooks = new WebhooksResource(core, { secret: webhookSecret, strict: strict === true });
