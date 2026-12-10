@@ -4,8 +4,8 @@
  * A transaction is the summary (status, amounts, merchant). Its messages are what the card
  * network sent: the authorization, then the clearing, a reversal or a refund. This reads every
  * transaction of a subaccount, page by page (newest first: `order: 'desc'`, by `createdAt`), and
- * for each one fetches the messages its `_links.messages` lists, in the order Astrada recorded
- * them (`createdDateTime`).
+ * for each one fetches the messages its `_links.messages` lists with `astrada.transactions.messages`,
+ * which returns them in the order Astrada recorded them (`createdDateTime`).
  *
  * A message's `dateTime` is the network's own value: Mastercard sends the merchant's local time
  * with no time zone, and clearings often carry 23:59:59 on their date. Read it with
@@ -25,18 +25,13 @@ import { Astrada, TransactionDateTime } from '@astrada.co/ts-astrada-sdk';
 import type { Transaction, TransactionMessage } from '@astrada.co/ts-astrada-sdk/types';
 
 // cookbook:start message-ids
+// The message ids are the last path segment of each `_links.messages` link. `messageIds(transaction)`
+// gives them in link order, so this code parses no URLs; `astrada.transactions.messages` uses it.
+
 /** One transaction and its messages. */
 export interface TransactionWithMessages {
   transaction: Transaction;
   messages: TransactionMessage[];
-}
-
-/** The message id at the end of a link. A link is `{ href }`; a bare path string is read too. */
-export function messageIdOf(link: { href: string } | string): string {
-  const href = typeof link === 'string' ? link : link.href;
-  const id = href.split('?')[0]!.split('/').filter(Boolean).pop();
-  if (!id) throw new Error(`No message id in link ${href}`);
-  return id;
 }
 
 // cookbook:end message-ids
@@ -51,17 +46,9 @@ export async function* transactionsWithMessages(
   maxTransactions?: number,
 ): AsyncGenerator<TransactionWithMessages> {
   for await (const transaction of astrada.transactions.listAll({ subaccountId, order: 'desc', limit: 50 }, { maxItems: maxTransactions })) {
-    const messages: TransactionMessage[] = [];
-    // One call per message, one at a time, which stays well clear of rate limits.
-    for (const link of transaction._links?.messages ?? []) {
-      messages.push(await astrada.transactionMessages.get(messageIdOf(link)));
-    }
-    // A message without a readable createdDateTime goes last rather than upsetting the sort.
-    const time = (message: TransactionMessage) => {
-      const parsed = Date.parse(message.createdDateTime);
-      return Number.isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
-    };
-    messages.sort((a, b) => time(a) - time(b));
+    // One call per message, one at a time, which stays well clear of rate limits. The messages come
+    // back oldest first by createdDateTime; one without a readable createdDateTime goes last.
+    const messages = await astrada.transactions.messages(transaction);
     yield { transaction, messages };
   }
 }

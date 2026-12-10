@@ -64,6 +64,64 @@ test('C4: path parameters are encoded', async () => {
   assert.equal(api()[0].url, 'https://api.sandbox.astrada.co/subaccounts/a%2Fb');
 });
 
+// `expand` is declared `style: form, explode: false`: one comma-separated value. The API refuses a
+// repeated `expand` key with 400 (api-spec expand-transaction.yaml).
+test('expand is sent as one comma-separated value on every operation that takes it', async () => {
+  const { astrada, api } = client((r) => json(r.url.includes(ID) ? { id: ID } : { _embedded: {}, _links: { self: { href: '/' } } }));
+  const calls = [
+    ['transactions', (expand) => astrada.transactions.list({ expand })],
+    [`transactions/${ID}`, (expand) => astrada.transactions.get(ID, { expand })],
+    ['cards', (expand) => astrada.cards.list({ expand })],
+    [`cards/${ID}`, (expand) => astrada.cards.get(ID, { expand })],
+    ['card-subscriptions', (expand) => astrada.cardSubscriptions.list({ expand })],
+    [`card-subscriptions/${ID}`, (expand) => astrada.cardSubscriptions.get(ID, { expand })],
+  ];
+  const cases = [
+    [['cardholder'], 'expand=cardholder'],
+    [['card', 'cardholder'], 'expand=card%2Ccardholder'],
+    [['cardSubscription', 'card', 'cardholder'], 'expand=cardSubscription%2Ccard%2Ccardholder'],
+  ];
+  const expected = [];
+  for (const [path, call] of calls) {
+    for (const [expand, query] of cases) {
+      await call(expand);
+      expected.push(`https://api.sandbox.astrada.co/${path}?${query}`);
+    }
+  }
+  assert.deepEqual(api().map((c) => c.url), expected);
+});
+
+test('expand keeps its place among the other query parameters, and paging keeps it', async () => {
+  const page = (next) => json({ _embedded: { transactions: [{ id: ID }] }, _links: { self: { href: '/transactions' }, ...(next ? { next: { href: `/transactions?cursor=${next}` } } : {}) } });
+  const { astrada, api } = client((r) => page(r.url.includes('cursor=') ? undefined : 'c2'));
+  const all = [];
+  for await (const t of astrada.transactions.listAll({ subaccountId: ID, expand: ['card', 'cardholder'], limit: 1 })) all.push(t);
+  assert.equal(all.length, 2);
+  assert.deepEqual(api().map((c) => c.url), [
+    `https://api.sandbox.astrada.co/transactions?subaccountId=${ID}&expand=card%2Ccardholder&limit=1`,
+    `https://api.sandbox.astrada.co/transactions?subaccountId=${ID}&expand=card%2Ccardholder&limit=1&cursor=c2`,
+  ]);
+});
+
+test('an empty expand list sends no expand pair, and an item holding a comma is refused', async () => {
+  const { astrada, api } = client(() => json({ id: ID }));
+  await astrada.transactions.get(ID, { expand: [] });
+  assert.equal(api()[0].url, `https://api.sandbox.astrada.co/transactions/${ID}`);
+  await assert.rejects(
+    astrada.transactions.get(ID, { expand: ['card,cardholder'] }),
+    (e) => e instanceof RangeError && /expand item "card,cardholder" holds a comma/.test(e.message),
+  );
+  assert.equal(api().length, 1);
+});
+
+test('a list parameter not marked commaQuery is still sent as one pair per item', async () => {
+  const { core: c, calls } = core(() => json({ id: ID }));
+  const op = { ...OPERATIONS.GetTransaction, id: 'GetTransactionExploded', commaQuery: undefined };
+  await c.call(op, [ID], { expand: ['card', 'cardholder'] });
+  assert.equal(calls[0].url, `https://api.sandbox.astrada.co/transactions/${ID}?expand=card&expand=cardholder`);
+  assert.deepEqual(OPERATIONS.GetTransaction.commaQuery, ['expand']);
+});
+
 // C1, paginate
 
 test('C1: a cursor list page has items, hasMore, nextCursor and raw', async () => {

@@ -1,6 +1,8 @@
 
 # TransactionListEmbedded
 
+The raw response shape that list calls unwrap: the `_embedded` object of a TransactionList answer, which holds the `transactions` array. The client's `list` and `listAll` return those items as `items`, so code that uses them does not need this type. It stays exported so code that names it keeps compiling.
+
 ## Properties
 
 ### `transactions`

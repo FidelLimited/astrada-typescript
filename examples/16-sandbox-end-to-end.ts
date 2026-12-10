@@ -51,6 +51,7 @@ import {
   WebhookPayloadError,
   WebhookVerificationError,
   type AstradaWebhookEvent,
+  webhookMessages,
 } from '@astrada.co/ts-astrada-sdk';
 import type { WebhookEventTypes } from '@astrada.co/ts-astrada-sdk/types';
 
@@ -379,12 +380,6 @@ export function newVisaReference(): string {
 
 const text = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
 
-/** The messages a transaction webhook embeds. */
-function messagesOf(data: Record<string, unknown>): Record<string, unknown>[] {
-  const embedded = data._embedded as { messages?: Record<string, unknown>[] } | undefined;
-  return embedded?.messages ?? [];
-}
-
 /** Says, in a few words, which part of the run a delivery belongs to. */
 export function joinOf(delivery: Delivery, state: RunState): string {
   const d = delivery.data;
@@ -404,7 +399,7 @@ export function joinOf(delivery: Delivery, state: RunState): string {
       const which = d.id === state.cardTransactionId ? 'test card purchase'
         : d.id === state.bankAuthTransactionId ? '200.00 authorization'
           : d.network === 'OPEN_BANKING' ? 'bank-only movement' : 'transaction';
-      const settledBy = messagesOf(d).find((m) => m.bankData);
+      const settledBy = webhookMessages(delivery).find((m) => m.bankData);
       const bank = settledBy ? `, bank posting ${String((settledBy.bankData as Record<string, unknown>).bankTransactionId)}` : '';
       return `${which} on ${card(d.cardId)}, ${String(d.status)}${bank}`;
     }
@@ -465,8 +460,8 @@ export async function runSandboxEndToEnd(astrada: Astrada, options: RunOptions):
     if (!expectation.seen) missing.push(label);
     return expectation.seen;
   };
-  const ofType = (type: string, test: (data: Record<string, unknown>) => boolean = () => true) =>
-    (d: Delivery) => d.type === type && d.subaccountId === state.subaccountId && test(d.data);
+  const ofType = (type: string, test: (data: Record<string, unknown>, delivery: Delivery) => boolean = () => true) =>
+    (d: Delivery) => d.type === type && d.subaccountId === state.subaccountId && test(d.data, d);
   const aborted = () => options.signal?.aborted === true;
 
   try {
@@ -522,8 +517,8 @@ export async function runSandboxEndToEnd(astrada: Astrada, options: RunOptions):
         merchant: { name: 'NORTHWIND CAFE', mcc: '5814', city: 'SEATTLE', country: 'USA' },
       });
       const created = await expect('transaction.created (PENDING, test card)', 'sandbox-api.mdx:198',
-        ofType('transaction.created', (d) =>
-          messagesOf(d).some((m) => m.id === auth.messageId) || (d.cardId === state.testCardId && d.status === 'PENDING')));
+        ofType('transaction.created', (d, delivery) =>
+          webhookMessages(delivery).some((m) => m.id === auth.messageId) || (d.cardId === state.testCardId && d.status === 'PENDING')));
       await expect('transactionmessage.created (authorization, test card)', 'sandbox-api.mdx:122',
         ofType('transactionmessage.created', (d) => d.id === auth.messageId));
       state.cardTransactionId = text(created?.data.id);
@@ -603,7 +598,7 @@ export async function runSandboxEndToEnd(astrada: Astrada, options: RunOptions):
         ofType('transactionmessage.created', (d) => d.messageType === 'FINL_ADVC' && Boolean(d.bankData) && d.approvalCode == null));
 
       // The match as a webhook: ask for it for the posting that settled the authorization.
-      const fromWebhook = messagesOf(settled?.data ?? {}).find((m) => m.bankData);
+      const fromWebhook = webhookMessages(settled).find((m) => m.bankData);
       state.matchedBankTransactionId = text((fromWebhook?.bankData as Record<string, unknown> | undefined)?.bankTransactionId);
       if (state.matchedBankTransactionId === undefined) {
         for await (const posting of astrada.bankTransactions.listAll(subaccount.id)) {

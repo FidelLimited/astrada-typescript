@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.0 (2026-12-08)
+
+- fix: send expand as one comma-separated value
+- feat: read message links and expanded resources without parsing
+
 ## 3.4.1 (2026-12-08)
 
 - Maintenance release.

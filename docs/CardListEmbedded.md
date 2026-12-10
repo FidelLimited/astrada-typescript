@@ -1,6 +1,8 @@
 
 # CardListEmbedded
 
+The raw response shape that list calls unwrap: the `_embedded` object of a CardList answer, which holds the `cards` array. The client's `list` and `listAll` return those items as `items`, so code that uses them does not need this type. It stays exported so code that names it keeps compiling.
+
 ## Properties
 
 ### `cards`

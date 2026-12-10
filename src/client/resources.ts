@@ -32,6 +32,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
       "offset": "offset",
       "expand": "expand"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "list": {
       "style": "hal",
       "itemsKey": "cardSubscriptions"
@@ -52,6 +55,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
     "query": {
       "expand": "expand"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "response": {
       "$ref": "#/components/schemas/card-subscription"
     }
@@ -144,6 +150,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
       "limit": "limit",
       "offset": "offset"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "list": {
       "style": "hal",
       "itemsKey": "cards"
@@ -164,6 +173,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
     "query": {
       "expand": "expand"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "response": {
       "$ref": "#/components/schemas/card"
     }
@@ -551,6 +563,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
       "order": "order",
       "expand": "expand"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "list": {
       "style": "hal",
       "itemsKey": "transactions"
@@ -571,6 +586,9 @@ export const OPERATIONS: { readonly [id: string]: Operation } = {
     "query": {
       "expand": "expand"
     },
+    "commaQuery": [
+      "expand"
+    ],
     "response": {
       "$ref": "#/components/schemas/transaction"
     }
