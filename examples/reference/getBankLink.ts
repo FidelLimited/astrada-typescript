@@ -17,6 +17,6 @@ const astrada = new Astrada({
   clientSecret: process.env.ASTRADA_CLIENT_SECRET!,
 });
 
-const bankLink = await astrada.bankLinks.get('lumen-freight-bank-link-1');
+const bankLink = await astrada.bankLinks.get('lumen-freight-bank-link-0001');
 console.log(bankLink.state);
 // endregion sample

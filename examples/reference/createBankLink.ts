@@ -18,7 +18,7 @@ const astrada = new Astrada({
 });
 
 const bankLink = await astrada.bankLinks.create({
-  id: 'lumen-freight-bank-link-1',
+  id: 'lumen-freight-bank-link-0001',
   subaccountId: '11111111-1111-4111-8111-111111111111',
 });
 // Open the hosted link in a browser to connect the bank.

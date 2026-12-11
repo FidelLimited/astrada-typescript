@@ -17,6 +17,6 @@ const astrada = new Astrada({
   clientSecret: process.env.ASTRADA_CLIENT_SECRET!,
 });
 
-await astrada.bankLinks.delete('lumen-freight-bank-link-1');
+await astrada.bankLinks.delete('lumen-freight-bank-link-0001');
 console.log('Bank link deleted');
 // endregion sample

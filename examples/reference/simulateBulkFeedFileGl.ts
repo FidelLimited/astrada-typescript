@@ -19,7 +19,7 @@ const astrada = new Astrada({
 });
 
 await astrada.sandbox.simulateBulkFeedFileGl({
-  networkReference: 'R12345',
+  networkReference: 'R123456',
   cardCount: 3,
   transactionsPerCard: 2,
 });

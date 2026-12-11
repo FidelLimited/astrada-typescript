@@ -55,15 +55,15 @@ export interface SelfLinks {
 }
 
 /**
- * The legal entity the card belongs to in the card network's company hierarchy. Visa VCF: the hierarchy node directly under the root. Mastercard SmartData: the corporation the card is filed under. American Express: the legal company the card is issued under (the Basic Control Account is a division within a company, not a legal entity, and is not used here). Present only when the card network supplies one; absent otherwise, never null. `id` and `name` are each present only when the network supplies them, and at least one of them is always present. Once set it is kept until the network sends a new one. The same entity sent again with a field left out keeps that field: entities match on `id` when both have one, otherwise on `name`; a different entity replaces the stored one entirely. When the cardholder is embedded on a transaction, this is the value as of the transaction's date (see `corporate`).
+ * The legal entity the card belongs to in the card network's company hierarchy. What it is, and which fields it has, depends on the network. Visa VCF: the hierarchy node directly under the root, with an `id` and a `name`. Mastercard SmartData: the corporation (`CorporateEntity`) the card is filed under, by its registered name, with a `name` only. It never has an `id`: the corporation number is the company ID and is returned as `corporate.id`. American Express: the legal company the card is issued under, with a `name` only (the Basic Control Account is a division within a company, not a legal entity, and is not used here). Visa VBDS: not sent. Do not require `id`: to group or key cards by company, use `corporate.id`, which every network sends when the feed has a company ID (it is `null` otherwise), and use `name` as a label. Present only when the card network supplies one; absent otherwise, never null. `id` and `name` are each present only when the network supplies them, and at least one of them is always present. Once set it is kept until the network sends a new one. The same entity sent again with a field left out keeps that field: entities match on `id` when both have one, otherwise on `name`; a different entity replaces the stored one entirely. When the cardholder is embedded on a transaction, this is the value as of the transaction's date (see `corporate`).
  */
 export interface CardholderCorporateLegalEntity {
     /**
-     * The network's identifier for the legal entity, an opaque string. Present only when the network supplies one (Visa VCF currently always does; Mastercard SmartData files usually carry none and American Express files never do); absent otherwise, never null. Filter by `legalEntityName` when it is absent.
+     * The network's identifier for the legal entity, an opaque string. Present only when the network supplies one: Visa VCF always does; Mastercard SmartData and American Express never do. Absent otherwise, never null. Filter by `legalEntityName` when it is absent.
      */
     id?: string;
     /**
-     * The legal entity's name as provided by the card network. Present only when the network supplies a name (Visa VCF and Mastercard SmartData currently always do; American Express sends the legal company name; when the file leaves it blank, `legalEntity` is omitted entirely); absent otherwise, never null. Filter by `legalEntityId` when it is absent.
+     * The legal entity's name as provided by the card network: the hierarchy node's description for Visa VCF, the corporation's registered name for Mastercard SmartData, and the legal company name for American Express. Present only when the network supplies a name; absent otherwise, never null. Visa VCF, Mastercard SmartData and American Express currently always send it: when they have no name for the card, `legalEntity` is omitted entirely. Filter by `legalEntityId` when it is absent.
      */
     name?: string;
 }
@@ -86,7 +86,7 @@ export interface CardholderCorporate {
      * The **company ID**: the identifier the bank or card network gives the cardholder's company in the network bulk feed. Every card from the same company carries the same value, so it is the field to group cards by company.
      *
      * - **Visa (VCF and VBDS)**: the company ID, the `C` in the feed's RPIC network reference (`RegionId_ProcessorId_IssuerId_CompanyId`), always its last segment. For the feed `1_123_45_6789` (or the VCF PIC form `123_45_6789`), `corporate.id` is `6789`.
-     * - **Mastercard (SmartData)**: the company ID from the file, which Mastercard calls the corporation number.
+     * - **Mastercard (SmartData)**: the company ID from the file, which Mastercard calls the corporation number. It is never repeated as `legalEntity.id` (SmartData's `legalEntity` has a `name` only), so use `corporate.id` to key these cards by company.
      * - **American Express**: the company ID, the 6-digit corporate ID (CID), such as `014640`. For a feed whose network reference is the CID, `corporate.id` is that same value.
      *
      * `null` when the feed does not supply one. The legal entity within the company is in `legalEntity`.
@@ -3414,8 +3414,8 @@ export interface NetworkBulkFeedWebhookPayload {
      * The feed's delivery rail at the time of the transition. `null` while a `VISA` feed
      * created without a type is still discovering its rail; the `submitted` to `active`
      * transition carries the rail that confirmed (`VBDS` or `VCF`). Sent on every delivery
-     * since late September 2026; a delivery from before then may not include it, for
-     * example when it is resent.
+     * since 2026-09-24; a delivery from before then may not include it, for example when
+     * it is resent.
      */
     type?: "GL" | "SMARTDATA" | "VBDS" | "VCF" | (string & {}) | null;
     /**

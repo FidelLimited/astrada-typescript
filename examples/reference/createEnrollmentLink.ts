@@ -22,6 +22,7 @@ const link = await astrada.enrollmentLinks.create({
   kind: 'cardholder',
   customerReferenceId: '12121212-1212-4212-8212-121212121212',
   organizationName: 'Lumen Freight',
+  platformName: 'Northwind Travel',
 });
 console.log(link.url);
 // endregion sample

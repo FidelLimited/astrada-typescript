@@ -24,7 +24,7 @@ const enrollment = await astrada.networkBulkEnrollments.create({
   company: { legalName: 'Lumen Freight Inc.' },
   cardAdmin: { name: 'Ada Okafor', email: 'ada.okafor@lumenfreight.example' },
   outreach: 'astrada',
-  consent: { accepted: true, version: 'kickoff-consent-v1' },
+  consent: { accepted: true, version: 'kickoff-consent-v2' },
 });
 console.log(enrollment.state);
 // endregion sample

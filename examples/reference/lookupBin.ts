@@ -17,6 +17,7 @@ const astrada = new Astrada({
   clientSecret: process.env.ASTRADA_CLIENT_SECRET!,
 });
 
+// A BIN is the first 6 to 11 digits of a card number; send more for a closer match.
 const info = await astrada.binLookup.lookup({ bin: '424242' });
 console.log(info.network, info.fundingType);
 // endregion sample
