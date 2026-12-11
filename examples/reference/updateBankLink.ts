@@ -17,7 +17,7 @@ const astrada = new Astrada({
   clientSecret: process.env.ASTRADA_CLIENT_SECRET!,
 });
 
-const bankLink = await astrada.bankLinks.update('lumen-freight-bank-link-1', {
+const bankLink = await astrada.bankLinks.update('lumen-freight-bank-link-0001', {
   state: 'completed',
 });
 console.log(bankLink.state);

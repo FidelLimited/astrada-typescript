@@ -46,7 +46,7 @@ export interface CardholderCorporate {
      * The **company ID**: the identifier the bank or card network gives the cardholder's company in the network bulk feed. Every card from the same company carries the same value, so it is the field to group cards by company.
      * 
      * - **Visa (VCF and VBDS)**: the company ID, the `C` in the feed's RPIC network reference (`RegionId_ProcessorId_IssuerId_CompanyId`), always its last segment. For the feed `1_123_45_6789` (or the VCF PIC form `123_45_6789`), `corporate.id` is `6789`.
-     * - **Mastercard (SmartData)**: the company ID from the file, which Mastercard calls the corporation number.
+     * - **Mastercard (SmartData)**: the company ID from the file, which Mastercard calls the corporation number. It is never repeated as `legalEntity.id` (SmartData's `legalEntity` has a `name` only), so use `corporate.id` to key these cards by company.
      * - **American Express**: the company ID, the 6-digit corporate ID (CID), such as `014640`. For a feed whose network reference is the CID, `corporate.id` is that same value.
      * 
      * `null` when the feed does not supply one. The legal entity within the company is in `legalEntity`.

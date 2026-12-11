@@ -312,7 +312,6 @@
             "employeeId": "bb1afe4eb840",
             "alternativeEmployeeId": "ALT-EMP-12345",
             "legalEntity": {
-              "id": "FR01",
               "name": "Example Company France SAS"
             }
           },
@@ -327,7 +326,7 @@
     "note": "Superseded messages: reconciling the message list against settled amounts",
     "title": "Transaction (abridged)",
     "abridged": true,
-    "line": 429,
+    "line": 428,
     "body": {
       "id": "884820d4-1b11-4dfd-ab83-988f754712da",
       "transactionSettledAmount": -9.16,
@@ -351,7 +350,7 @@
   },
   {
     "event": "banklink.completed",
-    "line": 495,
+    "line": 494,
     "body": {
       "bankLinkId": "enrollment_amex_7f2c",
       "bankAccounts": [
@@ -379,7 +378,7 @@
   },
   {
     "event": "bankaccount.state_changed",
-    "line": 524,
+    "line": 523,
     "body": {
       "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
       "state": "auth_required",
@@ -391,7 +390,7 @@
   },
   {
     "event": "banktransaction.created",
-    "line": 539,
+    "line": 538,
     "body": {
       "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
       "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
@@ -409,7 +408,7 @@
   },
   {
     "event": "banktransaction.deleted",
-    "line": 560,
+    "line": 559,
     "body": {
       "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
       "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
@@ -420,7 +419,7 @@
   },
   {
     "event": "transaction.match.created",
-    "line": 584,
+    "line": 583,
     "body": {
       "matchId": "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
       "confidence": "HIGH",
@@ -477,7 +476,7 @@
   },
   {
     "event": "cardsubscription.created",
-    "line": 646,
+    "line": 645,
     "body": {
       "_links": {
         "card": {
@@ -504,7 +503,7 @@
   },
   {
     "event": "cardsubscription.created",
-    "line": 674,
+    "line": 673,
     "body": {
       "_links": {
         "card": {
@@ -534,7 +533,7 @@
   },
   {
     "event": "cardsubscription.created",
-    "line": 705,
+    "line": 704,
     "body": {
       "_links": {
         "card": {
@@ -564,7 +563,7 @@
   },
   {
     "event": "cardsubscription.updated",
-    "line": 757,
+    "line": 756,
     "body": {
       "_links": {
         "card": {
@@ -591,7 +590,7 @@
   },
   {
     "event": "cardsubscription.updated",
-    "line": 787,
+    "line": 786,
     "body": {
       "_links": {
         "card": {
@@ -621,7 +620,7 @@
   },
   {
     "event": "cardholder.updated",
-    "line": 828,
+    "line": 827,
     "body": {
       "accountId": "a49fdf13-62ce-4704-80bf-82f317cc215e",
       "subaccountId": "cb4d801e-a10a-4f42-b9de-1c51685ffd8a",
@@ -651,7 +650,7 @@
   },
   {
     "event": "networkbulkfeed.statechanged",
-    "line": 862,
+    "line": 861,
     "body": {
       "_links": {
         "self": {
@@ -672,7 +671,7 @@
   },
   {
     "event": "networkbulkfeed.statechanged",
-    "line": 884,
+    "line": 883,
     "body": {
       "_links": {
         "self": {
@@ -694,7 +693,7 @@
   },
   {
     "event": "networkbulkfeed.statechanged",
-    "line": 907,
+    "line": 906,
     "body": {
       "_links": {
         "self": {
@@ -716,7 +715,7 @@
   },
   {
     "event": "enrichment.merchant.created",
-    "line": 930,
+    "line": 929,
     "body": {
       "_links": {
         "message": {

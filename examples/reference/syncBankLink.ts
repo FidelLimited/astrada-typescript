@@ -17,7 +17,7 @@ const astrada = new Astrada({
   clientSecret: process.env.ASTRADA_CLIENT_SECRET!,
 });
 
-const result = await astrada.bankLinks.sync('lumen-freight-bank-link-1', {
+const result = await astrada.bankLinks.sync('lumen-freight-bank-link-0001', {
   webhooks: ['banktransaction.created'],
 });
 console.log(result.message);

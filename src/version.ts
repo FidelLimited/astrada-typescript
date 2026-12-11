@@ -4,7 +4,7 @@
  * `astrada-typescript/1.0.0`; a published package sends its own version. */
 
 /** This SDK's version. */
-export const VERSION = '3.5.1';
+export const VERSION = '3.5.2';
 
 /** The User-Agent the SDK sends: `astrada-typescript/<version>`. */
 export const USER_AGENT = `astrada-typescript/${VERSION}`;
