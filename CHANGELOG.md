@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.3 (2026-12-11)
+
+- Maintenance release.
+
 ## 3.5.2 (2026-12-11)
 
 - Maintenance release.
