@@ -41,8 +41,16 @@ export const DEFAULT_MAX_RETRIES = 2;
 /** Default first backoff delay, in milliseconds; it doubles on each retry, up to 8 seconds. */
 export const DEFAULT_RETRY_DELAY_MS = 500;
 
-/** Retry-After values longer than this are not waited for; the error is thrown instead. */
+/**
+ * Retry-After values longer than this are not waited for; the error is thrown instead. The check is
+ * on the value the API sent, before the jitter below.
+ */
 const MAX_RETRY_AFTER_MS = 60_000;
+/**
+ * Up to this fraction of a Retry-After wait is added at random, so a client's parallel calls that
+ * all get `Retry-After: 1` do not retry at the same instant and hit the limit together.
+ */
+const RETRY_AFTER_JITTER = 0.25;
 const MAX_BACKOFF_MS = 8_000;
 const RETRY_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 /** The longest delay setTimeout takes (2^31 - 1 ms, about 24.8 days). */
@@ -83,7 +91,7 @@ export interface ConfigurationOptions {
      * See [Idempotency keys](https://github.com/FidelLimited/astrada-typescript#idempotency-keys).
      */
     maxRetries?: number;
-    /** First backoff delay in milliseconds, doubled on each retry with jitter. A `Retry-After` header wins. Default 500. */
+    /** First backoff delay in milliseconds, doubled on each retry with jitter. A `Retry-After` header wins (plus up to 25% at random). Default 500. */
     retryDelayMs?: number;
     fetchApi?: FetchAPI; // override for fetch implementation
     middleware?: Middleware[]; // middleware to apply before/after fetch requests
@@ -508,6 +516,16 @@ function backoffMs(configuration: Configuration, retry: number): number {
     return base / 2 + Math.random() * (base / 2);
 }
 
+/**
+ * The wait for a Retry-After the SDK honours: the value asked for times (1 + U), U uniform in
+ * [0, 0.25), from the same Math.random as the backoff, rounded up to a whole millisecond so it is
+ * never less than the value asked for. A Retry-After of 0 stays at 0 on purpose: the API asked for
+ * no wait (the gateway sends 1 when it throttles).
+ */
+function retryAfterWaitMs(asked: number): number {
+    return Math.ceil(asked * (1 + Math.random() * RETRY_AFTER_JITTER));
+}
+
 /** Statuses whose responses cannot carry a body. */
 const NULL_BODY_STATUSES = new Set([101, 103, 204, 205, 304]);
 
@@ -753,7 +771,7 @@ function retryWait(configuration: Configuration, response: Response, retry: numb
     }
     const asked = retryAfterMs(response.headers);
     if (asked !== undefined) {
-        return asked <= MAX_RETRY_AFTER_MS ? asked : undefined;
+        return asked <= MAX_RETRY_AFTER_MS ? retryAfterWaitMs(asked) : undefined;
     }
     return backoffMs(configuration, retry);
 }
@@ -882,7 +900,7 @@ export class BaseAPI {
                 const body = await readErrorBody(response, init.signal);
                 if (body?.code === IDEMPOTENCY_KEY_IN_FLIGHT) {
                     const asked = retryAfterMs(response.headers);
-                    wait = asked !== undefined && asked <= MAX_RETRY_AFTER_MS ? asked : backoffMs(this.configuration, retry);
+                    wait = asked !== undefined && asked <= MAX_RETRY_AFTER_MS ? retryAfterWaitMs(asked) : backoffMs(this.configuration, retry);
                 }
             }
             if (wait !== undefined) {
