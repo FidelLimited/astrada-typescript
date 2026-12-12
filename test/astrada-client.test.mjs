@@ -962,3 +962,112 @@ test('webhooks: shape rules follow the producer and the other SDKs', () => {
   const { newState: _n, ...noState } = feed;
   assert.equal(fits(noState, 'networkbulkfeed.statechanged'), false);
 });
+
+// Retry-After jitter: a wait the API asks for is that value times (1 + U), U = 0.25 x Math.random(),
+// so uniform in [0, 0.25), rounded up to a whole millisecond, and parallel calls that all get
+// `Retry-After: 1` spread out. The timeout is off (timeoutMs 0), so every setTimeout the SDK starts
+// is a retry wait; each is recorded and fired at once.
+
+/** Records the retry waits and makes them instant; Math.random returns `r` (so U = 0.25 r). */
+function retryWaits(t, r) {
+  const waits = [];
+  const realSetTimeout = globalThis.setTimeout;
+  t.mock.method(globalThis, 'setTimeout', (fn, ms, ...args) => {
+    waits.push(ms);
+    return realSetTimeout(fn, 0, ...args);
+  });
+  t.mock.method(Math, 'random', () => r);
+  return waits;
+}
+
+function retryCore(answer) {
+  const calls = [];
+  const fetchApi = async (url, init) => { calls.push({ url: String(url), headers: init.headers }); return answer(calls.length); };
+  const configuration = new sdk.Configuration({ environment: 'sandbox', accessToken: 't', fetchApi, retryDelayMs: 100, timeoutMs: 0 });
+  return { core: new ClientCore(configuration), calls };
+}
+
+const tooMany = (retryAfter) => json({ title: 'Too Many Requests' }, 429, retryAfter === undefined ? {} : { 'Retry-After': retryAfter });
+const GET_SUBACCOUNT = OPERATIONS.GetSubaccount;
+
+test('Retry-After: 1 waits 1 s plus up to 25% at random (U at 0 and just under 0.25)', async (t) => {
+  for (const [r, expected] of [[0, 1000], [0.9999999, 1250]]) {
+    await t.test(`U = ${r * 0.25}`, async (st) => {
+      const waits = retryWaits(st, r);
+      const { core: c, calls } = retryCore((n) => (n === 1 ? tooMany('1') : json({ id: ID })));
+      assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+      assert.equal(calls.length, 2);
+      assert.equal(waits.length, 1);
+      assert.equal(waits[0], expected);
+      assert.ok(Number.isInteger(waits[0]) && waits[0] >= 1000 && waits[0] <= 1250);
+    });
+  }
+});
+
+test('an HTTP-date Retry-After gets the same jitter on the time until that date', async (t) => {
+  const waits = retryWaits(t, 0.5);
+  const now = Date.parse('2026-12-11T12:00:00Z');
+  t.mock.method(Date, 'now', () => now);
+  const { core: c } = retryCore((n) => (n === 1 ? tooMany('Fri, 11 Dec 2026 12:00:10 GMT') : json({ id: ID })));
+  assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+  assert.equal(waits.length, 1);
+  // U = 0.125: 10 s x 1.125.
+  assert.deepEqual(waits, [11_250]);
+});
+
+test('the 60 s cap is checked on the value the API sent: 60 s is waited (with jitter), 61 s ends the retries', async (t) => {
+  await t.test('60 s', async (st) => {
+    const waits = retryWaits(st, 0.5);
+    const { core: c } = retryCore((n) => (n === 1 ? tooMany('60') : json({ id: ID })));
+    assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+    assert.deepEqual(waits, [67_500]);
+  });
+  await t.test('61 s', async (st) => {
+    const waits = retryWaits(st, 0);
+    const { core: c, calls } = retryCore(() => tooMany('61'));
+    const error = await c.call(GET_SUBACCOUNT, [ID]).catch((e) => e);
+    assert.ok(error instanceof sdk.RateLimitError);
+    assert.equal(calls.length, 1);
+    assert.deepEqual(waits, []);
+  });
+});
+
+test('without Retry-After the backoff is unchanged', async (t) => {
+  const waits = retryWaits(t, 0.5);
+  const { core: c } = retryCore((n) => (n === 1 ? tooMany(undefined) : json({ id: ID })));
+  assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+  // retryDelayMs 100, first retry: 100 / 2 + 0.5 * (100 / 2).
+  assert.deepEqual(waits, [75]);
+});
+
+test('409 IDEMPOTENCY_KEY_IN_FLIGHT with Retry-After gets the same jitter; without it, the backoff', async (t) => {
+  const inFlight = (headers) => json({ title: 'Conflict', code: 'IDEMPOTENCY_KEY_IN_FLIGHT' }, 409, headers);
+  await t.test('Retry-After: 2', async (st) => {
+    const waits = retryWaits(st, 0.5);
+    const { core: c, calls } = retryCore((n) => (n === 1 ? inFlight({ 'Retry-After': '2' }) : json({ id: ID }, 201)));
+    assert.equal((await c.call(IDEMPOTENT_CREATE, [], WEBHOOK)).id, ID);
+    assert.equal(calls.length, 2);
+    assert.deepEqual(waits, [2250]);
+  });
+  await t.test('no Retry-After', async (st) => {
+    const waits = retryWaits(st, 0.5);
+    const { core: c } = retryCore((n) => (n === 1 ? inFlight({}) : json({ id: ID }, 201)));
+    assert.equal((await c.call(IDEMPOTENT_CREATE, [], WEBHOOK)).id, ID);
+    assert.deepEqual(waits, [75]);
+  });
+});
+
+test('a Retry-After wait is rounded up to a whole millisecond; a Retry-After of 0 stays at 0', async (t) => {
+  await t.test('0.0015 s', async (st) => {
+    const waits = retryWaits(st, 0);
+    const { core: c } = retryCore((n) => (n === 1 ? tooMany('0.0015') : json({ id: ID })));
+    assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+    assert.deepEqual(waits, [2]);
+  });
+  await t.test('0 s', async (st) => {
+    const waits = retryWaits(st, 0.9);
+    const { core: c } = retryCore((n) => (n === 1 ? tooMany('0') : json({ id: ID })));
+    assert.equal((await c.call(GET_SUBACCOUNT, [ID])).id, ID);
+    assert.deepEqual(waits, [0]);
+  });
+});

@@ -245,7 +245,7 @@ test('POST and PATCH are not retried', async (t) => {
   assert.equal(api.count('PATCH /subaccounts/s1'), 1);
 });
 
-test('429 waits as long as Retry-After asks', async (t) => {
+test('429 waits at least as long as Retry-After asks (plus up to 25% at random)', async (t) => {
   const api = await standIn(t, {
     'GET /subaccounts/s1': (req, body, n) => (n === 1
       ? { status: 429, headers: { 'Retry-After': '1' }, json: { title: 'Too Many Requests', detail: 'slow down' } }

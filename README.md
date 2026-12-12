@@ -850,8 +850,12 @@ try {
 | a `POST` or `PATCH` | no (apart from the resend after a `401`), because the first attempt may have taken effect, except the creates listed under [Idempotency keys](#idempotency-keys), which are retried like a `GET`, under the same key |
 | the sandbox deletes | no (see [Clear test data in the sandbox](#clear-test-data-in-the-sandbox)) |
 
-**Waits.** A `Retry-After` header sets the wait instead of the backoff, up to 60 seconds; a longer wait throws
-instead.
+**Waits.** A `Retry-After` header sets the wait instead of the backoff: the SDK waits that long plus up to 25% at
+random, so parallel calls spread out. A `Retry-After` over 60 seconds throws instead.
+
+**Worst case.** A `Retry-After` of 60 seconds can wait up to 75 seconds. With the default 2 retries, a call can
+spend up to 150 seconds waiting between attempts (up to 75 seconds times `maxRetries`), on top of up to 30 seconds
+for each attempt; leave room for that in your own timeout budgets.
 
 **Timeouts.** Each request waits up to 30 seconds for an answer, then throws `AstradaTimeoutError`. The timeout
 covers reading the whole body, and so does your own `signal`: a timeout or a dropped connection while the body is
