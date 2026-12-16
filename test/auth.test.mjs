@@ -153,22 +153,20 @@ test('mintSdkAccessToken mints with the SDK client and never returns the backend
   assert.match(await sandbox.mintSdkAccessToken({ clientId: 'one', clientSecret: 's' }), /^tok-/);
 });
 
-test('the README allowedScopes list takes an SDK client old and new and refuses a backend scope', async () => {
+test('the README allowedScopes list takes an SDK client and refuses a backend scope', async () => {
   // Read from the README itself, so an edit there is tested.
   const { readFileSync } = await import('node:fs');
   const readmeText = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   const block = /allowedScopes: \[([^\]]+)\]/.exec(readmeText)[1];
   const readme = [...block.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  assert.equal(readme.length, 10);
-  // The scopes the sandbox SDK client's token carried on 2026-11-25.
-  const sandboxSdk = 'enrollment-methods:write card-verifications:read card-verifications:write banking:read banking:write subaccounts:read card-subscriptions:read card-subscriptions:write';
-  // A new SDK client's token: card-subscriptions:create, and the bulk scope of the admin pages.
-  const newSdk = `${sandboxSdk.replace('card-subscriptions:write', 'card-subscriptions:create')} network-bulk-enrollments:write`;
-  for (const [scope, extra] of [[sandboxSdk, []], [newSdk, []], [`${sandboxSdk} banking:admin`, ['banking:admin']], [`${sandboxSdk} webhooks:write`, ['webhooks:write']], ['', []], ['  ', []]]) {
+  assert.equal(readme.length, 9);
+  // An SDK client's token, with the banking scopes and the bulk scope of the admin pages.
+  const sdkClient = 'enrollment-methods:write card-verifications:read card-verifications:write banking:read banking:write subaccounts:read card-subscriptions:read card-subscriptions:create network-bulk-enrollments:write';
+  for (const [scope, extra] of [[sdkClient, []], [`${sdkClient} card-subscriptions:write`, ['card-subscriptions:write']], [`${sdkClient} banking:admin`, ['banking:admin']], [`${sdkClient} webhooks:write`, ['webhooks:write']], ['', []], ['  ', []]]) {
     const fetchApi = async () => new Response(JSON.stringify({ access_token: 'tok', token_type: 'Bearer', expires_in: 300, scope }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     const config = new sdk.Configuration({ environment: 'production', accountId: 'acct-1', clientId: 'backend', clientSecret: 's', fetchApi });
     const minted = config.mintSdkAccessToken({ clientId: 'sdk', clientSecret: 's', allowedScopes: readme });
-    if (scope === sandboxSdk || scope === newSdk) assert.equal(await minted, 'tok');
+    if (scope === sdkClient) assert.equal(await minted, 'tok');
     else await assert.rejects(minted, (e) => e instanceof sdk.UnexpectedScopesError && JSON.stringify(e.extraScopes) === JSON.stringify(extra));
   }
   // A wrong allowedScopes type is refused before anything is sent.

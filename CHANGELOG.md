@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.1 (2026-12-16)
+
+- fix(auth): samples list card-subscriptions:create only
+
 ## 3.6.0 (2026-12-16)
 
 - feat(links): `returnUrl` on an enrollment link gives the hosted page's last screen a button back to your app
