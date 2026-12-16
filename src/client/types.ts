@@ -750,7 +750,7 @@ export interface EnrollmentLinkCreatedBy {
 
 /**
  * An enrollment link to the Astrada-hosted page where people enroll their own cards into
- * one subaccount. The link's `url` is returned only by the request that creates it.
+ * one subaccount, or an admin connects the company's bank to it. The link's `url` is returned only by the request that creates it.
  */
 export interface EnrollmentLink {
     _links: SelfLinks;
@@ -766,13 +766,20 @@ export interface EnrollmentLink {
      */
     kind: "cardholder" | "team" | (string & {});
     /**
-     * The subaccount that cards enrolled through the link join.
+     * The subaccount that cards and banks connected through the link join.
      */
     subaccountId: string;
     /**
-     * Where the hosted page starts. Only `card` is available now; links made before the field existed read as `card`.
+     * - `card`: a person enrolls their own card. Links made before the field existed read as
+     *   `card`.
+     * - `bank-setup`: an admin connects the company's bank.
+     * - `card-and-bank`: an admin connects a company card and its bank.
      */
-    startingPoint: "card" | (string & {});
+    startingPoint: "card" | "bank-setup" | "card-and-bank" | (string & {});
+    /**
+     * The bank country given when a `bank-setup` link was created. Absent when none was given.
+     */
+    bankCountryCode?: string;
     /**
      * - `active`: sessions can start.
      * - `used`: a personal link whose session completed something.
@@ -811,6 +818,10 @@ export interface EnrollmentLink {
      * The organization name given when the link was created. Absent when none was given.
      */
     organizationName?: string;
+    /**
+     * The return address given when the link was created. Absent when none was given.
+     */
+    returnUrl?: string;
     createdBy: EnrollmentLinkCreatedBy;
     createdAt: DateTimeString;
     updatedAt: DateTimeString;
@@ -856,18 +867,19 @@ export interface EnrollmentLinkForbiddenProblem {
 
 export interface EnrollmentLinkCreateParams {
     /**
-     * The subaccount that cards enrolled through the link join. It must be one of your subaccounts.
+     * The subaccount that cards and banks connected through the link join. It must be one of your subaccounts.
      */
     subaccountId: string;
     /**
-     * `cardholder` for a personal link, `team` for a team link.
+     * `cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.
      */
     kind: "cardholder" | "team" | (string & {});
     /**
      * Your reference for the link, such as the employee a personal link is for. It
      * must be a UUID, as `customerReferenceId` on `POST /card-subscriptions` is;
      * any other value answers `400`. A session from the link can create card
-     * subscriptions only with this reference.
+     * subscriptions only with this reference. On a `bank-setup` link, which enrolls no card,
+     * it answers `400`.
      */
     customerReferenceId?: string;
     /**
@@ -886,13 +898,38 @@ export interface EnrollmentLinkCreateParams {
      */
     organizationName?: string;
     /**
-     * Where the hosted page starts. Only `card` is available now; any other value
-     * answers `400`.
+     * Where the button on the hosted page's last screen takes the person: an `https` address
+     * on a domain name. One with a port, a user name, a password or an IP address is refused. Without a
+     * `returnUrl` the last screen has no button.
      */
-    startingPoint?: "card" | (string & {});
+    returnUrl?: string;
+    /**
+     * What the link connects, and where the hosted page starts:
+     *
+     * - `card`: a person enrolls their own card.
+     * - `bank-setup`: an admin connects the company's bank. The page opens on the bank step
+     *   and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.
+     * - `card-and-bank`: an admin connects a company card and its bank. The page asks for the
+     *   card's first digits, connects the bank that issued it, then offers to enroll the card,
+     *   which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must
+     *   be `on`.
+     *
+     * Any other value answers `400`.
+     */
+    startingPoint?: "card" | "bank-setup" | "card-and-bank" | (string & {});
+    /**
+     * `bank-setup` links only: the country of the company's bank, as an ISO 3166-1 alpha-3
+     * code. `USA` and `CAN` work on every account that uses the default bank provider, Plaid. A
+     * country Astrada cannot connect for the subaccount answers `400`
+     * `BANK_COUNTRY_NOT_AVAILABLE`. Default: the `defaultCountryCode` of the subaccount's
+     * `bankLinkingPolicy`, or `USA` when it has none. On any other link it answers `400`; on a
+     * `card-and-bank` link the card's country is the bank's.
+     */
+    bankCountryCode?: string;
     /**
      * How long the link can start sessions. Default: 168 (7 days) for a personal
-     * link, 336 (14 days) for a team link.
+     * link, 336 (14 days) for a team link, 72 (3 days) for a
+     * `bank-setup` or `card-and-bank` link.
      */
     expiresInHours?: number;
     /**
@@ -912,7 +949,7 @@ export type EnrollmentLinkCreateResult = EnrollmentLink & {
 export interface EnrollmentLinkCreateValidationProblem {
     title: "Bad Request" | (string & {});
     detail: string;
-    code?: "LINK_NAME_NOT_ALLOWED" | "IDEMPOTENCY_KEY_INVALID" | (string & {});
+    code?: "LINK_NAME_NOT_ALLOWED" | "BANK_COUNTRY_NOT_AVAILABLE" | "IDEMPOTENCY_KEY_INVALID" | (string & {});
     errors?: Array<ValidationProblemItem>;
 }
 
@@ -925,7 +962,7 @@ export interface EnrollmentLinkSubaccountNotFoundProblem {
 export interface EnrollmentLinkConflictProblem {
     title: "Conflict" | (string & {});
     detail: string;
-    code: "ENROLLMENT_LINKS_NOT_ENABLED" | "CARD_ENROLLMENT_OFF" | "IDEMPOTENCY_KEY_IN_FLIGHT" | (string & {});
+    code: "ENROLLMENT_LINKS_NOT_ENABLED" | "CARD_ENROLLMENT_OFF" | "BANK_ENROLLMENT_OFF" | "IDEMPOTENCY_KEY_IN_FLIGHT" | (string & {});
 }
 
 /**
@@ -960,9 +997,10 @@ export interface EnrollmentLinkRateLimitedProblem {
  * when it reports at least one id.
  *
  * The ids are as the page sent them: nothing checks them against the card or bank APIs.
- * The `cardsubscription` webhooks are the source of truth for what was enrolled. When the
- * link has a `customerReferenceId`, the card subscriptions created through it carry that
- * reference.
+ * The `cardsubscription` webhooks are the source of truth for the cards, and the bank
+ * linking webhooks for the bank. When the link has a `customerReferenceId`, a card enrolled
+ * by its number carries that reference. A card that came in through a bank connection does
+ * not.
  */
 export interface EnrollmentLinkSessionOutcome {
     /**
@@ -1829,10 +1867,10 @@ export interface SubaccountLinks {
      * Only on `GET /subaccounts/{subaccountId}`: `POST /subaccounts/{subaccountId}/team-link`,
      * which creates a team link for the subaccount, the "Invite your team" action. Present
      * when enrollment links are enabled for the account, the token holds
-     * `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card
-     * enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). Never
-     * offered to an enrollment link session's token. If the check cannot be made, the link
-     * is left out and the read still succeeds.
+     * `card-subscriptions:create`, `card-subscriptions:write` or `subaccounts:write`, and
+     * the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not
+     * `false`). Never offered to an enrollment link session's token. If the check cannot be
+     * made, the link is left out and the read still succeeds.
      */
     "team-link"?: Link;
 }

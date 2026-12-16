@@ -345,6 +345,7 @@ export const operations: ReadonlyArray<MockOperation> = [
       "customerReferenceId": "2b7e9d14-5c3a-4f8e-9b21-0d6c4a8e7f35",
       "platformName": "Ledgerly",
       "organizationName": "Vertex Industries",
+      "returnUrl": "https://app.ledgerly.example/cards",
       "createdBy": {
         "via": "api",
         "clientId": "3f9c1e7a-2b4d-4c6e-8f0a-1b3d5e7f9a2c"

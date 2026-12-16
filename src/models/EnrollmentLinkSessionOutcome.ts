@@ -18,9 +18,10 @@ import { mapValues } from '../runtime.js';
  * when it reports at least one id.
  * 
  * The ids are as the page sent them: nothing checks them against the card or bank APIs.
- * The `cardsubscription` webhooks are the source of truth for what was enrolled. When the
- * link has a `customerReferenceId`, the card subscriptions created through it carry that
- * reference.
+ * The `cardsubscription` webhooks are the source of truth for the cards, and the bank
+ * linking webhooks for the bank. When the link has a `customerReferenceId`, a card enrolled
+ * by its number carries that reference. A card that came in through a bank connection does
+ * not.
  * 
  * @export
  * @interface EnrollmentLinkSessionOutcome

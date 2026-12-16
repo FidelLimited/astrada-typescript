@@ -563,6 +563,7 @@ export type Country = (typeof Country)[keyof typeof Country] | (string & {});
 export const EnrollmentLinkConflictCode = {
     ENROLLMENT_LINKS_NOT_ENABLED: 'ENROLLMENT_LINKS_NOT_ENABLED',
     CARD_ENROLLMENT_OFF: 'CARD_ENROLLMENT_OFF',
+    BANK_ENROLLMENT_OFF: 'BANK_ENROLLMENT_OFF',
     IDEMPOTENCY_KEY_IN_FLIGHT: 'IDEMPOTENCY_KEY_IN_FLIGHT',
 } as const;
 /** A value of `EnrollmentLinkConflictCode`, or a value newer than this SDK. */
@@ -589,13 +590,14 @@ export type EnrollmentLinkCreatedVia = (typeof EnrollmentLinkCreatedVia)[keyof t
  */
 export const EnrollmentLinkCreateValidationProblemCode = {
     LINK_NAME_NOT_ALLOWED: 'LINK_NAME_NOT_ALLOWED',
+    BANK_COUNTRY_NOT_AVAILABLE: 'BANK_COUNTRY_NOT_AVAILABLE',
     IDEMPOTENCY_KEY_INVALID: 'IDEMPOTENCY_KEY_INVALID',
 } as const;
 /** A value of `EnrollmentLinkCreateValidationProblemCode`, or a value newer than this SDK. */
 export type EnrollmentLinkCreateValidationProblemCode = (typeof EnrollmentLinkCreateValidationProblemCode)[keyof typeof EnrollmentLinkCreateValidationProblemCode] | (string & {});
 
 /**
- * `cardholder` for a personal link, `team` for a team link.
+ * `cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.
  *
  * New values may be added: a value this SDK does not know is kept as sent (the type is open).
  */
@@ -620,6 +622,29 @@ export const EnrollmentLinkSessionState = {
 } as const;
 /** A value of `EnrollmentLinkSessionState`, or a value newer than this SDK. */
 export type EnrollmentLinkSessionState = (typeof EnrollmentLinkSessionState)[keyof typeof EnrollmentLinkSessionState] | (string & {});
+
+/**
+ * What the link connects, and where the hosted page starts:
+ *
+ * - `card`: a person enrolls their own card.
+ * - `bank-setup`: an admin connects the company's bank. The page opens on the bank step
+ *   and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.
+ * - `card-and-bank`: an admin connects a company card and its bank. The page asks for the
+ *   card's first digits, connects the bank that issued it, then offers to enroll the card,
+ *   which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must
+ *   be `on`.
+ *
+ * Any other value answers `400`.
+ *
+ * New values may be added: a value this SDK does not know is kept as sent (the type is open).
+ */
+export const EnrollmentLinkStartingPoint = {
+    CARD: 'card',
+    BANK_SETUP: 'bank-setup',
+    CARD_AND_BANK: 'card-and-bank',
+} as const;
+/** A value of `EnrollmentLinkStartingPoint`, or a value newer than this SDK. */
+export type EnrollmentLinkStartingPoint = (typeof EnrollmentLinkStartingPoint)[keyof typeof EnrollmentLinkStartingPoint] | (string & {});
 
 /**
  * - `active`: sessions can start.

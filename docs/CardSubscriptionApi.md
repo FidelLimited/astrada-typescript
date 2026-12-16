@@ -340,6 +340,8 @@ Updates an existing card subscription, allowing changes to its data-sharing stat
 
 If the card also has a linked bank account, deactivating it stops that bank account's feed for the card too; to stop only the card network data, ask your Astrada contact.
 
+Call it from your backend with your API client: it needs `card-subscriptions:write`. An SDK client that holds `card-subscriptions:create` instead gets a `403`.
+
 When deactivating, you can send an optional `deactivationReason` to record why the card was deactivated.
 
 

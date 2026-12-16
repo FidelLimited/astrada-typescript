@@ -57,17 +57,27 @@ export interface EnrollmentLinkCreateResult {
      */
     kind: EnrollmentLinkCreateResultKindEnum;
     /**
-     * The subaccount that cards enrolled through the link join.
+     * The subaccount that cards and banks connected through the link join.
      * @type {string}
      * @memberof EnrollmentLinkCreateResult
      */
     subaccountId: string;
     /**
-     * Where the hosted page starts. Only `card` is available now; links made before the field existed read as `card`.
+     * - `card`: a person enrolls their own card. Links made before the field existed read as
+     *   `card`.
+     * - `bank-setup`: an admin connects the company's bank.
+     * - `card-and-bank`: an admin connects a company card and its bank.
+     * 
      * @type {string}
      * @memberof EnrollmentLinkCreateResult
      */
     startingPoint: EnrollmentLinkCreateResultStartingPointEnum;
+    /**
+     * The bank country given when a `bank-setup` link was created. Absent when none was given.
+     * @type {string}
+     * @memberof EnrollmentLinkCreateResult
+     */
+    bankCountryCode?: string;
     /**
      * - `active`: sessions can start.
      * - `used`: a personal link whose session completed something.
@@ -125,6 +135,13 @@ export interface EnrollmentLinkCreateResult {
      */
     organizationName?: string;
     /**
+     * The return address given when the link was created. Absent when none was given.
+     * 
+     * @type {string}
+     * @memberof EnrollmentLinkCreateResult
+     */
+    returnUrl?: string;
+    /**
      * 
      * @type {EnrollmentLinkCreatedBy}
      * @memberof EnrollmentLinkCreateResult
@@ -176,10 +193,14 @@ export type EnrollmentLinkCreateResultKindEnum = typeof EnrollmentLinkCreateResu
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkStartingPoint (same values).
  */
 export const EnrollmentLinkCreateResultStartingPointEnum = {
-    Card: 'card'
+    Card: 'card',
+    BankSetup: 'bank-setup',
+    CardAndBank: 'card-and-bank'
 } as const;
+/** @deprecated Use EnrollmentLinkStartingPoint (same values). */
 export type EnrollmentLinkCreateResultStartingPointEnum = typeof EnrollmentLinkCreateResultStartingPointEnum[keyof typeof EnrollmentLinkCreateResultStartingPointEnum] | (string & {});
 
 /**
@@ -232,6 +253,7 @@ export function EnrollmentLinkCreateResultFromJSONTyped(json: any, ignoreDiscrim
         'kind': json['kind'],
         'subaccountId': json['subaccountId'],
         'startingPoint': json['startingPoint'],
+        'bankCountryCode': json['bankCountryCode'] == null ? undefined : json['bankCountryCode'],
         'state': json['state'],
         'expiresAt': (new Date(json['expiresAt'])),
         'maxUses': json['maxUses'],
@@ -240,6 +262,7 @@ export function EnrollmentLinkCreateResultFromJSONTyped(json: any, ignoreDiscrim
         'customerReferenceId': json['customerReferenceId'] == null ? undefined : json['customerReferenceId'],
         'platformName': json['platformName'] == null ? undefined : json['platformName'],
         'organizationName': json['organizationName'] == null ? undefined : json['organizationName'],
+        'returnUrl': json['returnUrl'] == null ? undefined : json['returnUrl'],
         'createdBy': EnrollmentLinkCreatedByFromJSON(json['createdBy']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
@@ -265,6 +288,7 @@ export function EnrollmentLinkCreateResultToJSONTyped(value?: EnrollmentLinkCrea
         'kind': value['kind'],
         'subaccountId': value['subaccountId'],
         'startingPoint': value['startingPoint'],
+        'bankCountryCode': value['bankCountryCode'],
         'state': value['state'],
         'expiresAt': value['expiresAt'].toISOString(),
         'maxUses': value['maxUses'],
@@ -273,6 +297,7 @@ export function EnrollmentLinkCreateResultToJSONTyped(value?: EnrollmentLinkCrea
         'customerReferenceId': value['customerReferenceId'],
         'platformName': value['platformName'],
         'organizationName': value['organizationName'],
+        'returnUrl': value['returnUrl'],
         'createdBy': EnrollmentLinkCreatedByToJSON(value['createdBy']),
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),

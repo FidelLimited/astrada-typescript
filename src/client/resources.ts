@@ -1400,6 +1400,8 @@ export class CardSubscriptionsResource extends Resource {
      *
      * If the card also has a linked bank account, deactivating it stops that bank account's feed for the card too; to stop only the card network data, ask your Astrada contact.
      *
+     * Call it from your backend with your API client: it needs `card-subscriptions:write`. An SDK client that holds `card-subscriptions:create` instead gets a `403`.
+     *
      * When deactivating, you can send an optional `deactivationReason` to record why the card was deactivated.
      */
     readonly update = (subscriptionId: string, body: T.CardSubscriptionUpdateParams, options?: RequestOptions): Promise<T.CardSubscription> =>
@@ -1643,12 +1645,16 @@ export class EnrollmentLinksResource extends Resource {
      *
      * Creates an enrollment link for one of your subaccounts. The link opens a page on
      * Astrada's SDK host where the person who has it enrolls their own cards into that
-     * subaccount.
+     * subaccount or, on a `bank-setup` or `card-and-bank` link, connects the company's bank to it.
      *
      * - A personal link (`kind: cardholder`) is for one employee. It allows up to 5 session
      *   starts and is used up by the first session that completes something.
      * - A team link (`kind: team`) is for sharing. Each session start counts as a use, up to
      *   `maxUses`.
+     * - A bank setup link (`startingPoint: bank-setup`) is a personal link for an admin of the
+     *   company. It lasts 3 days unless you set `expiresInHours`.
+     * - A card and bank link (`startingPoint: card-and-bank`) is the same for a company card and
+     *   the bank that issued it.
      *
      * The response's `url` carries the link's secret after `#`. This response is the only
      * one that returns it, and it is sent with `Cache-Control: no-store`. Astrada stores only
@@ -1662,20 +1668,26 @@ export class EnrollmentLinksResource extends Resource {
      * - `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of your subaccounts.
      * - `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your
      *   account.
-     * - `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its
-     *   `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment
-     *   only, so a link would have nothing to enroll. This check runs before the daily limit
-     *   is counted, so a refused request does not use it up.
+     * - `409` `CARD_ENROLLMENT_OFF`: a `card` or `card-and-bank` link, and card enrollment is off
+     *   for the subaccount (its `enrollmentPolicy.cardEnrollment` is `false`), so the link could
+     *   not enroll a card.
+     * - `409` `BANK_ENROLLMENT_OFF`: a `bank-setup` or `card-and-bank` link, and the subaccount's
+     *   `enrollmentPolicy.bankEnrollment` is not `on`, so the link could not connect a bank. Both checks run before the daily limit is counted, so a refused request does
+     *   not use it up.
      * - `400` `LINK_NAME_NOT_ALLOWED`: `organizationName` or `platformName` is a
      *   well-known brand name, such as a card network or a large bank, matched ignoring case,
      *   accents and punctuation. Astrada and Plaid are also refused inside a longer name.
+     * - `400` `BANK_COUNTRY_NOT_AVAILABLE`: a `bank-setup` link, and Astrada cannot connect
+     *   banks in its country for this subaccount. Or a `card-and-bank` link, and the subaccount's
+     *   bank provider connects no banks in any country for this subaccount.
+     *   A refused request does not count toward the
+     *   daily limit.
      * - `429` `RATE_LIMITED`: your account has created 2,000 links today (UTC), team links
      *   made with `POST /subaccounts/{subaccountId}/team-link` included.
      *
-     * A link made before card enrollment was turned off starts no session while card
-     * enrollment stays off: `POST /enrollment-link-sessions/preview` and
-     * `POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is
-     * counted.
+     * A link made before that enrollment was turned off starts no session while it stays off:
+     * `POST /enrollment-link-sessions/preview` and `POST /enrollment-link-sessions` answer the
+     * same `409`, and no start is counted.
      */
     readonly create = (body: T.EnrollmentLinkCreateParams, options?: RequestOptions): Promise<T.EnrollmentLinkCreateResult> =>
         this.client.call(OPERATIONS.CreateEnrollmentLink!, [], body, options) as Promise<T.EnrollmentLinkCreateResult>;
@@ -1683,12 +1695,12 @@ export class EnrollmentLinksResource extends Resource {
      * Retrieve enrollment link
      *
      * Returns one of your enrollment links with its sessions, oldest first, without its
-     * `url`. With the `cardsubscription` webhooks, this is how you see what happened on the
-     * hosted page.
+     * `url`. With the `cardsubscription` and bank linking webhooks, this is how you see what
+     * happened on the hosted page.
      *
      * Each session's `outcome` holds the ids the hosted page reported. Nothing checks them
      * against the card or bank APIs: the `cardsubscription` webhooks are the source of truth
-     * for what was enrolled.
+     * for the cards, and the bank linking webhooks for the bank.
      *
      * Requires `subaccounts:write`. A link that is not one of yours answers `404` with
      * `code` `ENROLLMENT_LINK_NOT_FOUND`. A link and its sessions are kept for 90 days after
@@ -1713,8 +1725,8 @@ export class EnrollmentLinksResource extends Resource {
      * Create team link
      *
      * Creates a team link for the subaccount: the route for the SDK's "Invite your team"
-     * ending, which calls it with the SDK token's `card-subscriptions:write`. An API client
-     * may call it with `subaccounts:write`. No body.
+     * ending, which calls it with the SDK token's `card-subscriptions:create`. A token with
+     * `card-subscriptions:write` or `subaccounts:write` may call it too. No body.
      *
      * `_links.team-link` on `GET /subaccounts/{subaccountId}` points here when the route is
      * available to the caller.
@@ -1965,7 +1977,7 @@ export class SubaccountsResource extends Resource {
      *
      * Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.
      *
-     * `_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.
+     * `_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:create`, `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.
      */
     readonly get = (subaccountId: string, options?: RequestOptions): Promise<T.Subaccount> =>
         this.client.call(OPERATIONS.GetSubaccount!, [subaccountId], undefined, options) as Promise<T.Subaccount>;
@@ -2547,7 +2559,9 @@ export class BankAccountsResource extends Resource {
     /**
      * Update bank account
      *
-     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.
+     * Updates a bank account. Requires both `banking:write` and `card-subscriptions:write`: changing the cards on a bank account can stop a card's bank data. Call it from your backend with your API client.
+     *
+     * Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.
      *
      * Every card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.
      *

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.0 (2026-12-16)
+
+- feat(gateway): send Retry-After: 1 on a throttled 429
+- feat(docs): show our SDKs' samples on the reference pages
+
 ## 3.5.5 (2026-12-16)
 
 - Maintenance release.

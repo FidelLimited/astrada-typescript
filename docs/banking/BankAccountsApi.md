@@ -717,7 +717,9 @@ Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../../README.
 
 Update bank account
 
-Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.
+Updates a bank account. Requires both `banking:write` and `card-subscriptions:write`: changing the cards on a bank account can stop a card's bank data. Call it from your backend with your API client.
+
+Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.
 
 Every card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.
 
@@ -781,7 +783,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 
 ### Scopes
 
-`banking:write`
+`banking:write`, `card-subscriptions:write`
 
 ### Responses
 

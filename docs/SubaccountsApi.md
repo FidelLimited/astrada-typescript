@@ -231,7 +231,7 @@ Retrieve subaccount
 
 Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.
 
-`_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.
+`_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:create`, `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.
 
 
 ### Example

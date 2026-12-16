@@ -18,12 +18,16 @@ Create enrollment link
 
 Creates an enrollment link for one of your subaccounts. The link opens a page on
 Astrada's SDK host where the person who has it enrolls their own cards into that
-subaccount.
+subaccount or, on a `bank-setup` or `card-and-bank` link, connects the company's bank to it.
 
 - A personal link (`kind: cardholder`) is for one employee. It allows up to 5 session
   starts and is used up by the first session that completes something.
 - A team link (`kind: team`) is for sharing. Each session start counts as a use, up to
   `maxUses`.
+- A bank setup link (`startingPoint: bank-setup`) is a personal link for an admin of the
+  company. It lasts 3 days unless you set `expiresInHours`.
+- A card and bank link (`startingPoint: card-and-bank`) is the same for a company card and
+  the bank that issued it.
 
 The response's `url` carries the link's secret after `#`. This response is the only
 one that returns it, and it is sent with `Cache-Control: no-store`. Astrada stores only
@@ -37,20 +41,26 @@ Refusals carry a `code`:
 - `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of your subaccounts.
 - `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your
   account.
-- `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its
-  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment
-  only, so a link would have nothing to enroll. This check runs before the daily limit
-  is counted, so a refused request does not use it up.
+- `409` `CARD_ENROLLMENT_OFF`: a `card` or `card-and-bank` link, and card enrollment is off
+  for the subaccount (its `enrollmentPolicy.cardEnrollment` is `false`), so the link could
+  not enroll a card.
+- `409` `BANK_ENROLLMENT_OFF`: a `bank-setup` or `card-and-bank` link, and the subaccount's
+  `enrollmentPolicy.bankEnrollment` is not `on`, so the link could not connect a bank. Both checks run before the daily limit is counted, so a refused request does
+  not use it up.
 - `400` `LINK_NAME_NOT_ALLOWED`: `organizationName` or `platformName` is a
   well-known brand name, such as a card network or a large bank, matched ignoring case,
   accents and punctuation. Astrada and Plaid are also refused inside a longer name.
+- `400` `BANK_COUNTRY_NOT_AVAILABLE`: a `bank-setup` link, and Astrada cannot connect
+  banks in its country for this subaccount. Or a `card-and-bank` link, and the subaccount's
+  bank provider connects no banks in any country for this subaccount.
+  A refused request does not count toward the
+  daily limit.
 - `429` `RATE_LIMITED`: your account has created 2,000 links today (UTC), team links
   made with `POST /subaccounts/{subaccountId}/team-link` included.
 
-A link made before card enrollment was turned off starts no session while card
-enrollment stays off: `POST /enrollment-link-sessions/preview` and
-`POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is
-counted.
+A link made before that enrollment was turned off starts no session while it stays off:
+`POST /enrollment-link-sessions/preview` and `POST /enrollment-link-sessions` answer the
+same `409`, and no start is counted.
 
 
 ### Example
@@ -73,7 +83,8 @@ const result = await api.createEnrollmentLink({
   "kind": "cardholder",
   "customerReferenceId": "2b7e9d14-5c3a-4f8e-9b21-0d6c4a8e7f35",
   "platformName": "Ledgerly",
-  "organizationName": "Vertex Industries"
+  "organizationName": "Vertex Industries",
+  "returnUrl": "https://app.ledgerly.example/cards"
 }),
   // idempotencyKey: '9b2f6c1e-3d7a-4f0b-8e51-2a6d4c9f7e10',
 });
@@ -131,6 +142,7 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
   "customerReferenceId": "2b7e9d14-5c3a-4f8e-9b21-0d6c4a8e7f35",
   "platformName": "Ledgerly",
   "organizationName": "Vertex Industries",
+  "returnUrl": "https://app.ledgerly.example/cards",
   "createdBy": {
     "via": "api",
     "clientId": "3f9c1e7a-2b4d-4c6e-8f0a-1b3d5e7f9a2c"
@@ -150,11 +162,11 @@ Example response body (as sent by the API; the SDK turns date strings into `Date
 | Status | Description |
 |--------|-------------|
 | **201** | The link, with its `url`. |
-| **400** | The body failed validation, and `errors` names the field. Or `organizationName` or `platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`. Or the `Idempotency-Key` header is not a valid key, with `code` `IDEMPOTENCY_KEY_INVALID`.  |
+| **400** | The body failed validation, and `errors` names the field. Or `organizationName` or `platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`. Or the subaccount\'s bank provider cannot serve the link, with `code` `BANK_COUNTRY_NOT_AVAILABLE`. Or the `Idempotency-Key` header is not a valid key, with `code` `IDEMPOTENCY_KEY_INVALID`.  |
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token holds none of the scopes the route accepts, or it is an enrollment link session\'s token, which no scope lets manage links. A missing scope answers without a `code`. A link session token that holds an accepted scope answers with `code` `LINK_SESSION_FORBIDDEN`.  |
 | **404** | The subaccount is not one of your account\'s subaccounts. Nothing is created.  |
-| **409** | The link was not created, and nothing is stored. `code` says why:  - `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.   Astrada enables them per account. - `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its   `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment   only, so a link would have nothing to enroll. - `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.   Send it again after a second or two.  |
+| **409** | The link was not created, and nothing is stored. `code` says why:  - `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.   Astrada enables them per account. - `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its   `enrollmentPolicy.cardEnrollment` is `false`), so a `card` or `card-and-bank` link   could not enroll a card. - `BANK_ENROLLMENT_OFF`: the subaccount\'s `enrollmentPolicy.bankEnrollment` is not `on`,   so a `bank-setup` or `card-and-bank` link could not connect a bank. - `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.   Send it again after a second or two.  |
 | **422** | The `Idempotency-Key` was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |
 | **429** | A rate limit was reached. The operation\'s description names its limits. Retry later.  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
@@ -172,8 +184,8 @@ Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#
 Create team link
 
 Creates a team link for the subaccount: the route for the SDK's "Invite your team"
-ending, which calls it with the SDK token's `card-subscriptions:write`. An API client
-may call it with `subaccounts:write`. No body.
+ending, which calls it with the SDK token's `card-subscriptions:create`. A token with
+`card-subscriptions:write` or `subaccounts:write` may call it too. No body.
 
 `_links.team-link` on `GET /subaccounts/{subaccountId}` points here when the route is
 available to the caller.
@@ -279,7 +291,7 @@ Any valid token.
 | **401** | Authentication credentials were either missing or incorrect |
 | **403** | The token holds none of the scopes the route accepts, or it is an enrollment link session\'s token, which no scope lets manage links. A missing scope answers without a `code`. A link session token that holds an accepted scope answers with `code` `LINK_SESSION_FORBIDDEN`.  |
 | **404** | The subaccount is not one of your account\'s subaccounts. Nothing is created.  |
-| **409** | The link was not created, and nothing is stored. `code` says why:  - `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.   Astrada enables them per account. - `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its   `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment   only, so a link would have nothing to enroll. - `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.   Send it again after a second or two.  |
+| **409** | The link was not created, and nothing is stored. `code` says why:  - `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.   Astrada enables them per account. - `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its   `enrollmentPolicy.cardEnrollment` is `false`), so a `card` or `card-and-bank` link   could not enroll a card. - `BANK_ENROLLMENT_OFF`: the subaccount\'s `enrollmentPolicy.bankEnrollment` is not `on`,   so a `bank-setup` or `card-and-bank` link could not connect a bank. - `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.   Send it again after a second or two.  |
 | **422** | The `Idempotency-Key` was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |
 | **429** | A rate limit was reached. The operation\'s description names its limits. Retry later.  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |
@@ -297,12 +309,12 @@ Answers outside 2xx throw a `ResponseError` subclass; see [Errors](../README.md#
 Retrieve enrollment link
 
 Returns one of your enrollment links with its sessions, oldest first, without its
-`url`. With the `cardsubscription` webhooks, this is how you see what happened on the
-hosted page.
+`url`. With the `cardsubscription` and bank linking webhooks, this is how you see what
+happened on the hosted page.
 
 Each session's `outcome` holds the ids the hosted page reported. Nothing checks them
 against the card or bank APIs: the `cardsubscription` webhooks are the source of truth
-for what was enrolled.
+for the cards, and the bank linking webhooks for the bank.
 
 Requires `subaccounts:write`. A link that is not one of yours answers `404` with
 `code` `ENROLLMENT_LINK_NOT_FOUND`. A link and its sessions are kept for 90 days after

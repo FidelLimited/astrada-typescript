@@ -29,15 +29,25 @@ One of: `cardholder`, `team`. A value the SDK does not know yet is passed throug
 
 `string`, required
 
-The subaccount that cards enrolled through the link join.
+The subaccount that cards and banks connected through the link join.
 
 ### `startingPoint`
 
 `string`, required
 
-Where the hosted page starts. Only `card` is available now; links made before the field existed read as `card`.
+- `card`: a person enrolls their own card. Links made before the field existed read as
+  `card`.
+- `bank-setup`: an admin connects the company's bank.
+- `card-and-bank`: an admin connects a company card and its bank.
 
-One of: `card`. A value the SDK does not know yet is passed through as a plain string.
+
+One of: `card`, `bank-setup`, `card-and-bank`. A value the SDK does not know yet is passed through as a plain string. The `EnrollmentLinkStartingPoint` constants hold these values.
+
+### `bankCountryCode`
+
+`string`, optional
+
+The bank country given when a `bank-setup` link was created. Absent when none was given.
 
 ### `state`
 
@@ -96,6 +106,13 @@ hosted page ignores it once the account has a brand profile.
 `string`, optional
 
 The organization name given when the link was created. Absent when none was given.
+
+### `returnUrl`
+
+`string`, optional
+
+The return address given when the link was created. Absent when none was given.
+
 
 ### `createdBy`
 
