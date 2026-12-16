@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.0 (2026-12-16)
+
+- feat(links): `returnUrl` on an enrollment link gives the hosted page's last screen a button back to your app
+- feat(links): `startingPoint` on an enrollment link: `bank-setup` connects a company's bank, `card-and-bank` connects a card and then its bank
+- docs(auth): an SDK client enrolls cards with `card-subscriptions:create`, which can't deactivate a card or change a bank account
+- docs(banking): `PATCH /bank-accounts/{bankAccountId}` needs `card-subscriptions:write` as well as `banking:write`
+
 ## 3.5.5 (2026-12-16)
 
 - Maintenance release.

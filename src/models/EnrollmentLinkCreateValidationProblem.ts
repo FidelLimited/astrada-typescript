@@ -68,6 +68,7 @@ export type EnrollmentLinkCreateValidationProblemTitleEnum = typeof EnrollmentLi
  */
 export const EnrollmentLinkCreateValidationProblemCodeEnum = {
     LinkNameNotAllowed: 'LINK_NAME_NOT_ALLOWED',
+    BankCountryNotAvailable: 'BANK_COUNTRY_NOT_AVAILABLE',
     IdempotencyKeyInvalid: 'IDEMPOTENCY_KEY_INVALID'
 } as const;
 /** @deprecated Use EnrollmentLinkCreateValidationProblemCode (same values). */

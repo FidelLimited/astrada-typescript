@@ -55,6 +55,7 @@ export type EnrollmentLinkConflictProblemTitleEnum = typeof EnrollmentLinkConfli
 export const EnrollmentLinkConflictProblemCodeEnum = {
     EnrollmentLinksNotEnabled: 'ENROLLMENT_LINKS_NOT_ENABLED',
     CardEnrollmentOff: 'CARD_ENROLLMENT_OFF',
+    BankEnrollmentOff: 'BANK_ENROLLMENT_OFF',
     IdempotencyKeyInFlight: 'IDEMPOTENCY_KEY_IN_FLIGHT'
 } as const;
 /** @deprecated Use EnrollmentLinkConflictCode (same values). */

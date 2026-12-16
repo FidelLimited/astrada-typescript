@@ -64,17 +64,27 @@ export interface EnrollmentLinkDetail {
      */
     kind: EnrollmentLinkDetailKindEnum;
     /**
-     * The subaccount that cards enrolled through the link join.
+     * The subaccount that cards and banks connected through the link join.
      * @type {string}
      * @memberof EnrollmentLinkDetail
      */
     subaccountId: string;
     /**
-     * Where the hosted page starts. Only `card` is available now; links made before the field existed read as `card`.
+     * - `card`: a person enrolls their own card. Links made before the field existed read as
+     *   `card`.
+     * - `bank-setup`: an admin connects the company's bank.
+     * - `card-and-bank`: an admin connects a company card and its bank.
+     * 
      * @type {string}
      * @memberof EnrollmentLinkDetail
      */
     startingPoint: EnrollmentLinkDetailStartingPointEnum;
+    /**
+     * The bank country given when a `bank-setup` link was created. Absent when none was given.
+     * @type {string}
+     * @memberof EnrollmentLinkDetail
+     */
+    bankCountryCode?: string;
     /**
      * - `active`: sessions can start.
      * - `used`: a personal link whose session completed something.
@@ -132,6 +142,13 @@ export interface EnrollmentLinkDetail {
      */
     organizationName?: string;
     /**
+     * The return address given when the link was created. Absent when none was given.
+     * 
+     * @type {string}
+     * @memberof EnrollmentLinkDetail
+     */
+    returnUrl?: string;
+    /**
      * 
      * @type {EnrollmentLinkCreatedBy}
      * @memberof EnrollmentLinkDetail
@@ -183,10 +200,14 @@ export type EnrollmentLinkDetailKindEnum = typeof EnrollmentLinkDetailKindEnum[k
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkStartingPoint (same values).
  */
 export const EnrollmentLinkDetailStartingPointEnum = {
-    Card: 'card'
+    Card: 'card',
+    BankSetup: 'bank-setup',
+    CardAndBank: 'card-and-bank'
 } as const;
+/** @deprecated Use EnrollmentLinkStartingPoint (same values). */
 export type EnrollmentLinkDetailStartingPointEnum = typeof EnrollmentLinkDetailStartingPointEnum[keyof typeof EnrollmentLinkDetailStartingPointEnum] | (string & {});
 
 /**
@@ -239,6 +260,7 @@ export function EnrollmentLinkDetailFromJSONTyped(json: any, ignoreDiscriminator
         'kind': json['kind'],
         'subaccountId': json['subaccountId'],
         'startingPoint': json['startingPoint'],
+        'bankCountryCode': json['bankCountryCode'] == null ? undefined : json['bankCountryCode'],
         'state': json['state'],
         'expiresAt': (new Date(json['expiresAt'])),
         'maxUses': json['maxUses'],
@@ -247,6 +269,7 @@ export function EnrollmentLinkDetailFromJSONTyped(json: any, ignoreDiscriminator
         'customerReferenceId': json['customerReferenceId'] == null ? undefined : json['customerReferenceId'],
         'platformName': json['platformName'] == null ? undefined : json['platformName'],
         'organizationName': json['organizationName'] == null ? undefined : json['organizationName'],
+        'returnUrl': json['returnUrl'] == null ? undefined : json['returnUrl'],
         'createdBy': EnrollmentLinkCreatedByFromJSON(json['createdBy']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
@@ -272,6 +295,7 @@ export function EnrollmentLinkDetailToJSONTyped(value?: EnrollmentLinkDetail | n
         'kind': value['kind'],
         'subaccountId': value['subaccountId'],
         'startingPoint': value['startingPoint'],
+        'bankCountryCode': value['bankCountryCode'],
         'state': value['state'],
         'expiresAt': value['expiresAt'].toISOString(),
         'maxUses': value['maxUses'],
@@ -280,6 +304,7 @@ export function EnrollmentLinkDetailToJSONTyped(value?: EnrollmentLinkDetail | n
         'customerReferenceId': value['customerReferenceId'],
         'platformName': value['platformName'],
         'organizationName': value['organizationName'],
+        'returnUrl': value['returnUrl'],
         'createdBy': EnrollmentLinkCreatedByToJSON(value['createdBy']),
         'createdAt': value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'].toISOString(),

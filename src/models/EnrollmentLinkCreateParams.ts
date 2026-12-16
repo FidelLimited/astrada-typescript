@@ -20,13 +20,13 @@ import { mapValues } from '../runtime.js';
  */
 export interface EnrollmentLinkCreateParams {
     /**
-     * The subaccount that cards enrolled through the link join. It must be one of your subaccounts.
+     * The subaccount that cards and banks connected through the link join. It must be one of your subaccounts.
      * @type {string}
      * @memberof EnrollmentLinkCreateParams
      */
     subaccountId: string;
     /**
-     * `cardholder` for a personal link, `team` for a team link.
+     * `cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.
      * @type {string}
      * @memberof EnrollmentLinkCreateParams
      */
@@ -35,7 +35,8 @@ export interface EnrollmentLinkCreateParams {
      * Your reference for the link, such as the employee a personal link is for. It
      * must be a UUID, as `customerReferenceId` on `POST /card-subscriptions` is;
      * any other value answers `400`. A session from the link can create card
-     * subscriptions only with this reference.
+     * subscriptions only with this reference. On a `bank-setup` link, which enrolls no card,
+     * it answers `400`.
      * 
      * @type {string}
      * @memberof EnrollmentLinkCreateParams
@@ -63,16 +64,47 @@ export interface EnrollmentLinkCreateParams {
      */
     organizationName?: string;
     /**
-     * Where the hosted page starts. Only `card` is available now; any other value
-     * answers `400`.
+     * Where the button on the hosted page's last screen takes the person: an `https` address
+     * on a domain name. One with a port, a user name, a password or an IP address is refused. Without a
+     * `returnUrl` the last screen has no button.
+     * 
+     * @type {string}
+     * @memberof EnrollmentLinkCreateParams
+     */
+    returnUrl?: string;
+    /**
+     * What the link connects, and where the hosted page starts:
+     * 
+     * - `card`: a person enrolls their own card.
+     * - `bank-setup`: an admin connects the company's bank. The page opens on the bank step
+     *   and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.
+     * - `card-and-bank`: an admin connects a company card and its bank. The page asks for the
+     *   card's first digits, connects the bank that issued it, then offers to enroll the card,
+     *   which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must
+     *   be `on`.
+     * 
+     * Any other value answers `400`.
      * 
      * @type {string}
      * @memberof EnrollmentLinkCreateParams
      */
     startingPoint?: EnrollmentLinkCreateParamsStartingPointEnum;
     /**
+     * `bank-setup` links only: the country of the company's bank, as an ISO 3166-1 alpha-3
+     * code. `USA` and `CAN` work on every account that uses the default bank provider, Plaid. A
+     * country Astrada cannot connect for the subaccount answers `400`
+     * `BANK_COUNTRY_NOT_AVAILABLE`. Default: the `defaultCountryCode` of the subaccount's
+     * `bankLinkingPolicy`, or `USA` when it has none. On any other link it answers `400`; on a
+     * `card-and-bank` link the card's country is the bank's.
+     * 
+     * @type {string}
+     * @memberof EnrollmentLinkCreateParams
+     */
+    bankCountryCode?: string;
+    /**
      * How long the link can start sessions. Default: 168 (7 days) for a personal
-     * link, 336 (14 days) for a team link.
+     * link, 336 (14 days) for a team link, 72 (3 days) for a
+     * `bank-setup` or `card-and-bank` link.
      * 
      * @type {number}
      * @memberof EnrollmentLinkCreateParams
@@ -102,10 +134,14 @@ export type EnrollmentLinkCreateParamsKindEnum = typeof EnrollmentLinkCreatePara
 
 /**
  * @export
+ * @deprecated Use EnrollmentLinkStartingPoint (same values).
  */
 export const EnrollmentLinkCreateParamsStartingPointEnum = {
-    Card: 'card'
+    Card: 'card',
+    BankSetup: 'bank-setup',
+    CardAndBank: 'card-and-bank'
 } as const;
+/** @deprecated Use EnrollmentLinkStartingPoint (same values). */
 export type EnrollmentLinkCreateParamsStartingPointEnum = typeof EnrollmentLinkCreateParamsStartingPointEnum[keyof typeof EnrollmentLinkCreateParamsStartingPointEnum] | (string & {});
 
 
@@ -133,7 +169,9 @@ export function EnrollmentLinkCreateParamsFromJSONTyped(json: any, ignoreDiscrim
         'customerReferenceId': json['customerReferenceId'] == null ? undefined : json['customerReferenceId'],
         'platformName': json['platformName'] == null ? undefined : json['platformName'],
         'organizationName': json['organizationName'] == null ? undefined : json['organizationName'],
+        'returnUrl': json['returnUrl'] == null ? undefined : json['returnUrl'],
         'startingPoint': json['startingPoint'] == null ? undefined : json['startingPoint'],
+        'bankCountryCode': json['bankCountryCode'] == null ? undefined : json['bankCountryCode'],
         'expiresInHours': json['expiresInHours'] == null ? undefined : json['expiresInHours'],
         'maxUses': json['maxUses'] == null ? undefined : json['maxUses'],
     };
@@ -155,7 +193,9 @@ export function EnrollmentLinkCreateParamsToJSONTyped(value?: EnrollmentLinkCrea
         'customerReferenceId': value['customerReferenceId'],
         'platformName': value['platformName'],
         'organizationName': value['organizationName'],
+        'returnUrl': value['returnUrl'],
         'startingPoint': value['startingPoint'],
+        'bankCountryCode': value['bankCountryCode'],
         'expiresInHours': value['expiresInHours'],
         'maxUses': value['maxUses'],
     };

@@ -299,6 +299,7 @@
     "EnrollmentLinkConflictCode": {
       "ENROLLMENT_LINKS_NOT_ENABLED": "ENROLLMENT_LINKS_NOT_ENABLED",
       "CARD_ENROLLMENT_OFF": "CARD_ENROLLMENT_OFF",
+      "BANK_ENROLLMENT_OFF": "BANK_ENROLLMENT_OFF",
       "IDEMPOTENCY_KEY_IN_FLIGHT": "IDEMPOTENCY_KEY_IN_FLIGHT"
     },
     "EnrollmentLinkCreatedVia": {
@@ -308,6 +309,7 @@
     },
     "EnrollmentLinkCreateValidationProblemCode": {
       "LINK_NAME_NOT_ALLOWED": "LINK_NAME_NOT_ALLOWED",
+      "BANK_COUNTRY_NOT_AVAILABLE": "BANK_COUNTRY_NOT_AVAILABLE",
       "IDEMPOTENCY_KEY_INVALID": "IDEMPOTENCY_KEY_INVALID"
     },
     "EnrollmentLinkKind": {
@@ -318,6 +320,11 @@
       "OPEN": "open",
       "COMPLETED": "completed",
       "EXPIRED": "expired"
+    },
+    "EnrollmentLinkStartingPoint": {
+      "CARD": "card",
+      "BANK_SETUP": "bank-setup",
+      "CARD_AND_BANK": "card-and-bank"
     },
     "EnrollmentLinkState": {
       "ACTIVE": "active",
